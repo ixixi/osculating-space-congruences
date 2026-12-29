@@ -5244,6 +5244,51 @@ import OsculatingCongruences
 #check OsculatingCongruences.Schur.pieri
 #print OsculatingCongruences.Schur.pieri
 #print axioms OsculatingCongruences.Schur.pieri
+#check OsculatingCongruences.Schur.Exponents
+#print OsculatingCongruences.Schur.Exponents
+#print axioms OsculatingCongruences.Schur.Exponents
+#check OsculatingCongruences.Schur.Exponents.affine
+#print OsculatingCongruences.Schur.Exponents.affine
+#print axioms OsculatingCongruences.Schur.Exponents.affine
+#check OsculatingCongruences.Schur.Exponents.unique
+#print OsculatingCongruences.Schur.Exponents.unique
+#print axioms OsculatingCongruences.Schur.Exponents.unique
+#check OsculatingCongruences.Schur.powers_chain
+#print OsculatingCongruences.Schur.powers_chain
+#print axioms OsculatingCongruences.Schur.powers_chain
+#check OsculatingCongruences.Schur.powers_diagonal
+#print OsculatingCongruences.Schur.powers_diagonal
+#print axioms OsculatingCongruences.Schur.powers_diagonal
+#check OsculatingCongruences.Schur.powers_valuation
+#print OsculatingCongruences.Schur.powers_valuation
+#print axioms OsculatingCongruences.Schur.powers_valuation
+#check OsculatingCongruences.Schur.powers_eq
+#print OsculatingCongruences.Schur.powers_eq
+#print axioms OsculatingCongruences.Schur.powers_eq
+#check OsculatingCongruences.Schur.SpechtTheorem.exponents
+#print OsculatingCongruences.Schur.SpechtTheorem.exponents
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.exponents
+#check OsculatingCongruences.Schur.SpechtTheorem.smith_powers
+#print OsculatingCongruences.Schur.SpechtTheorem.smith_powers
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.smith_powers
+#check OsculatingCongruences.Schur.CommonGap
+#print OsculatingCongruences.Schur.CommonGap
+#print axioms OsculatingCongruences.Schur.CommonGap
+#check OsculatingCongruences.Schur.CommonGap.prime
+#print OsculatingCongruences.Schur.CommonGap.prime
+#print axioms OsculatingCongruences.Schur.CommonGap.prime
+#check OsculatingCongruences.Schur.height_mono
+#print OsculatingCongruences.Schur.height_mono
+#print axioms OsculatingCongruences.Schur.height_mono
+#check OsculatingCongruences.Schur.SpechtTheorem.common_gap
+#print OsculatingCongruences.Schur.SpechtTheorem.common_gap
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.common_gap
+#check OsculatingCongruences.Schur.SpechtTheorem.gap_powers
+#print OsculatingCongruences.Schur.SpechtTheorem.gap_powers
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.gap_powers
+#check OsculatingCongruences.Schur.SpechtTheorem.powers_ten
+#print OsculatingCongruences.Schur.SpechtTheorem.powers_ten
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.powers_ten
 #check OsculatingCongruences.Schur.coords
 #print OsculatingCongruences.Schur.coords
 #print axioms OsculatingCongruences.Schur.coords

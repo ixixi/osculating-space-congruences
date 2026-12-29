@@ -23,3 +23,4 @@ public import OsculatingCongruences.SchurArithmetic
 public import OsculatingCongruences.BinaryYoung
 public import OsculatingCongruences.SchurExample
 public import OsculatingCongruences.BinaryLine
+public import OsculatingCongruences.SchurPowers

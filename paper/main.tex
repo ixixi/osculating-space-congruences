@@ -65,8 +65,9 @@ failure at total length \(K+2\) at two or more centres occurs precisely
 on rank-one square-zero shear lines. We compute the rank of the unique
 obstruction up to scale. For two rows we determine the exact order at
 one centre for every length with a nonempty set of high indices.
-We also give integral bounds, exact valuations
-on pure powers and a logarithmic correction to the cutoff.
+We give integral bounds and a logarithmic correction to the cutoff.
+On pure powers two Smith valuation formulas yield a common exponent
+for the loss across families of rectangular centres.
 Our Lean proofs construct the binary blocks directly. In general
 dimension they derive the required matrix identities from the
 classical representation theorems stated in Section~\ref{sec:inputs}.
@@ -181,15 +182,15 @@ For all sufficiently large \(N\) along this sequence, if \(r\ge2\) and
 \begin{enumerate}
 \item[\rm(i)] \(\mathcal B_T(W)\) fails.
 \item[\rm(ii)] \(W\cap L_T\ne0\).
-\item[\rm(iii)] For a rational \(d\times b\) matrix \(X_0\) of rank \(d\),
-a rational \(d\times d\) matrix \(R\) with \(\rk R=1,\ R^2=0\),
-and distinct \(z_i\in\QQ\),
+\item[\rm(iii)] There exist \(X_0\in\Mat_{d,b}(\QQ)\) of rank \(d\),
+\(R\in\Mat_{d,d}(\QQ)\) with \(\rk R=1\) and \(R^2=0\),
+and pairwise distinct \(z_1,\ldots,z_r\in\QQ\) such that
 \[
  [X_i]=[(I_d+z_iR)X_0]\quad(1\le i\le r).
 \]
 \end{enumerate}
-In this case the intersection has dimension one. Every nonzero element
-has the same rank, given in \eqref{eq:shearrank}, and this rank exceeds \(T\).
+When these conditions hold, \(W\cap L_T\) is one-dimensional. Its nonzero
+elements have the rank given in \eqref{eq:shearrank}, which exceeds \(T\).
 \end{theorem}
 
 Section~\ref{sec:inputs} constructs the general coefficient spaces
@@ -235,6 +236,13 @@ nilpotent. In the positive-rate regime of Theorem~\ref{thm:rate}
 for \(d\ge3\), a second high partition separates the two cases.
 For two rows both can give relations, as Theorem~\ref{thm:binaryline}
 shows.
+
+Even at order zero, the bound can depend strongly on the centre.
+For \(d=3,N=10,T=75\), every integral matrix with Smith factors
+\(c,cm,cm\) gives \(Q_T(\pow X)=m\) for arbitrary positive integers
+\(c,m\). Section~\ref{sec:arithmetic} obtains this from two order
+statistics. Section~\ref{sec:cost} determines how the exponent
+of \(m\) varies with the length at a fixed positive rate.
 
 We first reduce the arithmetic question to an intersection criterion
 using ordinary matrix rank. This reduction needs no representation
@@ -602,8 +610,8 @@ the line expansion \eqref{eq:line} holds. In particular this applies
 when \(\HT\) is nonempty and \(K\) is given by \eqref{eq:hook}.
 \end{lemma}
 \begin{proof}
-For two letters, set \(v=0\) in \eqref{eq:column}. In block
-\((N-i,i)\), column \(j\) is \((y+z)^j\), so the coefficient
+For two letters, set \(v=0\) in \eqref{eq:column}. In the basis
+\(1,y,\ldots,y^{N-2i}\) of block \((N-i,i)\), column \(j\) is \((y+z)^j\), so the coefficient
 of the unit \(E^i_{\ell j}\) of rank \(f_i\) is
 \(\binom j\ell z^{j-\ell}\) for \(\ell\le j\), and zero otherwise.
 In a high block \(j\le N-2i\le K\). Pad the product by ones.
@@ -749,8 +757,8 @@ Choose \(C\ge0\) full columns and \(K=F+M\) proper columns of heights
 between \(1\) and \(d-1\), of total size \(N\) including full columns.
 Of the proper columns \(F\) may use independent row lists. The
 remaining \(M\) must use a common row list. Choose the input
-vectors independently for each proper minor. The full factor is
-one maximal minor raised to power \(C\).
+vectors independently for each proper minor. For the full columns
+choose a single \(V\in\Mat_{b,d}(\QQ)\) and use \(\det(ZV)^C\).
 
 \begin{definition}[Support]\label{def:tests}
 A test is any such product. Call the list supported if each test
@@ -1186,7 +1194,7 @@ the rank is therefore at least
  L=\frac{N!\,b_0}{(a+c+1)!\,D}(u+1)f^{(a+1,c)}.
 \]
 For comparison, rewrite \eqref{eq:hook} as a multinomial times
-\(\prod_{i<j}(l_i-l_j)/(l_i-(d-j))\).
+\(\prod_{i<j}\frac{l_i-l_j}{l_i-(d-j)}\).
 For \((i,j)=(1,2)\) the factor is \((a+1-b_0)/(a+1)\),
 at most \(u/(a+1)\) since \(b_0\ge c\). Every other factor
 is at most one. Hence
@@ -1958,8 +1966,9 @@ Theorem~\ref{thm:fixed}.
 
 For a repeated eigenvalue of \(R\), subtract it projectively as
 in Proposition~\ref{prop:direction}. The resulting nonscalar
-square-zero matrix gives the shear. Formula~\eqref{eq:shearrank}
-at \(d=2\) gives \(\sum_{i<m}2(m-i)f_i=R_{\rm sh}\) by telescoping.
+square-zero matrix gives the shear. For \(d=2\) all positions use
+the two active letters, so only \(n=N\) contributes in
+\eqref{eq:shearrank}. This gives \(\sum_{i<m}2(m-i)f_i=R_{\rm sh}\) by telescoping.
 
 For distinct eigenvalues pass to a splitting field, where the pencil
 is projectively \(\operatorname{diag}(1,z)\) with nonzero finite
@@ -2096,6 +2105,38 @@ minimizing shape is itself integral and has exactly that valuation
 on \(D\), proving equality.
 \end{proof}
 
+The following consequence gives both moduli at once, without
+factoring the common base.
+
+\begin{corollary}[Smith factors with a common base]\label{cor:powers}
+Suppose \(\HT\ne\varnothing\). Fix integers
+\(0\le\beta_1\le\cdots\le\beta_d\).
+Let \(r\) be the \((T+1)\)-st smallest word weight
+\(\sum_{j=1}^N\beta_{w_j}\), counted with multiplicities, and put
+\(g=\min_{\lambda\in\HT}\beta\cdot\lambda\).
+Then \(r\le g\). For all positive integers \(c,m\), every \(b\ge d\)
+and every integral \(d\times b\) matrix \(X\) with Smith factors
+\(c m^{\beta_1},\ldots,c m^{\beta_d}\),
+\[
+ F_T(\pow X)=c^N m^r,\qquad
+ G_T(\pow X)=c^N m^g,\qquad
+ Q_T(\pow X)=m^{g-r}.
+\]
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:smith} at \(p=2\) to the diagonal with entries
+\(2^{\beta_i}\). This shows that both exponents are well defined,
+and divisibility of \(G_T\) by \(F_T\) gives \(r\le g\).
+For general \(c,m\) the listed factors form a divisibility chain.
+At every prime \(p\) both word weights and partition costs undergo
+the same change \(x\mapsto N v_p(c)+v_p(m)x\).
+This nondecreasing map takes the order statistic and minimum to
+the new order statistic and minimum, even when \(p\nmid m\)
+and all new values coincide. Equation~\eqref{eq:smith} gives the
+first two identities at every prime. Division gives the last,
+also for \(m=1\).
+\end{proof}
+
 \subsection{Three phenomena at length ten}\label{sec:example}
 For \(d=3,N=10,T=75\) the high shapes, with a trailing zero
 retained, are as follows. The dimensions come from \eqref{eq:hook}.
@@ -2120,11 +2161,14 @@ Lemma~\ref{lem:duality}. Indeed the dilation direction has
 distinct eigenvalues \(0\) and \(1\), whereas a scalar shift of
 a square-zero matrix has only one.
 
-For \(X=\operatorname{diag}(1,p^a,p^a)\), \(a\ge1\), the word
-weights \(0,a,2a\) have counts \(1,20,180\). The longest first row
-among the high shapes has length seven. Thus \(F_T(\pow X)=p^{2a}\),
-\(G_T(\pow X)=p^{3a}\) and \(Q_T(\pow X)=p^a\). Already at order
-zero a uniform bound over the centres can fail.
+For \(\beta=(0,1,1)\) the word weights \(0,1,2\) have counts
+\(1,20,180\). The longest first row among the high shapes has
+length seven, so \(r=2\) and \(g=3\). By Corollary~\ref{cor:powers},
+Smith factors \(c,cm,cm\) give \(F_T(\pow X)=c^{10}m^2\),
+\(G_T(\pow X)=c^{10}m^3\) and \(Q_T(\pow X)=m\).
+In particular \(X=\operatorname{diag}(1,p^a,p^a)\), \(a\ge1\),
+gives \(p^{2a},p^{3a},p^a\), respectively. Already at order zero
+a uniform bound over the centres can fail.
 
 \section{The logarithmic correction}\label{sec:cost}
 We now fix \(0<t<\log d\) and \(T=\lfloor e^{Nt}\rfloor\).
@@ -2254,8 +2298,16 @@ Put \(q=d-1\). There is \(0<\rho<1\) such that
  -(1-\rho)\log(1-\rho)-\rho\log\rho+\rho\log q=t,\qquad
  \theta_0=\log\frac{q(1-\rho)}{\rho}>0 .
 \]
-For \(X=\operatorname{diag}(1,p^a,\ldots,p^a)\), \(p\) prime,
-\(a\ge1\), one has \(Q_T(\pow X)=p^{a e_N}\) with
+For all sufficiently large \(N\), the set \(\HT\) is nonempty
+and there is an integer \(e_N\ge0\) such that for all positive
+integers \(c,m\), every \(b\ge d\) and all integral \(d\times b\)
+matrices \(X\) with Smith factors \(c,cm,\ldots,cm\),
+\[
+ Q_T(\pow X)=m^{e_N}.
+\]
+In particular, for every prime \(p\) and every integer \(a\ge1\),
+\(X=\operatorname{diag}(1,p^a,\ldots,p^a)\) gives
+\(Q_T(\pow X)=p^{a e_N}\). Moreover,
 \[
  e_N=\frac{(d-2)(d+1)}{4\theta_0}\log N+O(1).
 \]
@@ -2264,14 +2316,16 @@ there is no bound uniform in the primitive integral centre, even
 at order zero.
 \end{theorem}
 \begin{proof}
-Use \(c=(0,1,\ldots,1)\), with Gibbs law
+Take the costs \(\beta=(0,1,\ldots,1)\), with Gibbs law
 \((1-\rho,\rho/q,\ldots,\rho/q)\).
-By Theorems~\ref{thm:smith} and \ref{thm:cost},
+Theorem~\ref{thm:cost} gives high shapes for all sufficiently large
+\(N\). Use \(r,g\) from Corollary~\ref{cor:powers}. Then
+\(e_N=g-r\) works simultaneously for every \(c,m,X\), and
 \[
- v_p(G_T(\pow X))/a=\min_{\lambda\in\HT}(N-\lambda_1)
+ g=\min_{\lambda\in\HT}(N-\lambda_1)
  =N\rho+\frac{d(d-1)}{4\theta_0}\log N+O(1).
 \]
-The other exponent divided by \(a\) is the least \(j\) with
+The exponent \(r\) is the least \(j\) with
 \(\sum_{i=0}^j\binom Ni q^i>T\). For \(j=N\rho+O(\log N)\)
 the term ratio going backwards is at most \(j/(q(N-j+1))\),
 which tends to \(e^{-\theta_0}<1\). The sum is between the final term
@@ -2282,11 +2336,9 @@ Round \(N\rho+\log N/(2\theta_0)\) with a fixed positive or negative
 shift. The remainder is uniformly bounded for all large \(N\) for
 each fixed shift, since both deviations divided by \(\sqrt N\) tend
 to zero. Taking sufficiently large shifts of both signs brackets
-the first crossing within \(O(1)\). Subtracting gives the formula,
-and other primes contribute nothing by \eqref{eq:chain} for a right
-inverse with denominator a power of \(p\). For \(d\ge3\) the exponent
-\(e_N\) is eventually positive, so varying \(a\) proves the last
-assertion. For two rows the logarithmic coefficient vanishes.
+the first crossing within \(O(1)\). Subtracting gives the formula.
+For \(d\ge3\) the exponent \(e_N\) is eventually positive, so taking
+\(c=1\) and varying \(m=2^a\) proves the last assertion. For two rows the logarithmic coefficient vanishes.
 \end{proof}
 
 \section{Scope and formalization}\label{sec:scope}
@@ -2307,7 +2359,8 @@ and the numerical optimizations in \texttt{Jet.Cost} require no
 representation inputs. The direct binary construction
 \texttt{Binary.realization} proves the assembly, ranks, invariance
 and substitution formulas at every length. The binary expansion \eqref{eq:line} follows in
-\texttt{Binary.Line.line\_of\_width} for any threshold.
+\texttt{Binary.Line.line\_of\_width} for any threshold and
+any \(K\) bounding all high widths.
 The enlarged rectangular blocks and \eqref{eq:probe} are constructed in
 \texttt{Two.Pieri.realization}. The consequences include
 \texttt{Binary.uniform}, \texttt{Binary.finite\_cutoff} and
@@ -2335,7 +2388,12 @@ constructs the square factors for \eqref{eq:line} when \(d\ge3\). In
 \texttt{obstruction}, \texttt{uniform}, \texttt{varying} and
 \texttt{fixed}. In the same namespace \texttt{uniform\_integral},
 \texttt{smith}, \texttt{gap} and \texttt{no\_bound} give the
-arithmetic conclusions. The construction of a common Smith
+integral bound, the valuations and the prime-power case.
+The consequences for a common base, including arbitrary rectangular
+centres with the indicated Smith factors, are
+\texttt{smith\_powers}, \texttt{powers\_ten} and \texttt{gap\_powers}.
+These arithmetic applications use the general representation input
+also for \(d=2\). The construction of a common Smith
 diagonal in \texttt{Arithmetic.chain\_exists} is independent of
 the representation theory.
 
