@@ -66,8 +66,12 @@ on rank-one square-zero shear lines. We compute the rank of the unique
 obstruction up to scale. For two rows we determine the exact order at
 one centre for every length with a nonempty set of high indices.
 We give integral bounds and a logarithmic correction to the cutoff.
-On pure powers two Smith valuation formulas yield a common exponent
-for the loss across families of rectangular centres.
+For fixed \(N,T\) with \(K\) defined, let
+\(0\le\beta_1\le\cdots\le\beta_d\) be integers.
+For pure powers of integral
+rectangular centres with Smith factors \(c m^{\beta_i}\), two valuation
+formulas give the ratio \(m^e\) with one integer \(e\ge0\) for all
+positive integers \(c,m\) and all such centres.
 Our Lean proofs construct the binary blocks directly. In general
 dimension they derive the required matrix identities from the
 classical representation theorems stated in Section~\ref{sec:inputs}.
@@ -2311,16 +2315,19 @@ In particular, for every prime \(p\) and every integer \(a\ge1\),
 \[
  e_N=\frac{(d-2)(d+1)}{4\theta_0}\log N+O(1).
 \]
-In particular for \(d\ge3\) and each sufficiently large \(N\)
-there is no bound uniform in the primitive integral centre, even
-at order zero.
+For \(d\ge3\) and each sufficiently large \(N\), no bound holds
+uniformly over integral centres \(X\) with \(\operatorname{cont}X=1\),
+even at order zero.
 \end{theorem}
 \begin{proof}
-Take the costs \(\beta=(0,1,\ldots,1)\), with Gibbs law
-\((1-\rho,\rho/q,\ldots,\rho/q)\).
-Theorem~\ref{thm:cost} gives high shapes for all sufficiently large
-\(N\). Use \(r,g\) from Corollary~\ref{cor:powers}. Then
-\(e_N=g-r\) works simultaneously for every \(c,m,X\), and
+Use \((0,1,\ldots,1)\) both as the cost vector in Theorem~\ref{thm:cost}
+and as the Smith exponents in Corollary~\ref{cor:powers}.
+The Gibbs law is \((1-\rho,\rho/q,\ldots,\rho/q)\).
+There are \((d-1)(d-2)/2\) equal-cost pairs, so the scalar \(\beta\)
+in \eqref{eq:cost} is \(d(d-1)/4\).
+The theorem gives high shapes for all sufficiently large \(N\).
+With \(r,g\) from the corollary, \(e_N=g-r\) works simultaneously
+for every \(c,m,X\), and
 \[
  g=\min_{\lambda\in\HT}(N-\lambda_1)
  =N\rho+\frac{d(d-1)}{4\theta_0}\log N+O(1).
@@ -2333,9 +2340,10 @@ and a fixed multiple of it. By \eqref{eq:rem} for the two counts
 \(j,N-j\) its logarithm is
 \(Nt+\theta_0(j-N\rho)-\tfrac12\log N+O(1)\).
 Round \(N\rho+\log N/(2\theta_0)\) with a fixed positive or negative
-shift. The remainder is uniformly bounded for all large \(N\) for
-each fixed shift, since both deviations divided by \(\sqrt N\) tend
-to zero. Taking sufficiently large shifts of both signs brackets
+shift. For each fixed shift, eventually \(|j-N\rho|+1\le\sqrt N\).
+Thus \eqref{eq:rem} gives the same error bound for all shifts,
+though the starting length may depend on the shift.
+Taking sufficiently large shifts of both signs brackets
 the first crossing within \(O(1)\). Subtracting gives the formula.
 For \(d\ge3\) the exponent \(e_N\) is eventually positive, so taking
 \(c=1\) and varying \(m=2^a\) proves the last assertion. For two rows the logarithmic coefficient vanishes.
