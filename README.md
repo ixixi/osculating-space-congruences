@@ -6,29 +6,26 @@ How much does a linear test for approximating an invariant matrix lose compared 
 
 At full-row-rank centres, let $K$ be the largest first-to-last row difference among the partitions of $N$ with at most $d$ rows and Specht dimension greater than $T$. When $N$ is sufficiently large and $\log(T)/N$ stays below $\log d$ by a fixed positive amount, arbitrary distinct projective centres admit simultaneous jet separation up to total length $K+1$. At one centre the first unbounded ratio occurs at order $K+1$. For $d\ge3$ and an interior positive limiting rate, the first failures at two or more centres occur precisely on rank-one square-zero shear lines.
 
-For example, take $d=3,N=10,T=75$. Eight powers along $I+zE_{13}$ give one relation of matrix rank 342. Eight full-rank points along $\operatorname{diag}(1+z,1,1)$ give none. Both configurations are collinear.
+For example, take $d=3,N=10,T=75$. At eight distinct points along $I+zE_{13}$, evaluation on the selected polynomial system has rank seven. The unique relation up to scale combines the eight independent powers into a matrix of rank 342. At eight distinct full-rank points along $\operatorname{diag}(1+z,1,1)$ the evaluations have rank eight. Both configurations are collinear.
 
 ## Scope of the proofs
 
-The paper derives the rational representation data from classical results in Sections 3 and 6. **The cutoff results in Lean are conditional on explicit representation data.** The development proves the intersection criterion, the jet duality and the numerical cost estimates without these data. It does not construct the general rational Schur–Weyl and Pieri models.
+The intersection criterion, jet duality, two-row constructions and numerical optimization need no representation-theoretic hypotheses in Lean. In general dimension the results are implications from [Schur.SpechtTheorem](OsculatingCongruences/SchurModel.lean). This is the classical input stated in Section 3.1, with the precise abstract hypotheses in [Specht.Laws](OsculatingCongruences/SchurAbstract.lean). For each degree they specify rational modules for the partitions of length at most the row dimension, Schur’s lemma and the Frobenius dimensions on their complexifications, the rational Schur–Weyl decomposition by evaluation, and the highest-weight property for vectors. The classical theorems themselves are external.
 
-All names below are in the namespace `OsculatingCongruences`.
+From these facts the formalization transfers the dimensions and Schur’s lemma to the rational modules, derives the covector criterion by the trace pairing, constructs both rectangular and square matrix units, proves the flag-product description of the coefficient spaces, and derives multiplication by minors. For two rows there is also a direct proof from substitution, including the rectangular construction for the alternative support argument in Section 6.
+
+Names below are relative to `OsculatingCongruences`. The links give starting points for each argument.
 
 | Paper | Main Lean declarations | File |
 |---|---|---|
 | 2 | `Descent.criterion`, `Descent.divisibility` | [Descent](OsculatingCongruences/RepresentationDescent.lean) |
-| 3 | `Representation.Model.support`, `Arithmetic.cauchy_of_model` | [Products](OsculatingCongruences/RepresentationColumns.lean), [trace](OsculatingCongruences/RepresentationTrace.lean) |
-| 4–5 | `Jet.Multi.intersection`, `Jet.Multi.iff_onto` | [Separation](OsculatingCongruences/MultiJet.lean), [duality](OsculatingCongruences/MultiDual.lean) |
-| 6–7 | `Mixed.maximum_obstruction`, `Mixed.binary_obstruction`, `Many.compression_words` | [Finite obstruction](OsculatingCongruences/MixedFinite.lean), [words](OsculatingCongruences/WitnessBounds.lean) |
-| 8 | `Jet.Uniform.uniform_cutoff`, `Jet.Uniform.uniform_binary_cutoff` | [Uniform thresholds](OsculatingCongruences/UniformConclusion.lean) |
-| 9 | `Critical.varying_classification`, `Critical.Classification.rank` | [Critical configurations](OsculatingCongruences/CriticalRate.lean), [rank](OsculatingCongruences/CriticalRank.lean) |
-| 10 | `Binary.direct_finite_threshold`, `TwoFinite.direct_binary_line`, `TwoFinite.direct_all_bounded` | [One centre](OsculatingCongruences/BinarySquare.lean), [pencil](OsculatingCongruences/TwoFiniteChartDirect.lean), [ranks](OsculatingCongruences/TwoFiniteTheorem.lean) |
-| 11 | `Arithmetic.chain`, `Arithmetic.full_valuations`, `Critical.evaluation_pair` | [Bounds](OsculatingCongruences/ArithmeticBound.lean), [valuations](OsculatingCongruences/ArithmeticValuations.lean), [example](OsculatingCongruences/CriticalExample.lean) |
-| 12 | `Jet.Cost.linear_cost`, `Jet.Cost.max_width`, `Arithmetic.fixed_gap`, `Arithmetic.fixed_nonuniform` | [Optimization](OsculatingCongruences/AsymptoticCost.lean), [width](OsculatingCongruences/AsymptoticWidth.lean), [height](OsculatingCongruences/ArithmeticApplied.lean) |
-
-[Representation.Model](OsculatingCongruences/RepresentationColumns.lean) uses one-way containment of flag products in compression coefficients of simple rational representations with scalar commutant, together with two one-step Pieri inclusions. The relevant dimensions are specified by the hook formula or the two-row differences. The converse needed for valuations is derived. [Witness.SimpleFactors](OsculatingCongruences/WitnessHighest.lean) uses rational square units and simple coefficient spaces containing their entries and highest-weight products. [Two.Coordinates](OsculatingCongruences/TwoBlock.lean) gives the binary assembly, ranks and curve formula at the required lengths. [Binary.Data](OsculatingCongruences/BinaryData.lean) adds invariance of units and the formula for all square powers. Multiplicativity follows in Lean.
-
-For the two-row theorems in Section 10, the only representation input is `Binary.Data` at length `N`. [Binary.direct_tail](OsculatingCongruences/BinarySquareTail.lean) handles the determinant power times an arbitrary product of linear forms, including forms mixing both rows. [Binary.direct_fixed_rate](OsculatingCongruences/BinarySharp.lean) gives the one-centre result at fixed rates. [TwoFinite.chart_iff](OsculatingCongruences/TwoFiniteChart.lean) proves the equivalence of the rational pencil condition with collinearity and equality of row spaces. The alternative argument in Section 6 takes generation by the rational orbits in (14) as an input. Section 13 distinguishes the proofs.
+| 3 | `Schur.SpechtTheorem.model`, `Schur.SpechtTheorem.factors` | [Construction](OsculatingCongruences/SchurModel.lean), [flags](OsculatingCongruences/SchurLeading.lean), [multiplication](OsculatingCongruences/SchurPieri.lean) |
+| 4–5 | `Jet.Multi.intersection`, `Jet.Multi.iff_onto` | [Separation](OsculatingCongruences/MultiJet.lean), [duality](OsculatingCongruences/MultiDual.lean), [polynomial identity](OsculatingCongruences/SchurExpansion.lean) |
+| 6–7 | `Binary.realization`, `Two.Pieri.realization`, `Many.compression_words` | [Two-row proofs](OsculatingCongruences/BinaryConclusion.lean), [Young coordinates](OsculatingCongruences/BinaryYoung.lean), [words](OsculatingCongruences/WitnessBounds.lean) |
+| 8–9 | `Schur.SpechtTheorem.uniform`, `Schur.SpechtTheorem.varying`, `Schur.SpechtTheorem.fixed` | [Cutoff and classification](OsculatingCongruences/SchurConclusion.lean), [minimal sets](OsculatingCongruences/CriticalMinimum.lean) |
+| 10 | `Binary.finite_cutoff`, `Binary.critical_line`, `Binary.contrast` | [Binary cutoffs](OsculatingCongruences/BinaryConclusion.lean), [restriction](OsculatingCongruences/TwoFiniteRestriction.lean), [generating function](OsculatingCongruences/TwoFiniteSeries.lean) |
+| 11 | `Arithmetic.chain_exists`, `Schur.SpechtTheorem.smith`, `Schur.SpechtTheorem.uniform_integral` | [Smith factors](OsculatingCongruences/ArithmeticSmithChain.lean), [applications](OsculatingCongruences/SchurArithmetic.lean) |
+| 12 | `Jet.Cost.linear_cost`, `Jet.Cost.max_width`, `Schur.SpechtTheorem.gap`, `Schur.SpechtTheorem.no_bound` | [Optimization](OsculatingCongruences/AsymptoticCost.lean), [row lengths](OsculatingCongruences/AsymptoticRows.lean), [height](OsculatingCongruences/SchurArithmetic.lean) |
 
 ## Reproduction
 

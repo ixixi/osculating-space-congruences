@@ -57,7 +57,8 @@ positive amount, let \(K\) be the largest row difference
 parts and Specht dimension greater than \(T\).
 The corresponding polynomial system separates jets of total length
 at most \(K+1\) at arbitrary projectively distinct full-row-rank centres.
-At one centre the ratio becomes unbounded at order \(K+1\).
+In this regime, at each fixed full-row-rank centre the ratio is
+bounded exactly through order \(K\).
 For \(d\ge3\) and a limiting rate strictly between zero and \(\log d\),
 failure at total length \(K+2\) at two or more centres occurs precisely
 on rank-one square-zero shear lines. We compute the rank of the unique
@@ -65,8 +66,9 @@ obstruction up to scale. For two rows we determine the exact order at
 one centre for every length with a nonempty set of high indices.
 We also give integral bounds, exact valuations
 on pure powers and a logarithmic correction to the cutoff.
-We derive the rational representation data from classical results.
-The Lean proofs of the cutoff theorems take these data as inputs.
+Our Lean proofs construct the binary blocks directly. In general
+dimension they derive the required matrix identities from the
+classical representation theorems stated in Section~\ref{sec:inputs}.
 \end{abstract}
 
 \section{Two moduli and the order of contact}\label{sec:problem}
@@ -189,10 +191,10 @@ In this case the intersection has dimension one. Every nonzero element
 has the same rank, given in \eqref{eq:shearrank}, and this rank exceeds \(T\).
 \end{theorem}
 
-The theorem concerns the matrices themselves. Its proof uses the
-rational constructions in Section~\ref{sec:inputs}. The corresponding
-Lean statements assume those constructions as detailed in
-Section~\ref{sec:scope}.
+Section~\ref{sec:inputs} constructs the general coefficient spaces
+from characteristic-zero representation theory. Section~\ref{sec:two}
+gives a direct construction for two rows. Section~\ref{sec:scope}
+specifies the classical inputs to the Lean proofs.
 
 For pure powers all lengths are one. Thus \(K+2\) is the least
 number of distinct projective centres giving unbounded loss in the
@@ -418,11 +420,28 @@ Schur--Weyl decomposition
 \]
 The nonzero \(S_\lambda U_c\) are absolutely irreducible polynomial
 representations. The Frobenius dimension formula for \([\lambda]\)
-is \eqref{eq:hook}. For rational forms see the proof of
-\cite[Ch.~III, Corollary~1.7]{Kraemer}, and for the decomposition,
-length condition and dimensions see Theorem~2.3 and Corollaries~2.4,
-2.7 and~5.9 of the same chapter. In particular the numbers in
-\eqref{eq:hook} are positive integers.
+is \eqref{eq:hook}. See \cite[Ch.~III, Theorem~1.6 and the proof of
+Corollary~1.7]{Kraemer} for rational forms, and Corollaries~2.4,
+2.7 and~5.9 for the decomposition, length and dimensions. Extending
+scalars preserves dimension. Schur's lemma descends by extending
+an intertwiner and applying a rational linear retraction of
+\(\mathbb C\) onto \(\QQ\) to its entries.
+
+In any ordered basis of \(U\) write
+\(\chi_w(L)=\prod_j L_{jj}^{w_j}\) for a nonnegative integral tuple \(w\).
+The highest-weight theorem says that if a nonzero vector in
+\(S=S_\lambda U\) transforms by \(\chi_w\) under all invertible
+upper triangular matrices, then \(w=\lambda\). See
+\cite[Section~3.1]{PTY} for the labels over \(\QQ\) and
+\cite[Theorems~3.3 and~3.8]{Goodman} over \(\mathbb C\).
+
+The same conclusion holds if a nonzero covector satisfies
+\(\ell(S_\lambda L\,v)=\chi_w(L)\ell(v)\) for all \(v\) and all
+invertible lower triangular \(L\). Indeed, the pairing
+\(\operatorname{tr}(FG^\top)\) on the intertwining matrices is positive definite.
+Here \(S_\lambda L\) acts by left multiplication by \(\pow L\),
+so its adjoint acts by \(\pow{(L^\top)}\). Thus the vector
+representing \(\ell\) has the required upper triangular character.
 
 An invariant rectangular matrix is an equivariant map \(M_b\to M_d\).
 Postcomposition defines \(S_\lambda Z\) for every linear map
@@ -461,7 +480,7 @@ independent choices of the \(V\)'s.
 
 \begin{lemma}[Products and support]\label{lem:pieri}
 For a diagram \(\nu\), \(C_\nu\) is the matrix coefficient space
-of \(S_\nu Z\). Multiplication by a minor of size \(h=1\) or \(d-1\)
+of \(S_\nu Z\). Multiplication by a minor of size \(1\le h<d\)
 takes this space into the sum of the \(C_\mu\) obtained by adding
 one box to each of \(h\) distinct rows. In degree \(N\),
 \begin{equation}\label{eq:cauchy}
@@ -469,47 +488,75 @@ one box to each of \(h\) distinct rows. In degree \(N\),
 \end{equation}
 \end{lemma}
 \begin{proof}
-The Cauchy decomposition in degree \(|\nu|\) is multiplicity free
-\cite[(1.1)]{RW}. In the action on polynomial functions, the output
-factor is dual and the input factor is covariant. The entries of
-\(S_\nu Z\) give that summand by the equivariant evaluation above
-in degree \(|\nu|\). They are not all zero, as one sees at the
-projection onto the first \(d\) letters.
+We give a rational proof of the needed part of the Cauchy
+decomposition \cite[(1.1)]{RW}. In each degree the orbit pairing
+expresses any homogeneous polynomial by a linear functional on
+invariant matrices. Its component at a shape \(\lambda\) is determined
+by the values on the corresponding matrix units. More precisely, for
+each fixed equivariant projection \(P:M_b\to[\lambda]\), these
+values are given by the covector
+\[
+  E\longmapsto \ell(EP),\qquad E\in S_\lambda U_d .
+\]
+Substitution \(Z\mapsto LZ\) acts here by precomposition with
+\(S_\lambda L\). Indeed the functional becomes
+\(Y\mapsto\ell(\pow L Y)\) by the orbit pairing. This works
+separately for every projection and every degree, with tensor
+powers taken in that degree. In particular, vanishing of a given
+component is preserved by invertible left and right translations.
 
-With the output flag standard, the product with the first \(h\)
-input columns at every height is a highest-weight vector, using
-opposite triangular groups on the two sides
-\cite[Section~2.4, after (2.7)]{HPPRS}. Its bidegree in the two
-diagonal tori is the pair of weights determined by \(\nu\).
-For arbitrary \(V\)'s each product with this output flag still has
-the same one-sided highest weight. Indeed the first \(h\) rows
-transform by the corresponding triangular determinant. By Cauchy
-decomposition only the \(\nu\) summand has that highest weight.
-Any independent list extends to a basis, and changing the list
-translates the product. For a singular list, complete its longest
-independent prefix instead. Every proper minor using more rows than the
-prefix is zero. Full columns were defined independently of this list.
-The same completion therefore works simultaneously for all
-nonvanishing products with that flag. Conversely the orbit of the nonzero highest-weight
-product spans the summand by irreducibility.
+With the standard output flag, a product for \(\nu\) transforms by
+\(\chi_\nu(L)\) under lower triangular substitutions. At height
+\(h\) the first \(h\) rows transform by the leading triangular
+determinant, independent of the input vectors. Counting the columns
+of height at least \(j\) gives the exponent \(\nu_j\).
+The covector criterion forces every other component to vanish.
+For an arbitrary list complete its longest independent prefix to
+a basis. Every proper minor extending past that prefix vanishes.
+The same basis change therefore treats all nonvanishing products
+simultaneously. It changes each full factor by a determinant scalar.
 
-These arguments can be made after complexification. The polynomial
-identities descend since all coefficient spaces used in the comparison
-are defined over \(\QQ\). Rational invertible matrices are Zariski
-dense, by clearing the determinant denominator and using the polynomial
-identity principle. Consequently a rational invariant subspace
-complexifies to an invariant subspace, and spans of rational translates
-give the same spaces after scalar extension.
+For the reverse inclusion, the leading product using the first
+\(h\) input vectors at each height takes value one at the projection
+onto the first \(d\) letters, as in the usual highest-weight
+construction \cite[Section~2.4]{HPPRS}. Its rational translates
+span the whole component. Here is a direct argument for this
+irreducibility assertion. Invertible rational powers span the square
+invariants. Indeed a functional vanishing on these powers gives a
+polynomial whose product with the determinant vanishes everywhere.
+The polynomial identity principle and the orbit pairing finish the
+argument. Thus the translate span of any nonzero coefficient
+\(Z\mapsto\ell(\pow Z)\) contains all functions
+\[
+  Z\longmapsto\ell(Y\pow Z W)
+\]
+with square invariant \(Y,W\). Choose a unit on which \(\ell\)
+is nonzero. Multiplying on either side by matrix units selects any
+entry of the same component, multiplied by this nonzero scalar.
+The space of products is stable under both changes of variables,
+proving equality.
 
-On the output side multiplication is equivariant. The exterior Pieri
-rule \cite[Ch.~III, Theorem~6.5]{Kraemer} applied before dualizing
-allows exactly the indicated row additions. In the column-length
-convention of \cite[Theorem~1.3]{SW} these are horizontal strips.
-The coefficient assertion in degree \(N\) now follows from
-\eqref{eq:high} and the orbit pairing.
+For clarity we prove the exterior Pieri inclusion directly. It
+holds at every proper height \(h\). It agrees with the exterior
+rule \cite[Ch.~III, Theorem~6.5]{Kraemer}, written as a horizontal
+strip in the column convention of \cite[Theorem~1.3]{SW}. Fix a
+shape \(\lambda\) in degree \(|\nu|+h\) outside the indicated list.
+By translation and multilinearity it suffices to multiply a
+standard-flag product for \(\nu\) by a minor on specified output
+rows \(i_1,\ldots,i_h\), allowing arbitrary input vectors. Repeated
+rows give zero. Induct on \(\sum_r i_r\). Under \(Z\mapsto LZ\)
+the minor expands over row choices \(j_r\le i_r\), with coefficient
+\(\prod_r L_{i_rj_r}\). All terms with any strict inequality
+have zero \(\lambda\)-component by induction. In that component
+the product thus transforms by
+\(\chi_{\nu+\mathbf 1_{\{i_1,\dots,i_h\}}}\).
+The covector criterion forces it to vanish, since the proposed
+weight differs from \(\lambda\), including when it fails to be a
+partition. For height \(d-1\) the omitted row determines the strip.
+Finally \eqref{eq:high} and the orbit pairing give \eqref{eq:cauchy}.
 \end{proof}
 
-\paragraph{A smaller input for the formal proof.}
+\paragraph{A trace proof of the high-space identity.}
 For the rectangular system one can use only the two Pieri inclusions
 and containment of \(C_\lambda\) in the span of the diagonal entries
 of \(P\pow Z E\). Here \(P\) projects equivariantly to a split
@@ -569,6 +616,8 @@ Thus Lemma~\ref{lem:line} applies.
 \section{The chart and the permitted products}\label{sec:chart}
 We first reduce to the centre \(P=[I_d\ 0]\). The extra columns
 in this chart will be indexed by the original \(b\) columns.
+They allow an integral change of variables in Section~\ref{sec:arithmetic}.
+For simultaneous jets the ordinary chart has only \(b-d\) extra columns.
 
 \begin{lemma}[Change of columns]\label{lem:transport}
 If \(J_k(P)\cap L_T=0\) for this enlarged chart, the same holds for
@@ -692,9 +741,9 @@ We use a finite criterion which need not start with a diagram.
 Choose \(C\ge0\) full columns and \(K=F+M\) proper columns of heights
 between \(1\) and \(d-1\), of total size \(N\) including full columns.
 Of the proper columns \(F\) may use independent row lists. The
-remaining \(M\) must use a common row list. The column vectors may
-be chosen independently throughout. The full factor may be a single
-maximal minor raised to power \(C\).
+remaining \(M\) must use a common row list. Choose the input
+vectors independently for each proper minor. The full factor is
+one maximal minor raised to power \(C\).
 
 \begin{definition}[Support]\label{def:tests}
 A test is any such product. Call the list supported if each test
@@ -918,33 +967,77 @@ the order in \(z\) fixed at \(u\). In the first block below \(m\)
 this will give a diagonal matrix with at most one zero. Direct
 expansion gives \(\det H(v,z)=1\).
 
-\paragraph{Binary block data.}
-For \(0\le i\le\lfloor N/2\rfloor\) use the linear assembly of
-square blocks of sizes \(N-2i+1\) into invariant matrices on pairs of binary words.
-Each matrix unit in block \(i\) has image of rank \(f_i\).
-For every rational block tuple \((U_i)_i\), the rank of
-the assembled matrix is \(\sum_i f_i\rk U_i\). For \(H(v,z)^{\otimes N}\), assemble the blocks from
-the following columns, indexed by \(0\le j\le s=N-2i\), in the basis
-\(1,y,\ldots,y^s\).
+\paragraph{Binary blocks from substitution.}
+We construct the coordinates directly, including at the shorter
+lengths used below. Put \(s=N-2i\) for \(0\le i\le\lfloor N/2\rfloor\).
+For any rational \(2\times2\) matrix \(M\) let \(B_i(M)\) have
+columns indexed by \(0\le j\le s\), written in the basis
+\(1,y,\ldots,y^s\), given by
+\[
+ \det(M)^i(M_{11}+M_{21}y)^{s-j}(M_{12}+M_{22}y)^j.
+\]
+Substitution gives \(B_i(ML)=B_i(M)B_i(L)\), also at singular
+matrices. For \(H(v,z)\) this column is
 \begin{equation}\label{eq:column}
  (1-zv(1+vy))^{s-j}(y+z(1+vy))^j .
 \end{equation}
-These are the coefficient data for the binary symmetric powers along
-this particular curve.
+The identity holds as a polynomial in \(v,z\), by evaluation at
+rational pairs.
 
-Indeed \(S_{(N-i,i)}U_2=\det^i\otimes\operatorname{Sym}^{s} U_2\).
-To see this in Young symmetrizer coordinates, antisymmetrize the
-\(i\) columns of height two, then symmetrize the rows
-\cite[Ch.~III, Lemma~2.6 and proof of Corollary~2.7]{Kraemer}.
-The row operation is invariant under permuting the \(s\) remaining
-boxes. The resulting surjection from
-\(\det^i\otimes\operatorname{Sym}^s U_2\) is an isomorphism by
-irreducibility. For any rational matrix \(M\) the \(j\)-th column is
+Each entry of \(B_i(M)\) is homogeneous of degree \(N\) in \(M\).
+Thus the orbit pairing gives a linear map from the square invariant
+algebra to the product of all these matrix algebras, sending
+\(\pow M\) to \((B_i(M))_i\). Powers span, so this map is multiplicative.
+It is surjective. Indeed, interpolating in \(t\) at
+\(D_t=\operatorname{diag}(1,t)\) places in the image the projector
+\(P_k\) onto the coordinates with \(i+j=k\). Induct on \(i\).
+Removing from \(P_i\) the parts in earlier blocks leaves just
+the unit at \((0,0)\) of block \(i\). Multiply on the left and right
+by the tuples for
 \[
- \det(M)^i(M_{11}+M_{21}y)^{s-j}(M_{12}+M_{22}y)^j
+ L=\begin{pmatrix}1&0\\1&1\end{pmatrix},
+ \qquad R=\begin{pmatrix}1&1\\0&1\end{pmatrix},
 \]
-by substitution \(e_1=1,\ e_2=y\). This gives \eqref{eq:column}
-since \(\det H=1\). We also use the coordinates at shorter lengths.
+then on the outside by \(P_{i+a},P_{i+b}\), respectively.
+The result is the unit at \((a,b)\) times
+\(\binom sa\), since the first column for \(L\) is \((1+y)^s\)
+and the first row for \(R\) consists of ones.
+
+For injectivity, encode a joint histogram \((c_{ij})_{i,j=0,1}\)
+by
+\[
+ i=\min(c_{00},c_{11}),\qquad a=c_{10}+c_{11}-i,\qquad
+ b=c_{01}+c_{11}-i .
+\]
+Here \(0\le a,b\le N-2i\). The margins, total and minimum of the
+diagonal determine all four cells, so the invariant dimension is
+at most the number of block entries. We call the inverse map
+assembly and write \(E^i_{ab}\) for its matrix units.
+
+The trace after assembly vanishes on off-diagonal units and has
+one value \(r_i\) on the diagonal units of each block, by cyclicity.
+The assembled \(P_k\) has trace \(\binom Nk\) by counting words,
+so \(\sum_{i\le k}r_i=\binom Nk\) for \(2k\le N\).
+Subtraction gives \(r_i=f_i\). For a tuple \(U\), choose
+\(V\) blockwise with \(UVU=U\). Then \(UV\) is idempotent
+of the same rank as \(U\) in each block, and the same is true after
+assembly. Taking traces gives the rank formula
+\(\sum_i f_i\rk U_i\), in particular rank \(f_i\) for each unit.
+
+This calculation also identifies the usual two-row Young
+coordinates \cite[Ch.~III, Lemma~2.6]{Kraemer}. In the row-symmetric
+quotients use the two rows of a matrix \(Z\) as commuting variables.
+Alternating a double column with letters \(a,b\) gives
+\(Z_{1a}Z_{2b}-Z_{1b}Z_{2a}\), hence zero or a signed determinant.
+The remaining \(s\) entries contribute only the number \(j\) of
+second letters. The resulting space is spanned by
+\[
+ Y_j(Z)=\det(Z)^i Z_{11}^{s-j} Z_{12}^j .
+\]
+Each occurs by choosing all double columns in order. These are
+independent because \(Y_j(Z)=B_i(Z)_{0j}\) and the tuples span.
+The identity \(Y_j(ZM)=\sum_a B_i(M)_{aj}Y_a(Z)\) identifies
+the action with \(\det^i\otimes\operatorname{Sym}^s\).
 
 \paragraph{An alternative binary support test.}
 In the enlarged chart each \(E_a\)
@@ -958,17 +1051,26 @@ the rational span of
 Here \(e_x\) is a word basis vector and \(c^\top\) an arbitrary
 covector on the column words.
 
-To prove the assertion, fix a rational basis vector of the Specht
-factor in the output summand of type \((N-i,i)\). Tensor it with the
-highest vector \((e_1\wedge e_2)^{\otimes i}\otimes e_1^{N-2i}\)
-in the multiplicity space just described. In word coordinates its
-diagonal weight \((N-i,i)\) puts it in the span of words with exactly
-\(i\) second letters. Its \(\mathrm{GL}_2(\QQ)\)-orbit spans the
-whole copy of the multiplicity space by irreducibility and the
-density argument of Section~\ref{sec:inputs}. Varying the Specht
-basis vector thus spans the entire output summand. Each column of
-\(E_a\) lies there. Attach the corresponding coordinate covector
-to each column and sum to obtain \eqref{eq:probe}.
+For the rectangular construction fix a diagonal unit \(E=E^i_{aa}\).
+Take a basis \(Y_b\) of the rectangular invariants satisfying
+\(EY=Y\). These spaces for the different \(E\)'s sum directly to
+all rectangular invariants by the matrix unit rules. Choose
+\(Z_c\) in the same space dual to this basis for the trace pairing,
+scaled so that \(\operatorname{tr}(Y_b Z_c^\top)=f_i\delta_{bc}\).
+This is possible by positivity of the sum of squares.
+The corner \(EY_b Z_c^\top E\) is scalar on \(E\), and the trace
+identifies it with \(\delta_{bc}E\). Factoring \(E=CD\) with
+\(DC=I_{f_i}\) gives the extraction maps \(D,Z_c^\top C\).
+They kill the other diagonal summands, while \(Y_b=C(DY_b)\)
+gives the rank bound. This constructs the rectangular data in
+Definition~\ref{def:blocks}.
+
+Now \(E^i_{0a}Y_b\) has weight \(i\) under \(\pow{D_t}\).
+Already \(t=2\) forces its rows to vanish except at words with
+exactly \(i\) second letters. Recover \(Y_b\) by left multiplication
+by \(E^i_{a0}\). This square invariant is a linear combination
+of powers. Expanding each resulting product by rows proves
+\eqref{eq:probe}, with no restriction on the input columns.
 
 \begin{lemma}\label{lem:binarytests}
 If the indices from \(m\) through the central index are high,
@@ -999,7 +1101,7 @@ now gives \eqref{eq:expansion}.
 \end{proof}
 
 \begin{proposition}\label{prop:two}
-Under the binary block data, if \(f_i\le T\) for \(i<m\) and
+If \(f_i\le T\) for \(i<m\) and
 \(f_m>T\), then \(B\in J_{K+1}(I_2)\cap L_T\) and
 \(\rk B\ge r f_{m-1}>T\).
 \end{proposition}
@@ -1078,10 +1180,9 @@ the rank is therefore at least
 \]
 For comparison, rewrite \eqref{eq:hook} as a multinomial times
 \(\prod_{i<j}(l_i-l_j)/(l_i-(d-j))\).
-Every factor is at most one. In row one, each \(2\le j\le d\)
-has \(\lambda_j\ge c\). Equivalently, matching the numerator
-to descending factors of \(l_1!\), the first loss at \(j=2\)
-is at most \((a+1-c)/(a+1)\). Hence
+For \((i,j)=(1,2)\) the factor is \((a+1-b_0)/(a+1)\),
+at most \(u/(a+1)\) since \(b_0\ge c\). Every other factor
+is at most one. Hence
 \[
  f^\lambda\le U=\frac{N!}{a!c!D}\frac{u}{a+1}
     =\frac{N!}{(a+c)!D}f^{(a,c)},\qquad
@@ -1447,7 +1548,9 @@ paragraph we use finite hypotheses. Suppose a list with
 \eqref{eq:gap} even with one fewer free factor. For \(d=2\) count
 linear factors only once. By Lemma~\ref{lem:duality}, a nonzero
 intersection is equivalent to a nonzero relation on the prescribed
-jets of \(\mathcal P_T\).
+jets of \(\mathcal P_T\). First we force a line. A full column
+then forces a common row space. In dimension at least three we
+will use a second high shape to exclude a semisimple direction.
 
 \begin{lemma}[Reduction to a pencil]\label{lem:pencil}
 A nonzero relation forces collinearity, lives on the one-variable
@@ -1697,8 +1800,10 @@ formula there for every rational \(2\times2\) matrix. Write
 from \(0\) to \(N-2i\). Assembly is injective by the rank formula
 and surjective onto the square invariant matrices since its image
 contains all powers. Substitution respects multiplication on the
-tuples representing powers. These tuples span by injectivity, so
-the assembled units obey the matrix unit rules. Their diagonal sum
+tuples representing powers. Every assembled matrix is a linear
+combination of powers. By injectivity the same combination of
+their tuples gives the original tuple. Hence the assembled units
+obey the matrix unit rules. Their diagonal sum
 is the identity. With \(D_t=\operatorname{diag}(1,t)\) we have
 \[
  D_t^{\otimes N} E^i_{ab}=t^{i+a} E^i_{ab}.
@@ -1805,7 +1910,9 @@ limits the first detectable order. For \(N=6,T=5\) the dimensions
 are \(1,5,9,5\), so \(K=2\) and \(K_{\rm eff}=1\).
 
 \begin{theorem}[Several binary centres]\label{thm:binaryline}
-Suppose \(r_0=\lfloor N/2\rfloor,\ K\ge1,\ r\ge2,\ S=K+2\).
+Let \(d=2\). Suppose that the high indices are exactly
+\(m,\ldots,\lfloor N/2\rfloor\). Put \(K=N-2m\) and assume
+\(K\ge1,\ r\ge2,\ S=K+2\).
 Then \(W\cap L_T\ne0\) exactly for collinear centres with a common
 row space. Equivalently \([X_i]=[(I+z_iR)X_0]\) for a full-rank
 \(X_0\), a nonscalar rational \(R\) and distinct rational \(z_i\).
@@ -1921,7 +2028,21 @@ multiple of \(G_T(Y)\). Multiply by \(\pow V\) to obtain the last
 divisibility. Approximation by zero gives the first, and
 Lemma~\ref{lem:local} the second. In Smith coordinates a denominator
 for the right inverse must clear each diagonal factor and their
-least common multiple suffices.
+least common multiple suffices. For completeness, one can pass
+from an arbitrary diagonalization to a divisibility chain by choosing
+lexicographically least absolute diagonal entries. If two nonzero
+entries \(a,b\) in that order satisfy \(a\nmid b\), put
+\(g=\gcd(a,b)>0\), \(a=gx,\ b=gy\) and choose \(xu+yv=1\).
+Then
+\[
+ \begin{pmatrix}a&0\\0&b\end{pmatrix}
+ =\begin{pmatrix}x&-v\\y&u\end{pmatrix}
+ \begin{pmatrix}g&0\\0&gxy\end{pmatrix}
+ \begin{pmatrix}ux&vy\\-1&1\end{pmatrix}.
+\]
+Both outer matrices are unimodular and \(g<|a|\), a contradiction.
+The absolute value of the final factor therefore equals the least
+common multiple, simultaneously at every prime.
 \end{proof}
 
 \begin{theorem}[Two order statistics]\label{thm:smith}
@@ -2169,58 +2290,45 @@ for larger totals. Theorem~\ref{thm:height} concerns a different
 quantifier, varying the centre while fixing the length.
 
 \paragraph{Checked statements.}
-The Lean development uses Lean 4.35.0 and mathlib at revision
-\texttt{56a005855ea1}. The entry point is
-\texttt{OsculatingCongruences.lean}. In the namespace
-\texttt{OsculatingCongruences}, the general criterion
-\texttt{Descent.criterion}, the polarizations in
-\texttt{Polarization}, the duality in \texttt{Jet.Multi} and
-the numerical optimizer theorems in \texttt{Jet.Cost} require
-no representation data. The two simultaneous cutoff statements are
-\texttt{Jet.Uniform.uniform\_binary\_cutoff} and
-\texttt{Jet.Uniform.uniform\_cutoff}. The finite obstruction in
-higher dimension is \texttt{Mixed.maximum\_obstruction}.
-The critical theorem for varying rates is
-\texttt{Critical.varying\_classification}. Integral bounds,
-valuations and nonuniformity are in \texttt{Arithmetic}.
+The entry point \texttt{OsculatingCongruences.lean} uses Lean
+4.35.0 and mathlib at revision \texttt{56a005855ea1}. All names
+below are relative to \texttt{OsculatingCongruences}.
+The general criterion \texttt{Descent.criterion}, the polarizations
+in \texttt{Polarization}, the jet duality in \texttt{Jet.Multi}
+and the numerical optimizations in \texttt{Jet.Cost} require no
+representation inputs. The direct binary construction
+\texttt{Binary.realization} proves the assembly, ranks, invariance
+and substitution formulas at every length. The enlarged rectangular
+blocks and \eqref{eq:probe} are constructed in
+\texttt{Two.Pieri.realization}. The consequences include
+\texttt{Binary.uniform}, \texttt{Binary.finite\_cutoff} and
+\texttt{Binary.critical\_line}. The alternative argument by
+\eqref{eq:divtest} is independent of the rectangular construction.
 
-\paragraph{External inputs.}
-The formal statements using representation theory are implications.
-The construction from the classical results of
-Section~\ref{sec:inputs} is outside Lean. 
+\paragraph{Classical input in general dimension.}
+The general results are formalized as implications from
+\texttt{Schur.SpechtTheorem}. For every degree this states existence
+of abstract rational modules for the partitions with at most \(d\)
+rows. The inputs are Schur's lemma and \eqref{eq:hook} on their
+complexifications, the rational tensor decomposition by evaluation,
+and the highest-weight property for vectors in Section~\ref{sec:inputs}.
+These classical results are external. Lean proves the descent to
+\(\QQ\) and the covector criterion. Only the output alphabet needs
+the decomposition. Input multiplicity spaces use the same modules,
+also when \(b>d\).
 
-The input \texttt{Representation.Model} takes the two multiplication inclusions
-of Lemma~\ref{lem:pieri}, simple factors with scalar commutant, and
-the one-way containment of the common-flag products in their
-compression coefficients. The specified dimensions are given by
-\eqref{eq:hook}, or by the binary differences. Lean proves the
-reverse inclusion needed for valuations. The square input
-\texttt{Witness.SimpleFactors} takes the rational units and their
-extractions, dimension formula and simple coefficient spaces containing
-both the corresponding entry and \eqref{eq:seed}.
-The binary input \texttt{Two.Coordinates} consists of the block
-assembly, ranks and \eqref{eq:column}, used at the indicated active
-lengths. Invariance of the individual units is required when used
-to exhibit a low-span expansion. Each input refers to ordinary
-word matrices before any passage to jets. The changes of coordinates,
-width comparisons, interpolation, obstruction and critical direction
-arguments are checked from those data.
-
-For the finite binary refinements, \texttt{Binary.Data} additionally
-specifies the assembly of every square power from
-\(\det^i\otimes\operatorname{Sym}^{N-2i}\), with invariant units.
-Lean proves multiplicativity by substitution on the tuples
-representing powers. These span because powers span the invariant
-space and the rank formula implies injectivity.
-The proof via \texttt{Two.Pieri.Data.generated} takes
-\eqref{eq:probe} as input. Its rational realization is proved in
-Section~\ref{sec:two}. The alternative \texttt{Binary.direct\_tail}
-uses \eqref{eq:divtest} and only \texttt{Binary.Data}, as does
-\texttt{Binary.direct\_finite\_threshold} at one centre.
-The corresponding several-centre result is
-\texttt{TwoFinite.direct\_binary\_line}, with ranks in
-\texttt{TwoFinite.Chart}. Its pencil condition is equivalent to
-collinearity and equality of row spaces by \texttt{TwoFinite.chart\_iff}.
+From these facts Lean constructs the rectangular projections and
+inclusions, proves the rank formula, and identifies the flag-product
+spaces with the individual coefficient spaces. It deduces the
+exterior multiplication rule by induction on row indices and
+constructs the square factors for \eqref{eq:line}. In
+\texttt{Schur.SpechtTheorem} the resulting theorems include
+\texttt{obstruction}, \texttt{uniform}, \texttt{varying} and
+\texttt{fixed}. In the same namespace \texttt{uniform\_integral},
+\texttt{smith}, \texttt{gap} and \texttt{no\_bound} give the
+arithmetic conclusions. The construction of a common Smith
+diagonal in \texttt{Arithmetic.chain\_exists} is independent of
+the representation theory.
 
 \paragraph{Project reference.}
 \url{https://github.com/ixixi/osculating-space-congruences}
@@ -2258,6 +2366,10 @@ of \(\mathbb P^n\)}, \href{https://arxiv.org/abs/0807.2455v2}{arXiv:0807.2455v2}
 A.~Bernardi, M.~V.~Catalisano, A.~Gimigliano and M.~Id\`a,
 \emph{Osculating varieties of Veronesean and their higher secant
 varieties}, \href{https://arxiv.org/abs/math/0403132v1}{arXiv:math/0403132v1} (2004).
+\bibitem{Goodman}
+R.~Goodman,
+\href{https://sites.math.rutgers.edu/~goodman/pub/webnuslect.pdf}{\emph{Multiplicity-Free Spaces and Schur--Weyl--Howe Duality}},
+lecture notes, Lecture~3.
 \bibitem{Gottlieb}
 D.~H.~Gottlieb, \href{https://www.math.purdue.edu/~gottlieb/Bibliography/5.pdf}{\emph{A certain class of incidence matrices}},
 Proc. Amer. Math. Soc. \textbf{17} (1966), 1233--1237.
@@ -2275,6 +2387,10 @@ second edition, \href{https://certxiv.org/pdf/certxiv:2612.00081v2.pdf}{certXiv:
 Y.~Odagiri, \emph{Harmonic cutoffs and the rank cost of symmetry in
 lifting sign matrices}, preprint, 26 December 2026,
 \href{https://doi.org/10.5281/zenodo.25648248}{doi:10.5281/zenodo.25648248}.
+\bibitem{PTY}
+D.~Petersen, M.~Tavakol and Q.~Yin, \emph{Tautological classes
+with twisted coefficients},
+\href{https://arxiv.org/abs/1705.08875v2}{arXiv:1705.08875v2} (2020).
 \bibitem{RW}
 C.~Raicu and J.~Weyman, \emph{Local cohomology with support in
 generic determinantal ideals},

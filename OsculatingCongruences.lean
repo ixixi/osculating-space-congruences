@@ -17,3 +17,8 @@ public import OsculatingCongruences.BinarySharp
 public import OsculatingCongruences.CriticalExample
 public import OsculatingCongruences.TwoFiniteTheorem
 public import OsculatingCongruences.TwoFiniteChartDirect
+public import OsculatingCongruences.SchurDual
+public import OsculatingCongruences.SchurExpansion
+public import OsculatingCongruences.SchurArithmetic
+public import OsculatingCongruences.BinaryYoung
+public import OsculatingCongruences.SchurExample
