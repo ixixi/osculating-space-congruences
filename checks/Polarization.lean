@@ -1,0 +1,107 @@
+import OsculatingCongruences.Polarization
+
+#check OsculatingCongruences.Polarization.unused
+#print OsculatingCongruences.Polarization.unused
+#print axioms OsculatingCongruences.Polarization.unused
+#check OsculatingCongruences.Polarization.all_used
+#print OsculatingCongruences.Polarization.all_used
+#print axioms OsculatingCongruences.Polarization.all_used
+#check OsculatingCongruences.Polarization.avoiding
+#print OsculatingCongruences.Polarization.avoiding
+#print axioms OsculatingCongruences.Polarization.avoiding
+#check OsculatingCongruences.Polarization.cancel
+#print OsculatingCongruences.Polarization.cancel
+#print axioms OsculatingCongruences.Polarization.cancel
+#check OsculatingCongruences.Polarization.bijection_sum
+#print OsculatingCongruences.Polarization.bijection_sum
+#print axioms OsculatingCongruences.Polarization.bijection_sum
+#check OsculatingCongruences.Polarization.symm
+#print OsculatingCongruences.Polarization.symm
+#print axioms OsculatingCongruences.Polarization.symm
+#check OsculatingCongruences.Polarization.symmJet
+#print OsculatingCongruences.Polarization.symmJet
+#print axioms OsculatingCongruences.Polarization.symmJet
+#check OsculatingCongruences.Polarization.layer_apply
+#print OsculatingCongruences.Polarization.layer_apply
+#print axioms OsculatingCongruences.Polarization.layer_apply
+#check OsculatingCongruences.Polarization.diagonal
+#print OsculatingCongruences.Polarization.diagonal
+#print axioms OsculatingCongruences.Polarization.diagonal
+#check OsculatingCongruences.Polarization.polarization
+#print OsculatingCongruences.Polarization.polarization
+#print axioms OsculatingCongruences.Polarization.polarization
+#check OsculatingCongruences.Polarization.symm_mem
+#print OsculatingCongruences.Polarization.symm_mem
+#print axioms OsculatingCongruences.Polarization.symm_mem
+#check OsculatingCongruences.Polarization.layer_mem_symmJet
+#print OsculatingCongruences.Polarization.layer_mem_symmJet
+#print axioms OsculatingCongruences.Polarization.layer_mem_symmJet
+#check OsculatingCongruences.Polarization.symmJet_eq_jet
+#print OsculatingCongruences.Polarization.symmJet_eq_jet
+#print axioms OsculatingCongruences.Polarization.symmJet_eq_jet
+#check OsculatingCongruences.Polarization.at_zero
+#print OsculatingCongruences.Polarization.at_zero
+#print axioms OsculatingCongruences.Polarization.at_zero
+#check OsculatingCongruences.Polarization.over_order
+#print OsculatingCongruences.Polarization.over_order
+#print axioms OsculatingCongruences.Polarization.over_order
+#check OsculatingCongruences.Polarization.at_top
+#print OsculatingCongruences.Polarization.at_top
+#print axioms OsculatingCongruences.Polarization.at_top
+#check OsculatingCongruences.Polarization.at_two
+#print OsculatingCongruences.Polarization.at_two
+#print axioms OsculatingCongruences.Polarization.at_two
+#check OsculatingCongruences.Polarization.at_two_equal
+#print OsculatingCongruences.Polarization.at_two_equal
+#print axioms OsculatingCongruences.Polarization.at_two_equal
+#check OsculatingCongruences.Polarization.positions
+#print OsculatingCongruences.Polarization.positions
+#print axioms OsculatingCongruences.Polarization.positions
+#check OsculatingCongruences.Polarization.selected
+#print OsculatingCongruences.Polarization.selected
+#print axioms OsculatingCongruences.Polarization.selected
+#check OsculatingCongruences.Polarization.leftPart
+#print OsculatingCongruences.Polarization.leftPart
+#print axioms OsculatingCongruences.Polarization.leftPart
+#check OsculatingCongruences.Polarization.rightPart
+#print OsculatingCongruences.Polarization.rightPart
+#print axioms OsculatingCongruences.Polarization.rightPart
+#check OsculatingCongruences.Polarization.size_positions
+#print OsculatingCongruences.Polarization.size_positions
+#print axioms OsculatingCongruences.Polarization.size_positions
+#check OsculatingCongruences.Polarization.combine
+#print OsculatingCongruences.Polarization.combine
+#print axioms OsculatingCongruences.Polarization.combine
+#check OsculatingCongruences.Polarization.combine_left
+#print OsculatingCongruences.Polarization.combine_left
+#print axioms OsculatingCongruences.Polarization.combine_left
+#check OsculatingCongruences.Polarization.combine_right
+#print OsculatingCongruences.Polarization.combine_right
+#print axioms OsculatingCongruences.Polarization.combine_right
+#check OsculatingCongruences.Polarization.positions_combine
+#print OsculatingCongruences.Polarization.positions_combine
+#print axioms OsculatingCongruences.Polarization.positions_combine
+#check OsculatingCongruences.Polarization.combine_parts
+#print OsculatingCongruences.Polarization.combine_parts
+#print axioms OsculatingCongruences.Polarization.combine_parts
+#check OsculatingCongruences.Polarization.combine_inj
+#print OsculatingCongruences.Polarization.combine_inj
+#print axioms OsculatingCongruences.Polarization.combine_inj
+#check OsculatingCongruences.Polarization.fullSymm
+#print OsculatingCongruences.Polarization.fullSymm
+#print axioms OsculatingCongruences.Polarization.fullSymm
+#check OsculatingCongruences.Polarization.combine_product
+#print OsculatingCongruences.Polarization.combine_product
+#print axioms OsculatingCongruences.Polarization.combine_product
+#check OsculatingCongruences.Polarization.fullSymm_eq
+#print OsculatingCongruences.Polarization.fullSymm_eq
+#print axioms OsculatingCongruences.Polarization.fullSymm_eq
+#check OsculatingCongruences.Polarization.fullJet
+#print OsculatingCongruences.Polarization.fullJet
+#print axioms OsculatingCongruences.Polarization.fullJet
+#check OsculatingCongruences.Polarization.fullJet_eq_jet
+#print OsculatingCongruences.Polarization.fullJet_eq_jet
+#print axioms OsculatingCongruences.Polarization.fullJet_eq_jet
+#check OsculatingCongruences.Polarization.average_eq_jet
+#print OsculatingCongruences.Polarization.average_eq_jet
+#print axioms OsculatingCongruences.Polarization.average_eq_jet

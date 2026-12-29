@@ -1,0 +1,61 @@
+import OsculatingCongruences.TwoFiniteChartDirect
+
+#check OsculatingCongruences.TwoFinite.Collinear
+#print OsculatingCongruences.TwoFinite.Collinear
+#print axioms OsculatingCongruences.TwoFinite.Collinear
+
+#check OsculatingCongruences.TwoFinite.CommonRows
+#print OsculatingCongruences.TwoFinite.CommonRows
+#print axioms OsculatingCongruences.TwoFinite.CommonRows
+
+#check OsculatingCongruences.TwoFinite.row_span_le_iff
+#print OsculatingCongruences.TwoFinite.row_span_le_iff
+#print axioms OsculatingCongruences.TwoFinite.row_span_le_iff
+
+#check OsculatingCongruences.TwoFinite.line_of_parameters
+#print OsculatingCongruences.TwoFinite.line_of_parameters
+#print axioms OsculatingCongruences.TwoFinite.line_of_parameters
+
+#check OsculatingCongruences.TwoFinite.pencil_at
+#print OsculatingCongruences.TwoFinite.pencil_at
+#print axioms OsculatingCongruences.TwoFinite.pencil_at
+
+#check OsculatingCongruences.TwoFinite.common_rows_of_pencil
+#print OsculatingCongruences.TwoFinite.common_rows_of_pencil
+#print axioms OsculatingCongruences.TwoFinite.common_rows_of_pencil
+
+#check OsculatingCongruences.TwoFinite.pencil_iff_geometry
+#print OsculatingCongruences.TwoFinite.pencil_iff_geometry
+#print axioms OsculatingCongruences.TwoFinite.pencil_iff_geometry
+
+#check OsculatingCongruences.TwoFinite.boundary_geometry
+#print OsculatingCongruences.TwoFinite.boundary_geometry
+#print axioms OsculatingCongruences.TwoFinite.boundary_geometry
+
+#check OsculatingCongruences.TwoFinite.chart_iff
+#print OsculatingCongruences.TwoFinite.chart_iff
+#print axioms OsculatingCongruences.TwoFinite.chart_iff
+
+#check OsculatingCongruences.TwoFinite.intersection_iff_geometry
+#print OsculatingCongruences.TwoFinite.intersection_iff_geometry
+#print axioms OsculatingCongruences.TwoFinite.intersection_iff_geometry
+
+#check OsculatingCongruences.TwoFinite.direct_boundary
+#print OsculatingCongruences.TwoFinite.direct_boundary
+#print axioms OsculatingCongruences.TwoFinite.direct_boundary
+
+#check OsculatingCongruences.TwoFinite.necessary_geometry
+#print OsculatingCongruences.TwoFinite.necessary_geometry
+#print axioms OsculatingCongruences.TwoFinite.necessary_geometry
+
+#check OsculatingCongruences.TwoFinite.direct_binary_line
+#print OsculatingCongruences.TwoFinite.direct_binary_line
+#print axioms OsculatingCongruences.TwoFinite.direct_binary_line
+
+#check OsculatingCongruences.TwoFinite.direct_all_bounded
+#print OsculatingCongruences.TwoFinite.direct_all_bounded
+#print axioms OsculatingCongruences.TwoFinite.direct_all_bounded
+
+#check OsculatingCongruences.TwoFinite.direct_contrast
+#print OsculatingCongruences.TwoFinite.direct_contrast
+#print axioms OsculatingCongruences.TwoFinite.direct_contrast

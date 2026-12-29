@@ -1,0 +1,2286 @@
+\documentclass[11pt,a4paper]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+
+\newcommand{\PaperTitle}{Jet Separation and Low-Rank Congruences for Kronecker Powers}
+\newcommand{\VersionDate}{29 December 2026}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries \PaperTitle}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace \VersionDate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[1]
+
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Inv}{\mathcal M}
+\newcommand{\pow}[1]{{#1}^{\otimes N}}
+\newcommand{\HT}{\mathcal H_T}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\begin{abstract}
+Consider integral matrices on pairs of words, invariant under simultaneous
+permutations of positions. At each prime \(p\) we compare the best
+congruence precision attainable by an invariant matrix over the
+\(p\)-adic integers of rank at most \(T\) with the precision allowed by
+the integral equations of the rational low-rank span.
+We give an intersection criterion for bounded loss and determine the
+first failure on sums of osculating spaces of Kronecker powers.
+
+Fix the row alphabet size \(d\ge2\). For all sufficiently large lengths
+\(N\), uniformly when \((\log T)/N\) stays below \(\log d\) by a fixed
+positive amount, let \(K\) be the largest row difference
+\(\lambda_1-\lambda_d\) of a partition of \(N\) with at most \(d\)
+parts and Specht dimension greater than \(T\).
+The corresponding polynomial system separates jets of total length
+at most \(K+1\) at arbitrary projectively distinct full-row-rank centres.
+At one centre the ratio becomes unbounded at order \(K+1\).
+For \(d\ge3\) and a limiting rate strictly between zero and \(\log d\),
+failure at total length \(K+2\) at two or more centres occurs precisely
+on rank-one square-zero shear lines. We compute the rank of the unique
+obstruction up to scale. For two rows we determine the exact order at
+one centre for every length with a nonempty set of high indices.
+We also give integral bounds, exact valuations
+on pure powers and a logarithmic correction to the cutoff.
+We derive the rational representation data from classical results.
+The Lean proofs of the cutoff theorems take these data as inputs.
+\end{abstract}
+
+\section{Two moduli and the order of contact}\label{sec:problem}
+Fix positive integers \(N,T\) and \(2\le d\le b\).
+Rows and columns are words of length \(N\) on \(d\) and \(b\) letters.
+Write \(\Inv(R)\) for the matrices over \(R\) invariant under simultaneous
+permutation of the positions in the two words. All ranks are matrix ranks. We write \(\ZZ_p\) for the \(p\)-adic integers.
+Put
+\[
+ L_T=\Span_{\QQ}\{B\in\Inv(\QQ):\rk B\le T\}.
+\]
+An integer matrix in this space can be a sum of many terms of rank at
+most \(T\). We ask how much is lost by imposing just the linear
+equations shared by those terms.
+
+For \(Y\in\Inv(\ZZ)\setminus L_T\) define
+\begin{align}
+ s_p(Y)&=\max\{j\ge0:\ \exists B\in\Inv(\ZZ_p),\
+        \rk_{\QQ_p}B\le T,\ B\equiv Y\pmod{p^j}\},\notag\\
+ F_T(Y)&=\prod_p p^{s_p(Y)},\qquad
+ G_T(Y)=\gcd_{\ell}|\ell(Y)|,\qquad Q_T(Y)=G_T(Y)/F_T(Y).
+ \label{eq:moduli}
+\end{align}
+The forms \(\ell\) are all integer linear forms on the invariant lattice
+whose rational extensions vanish on \(L_T\). The approximant may vary
+with the prime. Write \(\mathcal B_T(W)\) for boundedness of \(Q_T\)
+on the integer points of \(W\setminus L_T\) having full row rank.
+
+For a matrix \(X\in\Mat_{d,b}(\QQ)\) of rank \(d\), use the directional
+coefficient definition of the osculating space
+\begin{equation}\label{eq:jet}
+ J_k(X)=\Span_{\QQ}\{[z^j](X+zD)^{\otimes N}:
+      D\in\Mat_{d,b}(\QQ),\ 0\le j\le k\}.
+\end{equation}
+Equivalently, place \(j\) labelled directions in distinct positions,
+fill the others with \(X\), and sum over all placements. Indeed, for
+\(D_1,\ldots,D_j\) the sum equals
+\[
+ \sum_{S\subseteq\{1,\ldots,j\}}(-1)^{|S|}
+ [z^j]\Bigl(X+z\sum_{i\notin S}D_i\Bigr)^{\otimes N}.
+\]
+Inclusion and exclusion retains just the terms using every direction
+once. Setting all directions equal gives \(j!\) times the directional
+coefficient. Summing over permutations of all \(N\) labelled factors
+adds a factor \((N-j)!\) for \(j\le N\). For \(j>N\) both the placement
+sum and the coefficient vanish.
+
+At a single point the centre stays fixed when we vary the directions and form rational
+linear combinations. The finite-dimensional question is whether the bound
+in \(\mathcal B_T(J_k(X))\) can be chosen independently of the coefficients
+in these combinations. We allow it to depend on \(X,N,T,k\).
+
+\paragraph{Context.}
+For one modulus and unrestricted lifts, the Smith diagonal determines
+the minimum rank \cite[Lemma~8]{Nilsson}. In the invariant binary
+setting, Odagiri \cite[Definition~1.1 and Theorems~1.2, 3.2]{Signs}
+studies sign matrices modulo four and characterizes which moduli
+allow the removal of a final interval of harmonic blocks of an
+integer matrix. Here the approximants must be invariant, and we
+compare a rank constraint with its rational span as the modulus varies.
+
+The geometric counterpart of \eqref{eq:jet} is the osculating space
+at a Veronese point \cite[Remark~2.2, (*)]{BCGIearly}. Bernardi et al.\
+\cite[Section~1.1 and Lemma~1.2]{BCGI} relate higher secants of the
+osculating variety to interpolation at general points. Our centres may be arbitrary full-rank points. The test polynomials must use only specified components
+of the invariant dual. This restriction calls for one common row
+flag across several minors.
+
+\paragraph{The cutoff.}
+Pad partitions of \(N\) with zeroes to length \(d\). For a partition
+\(\lambda\), write \(l_i=\lambda_i+d-i\). For the Specht dimensions and the selected shapes put
+\begin{equation}\label{eq:hook}
+ f^\lambda=N!\,\frac{\prod_{i<j}(l_i-l_j)}{\prod_i l_i!},\qquad
+ \HT=\{\lambda:f^\lambda>T\},\qquad
+ K=\max_{\lambda\in\HT}(\lambda_1-\lambda_d).
+\end{equation}
+We use \(K\) only when \(\HT\) is nonempty. In two rows this gives
+\(f_i=\binom Ni-\binom N{i-1}\) for the Specht dimension at \((N-i,i)\).
+Binomial coefficients are zero when the lower index is out of range.
+All logarithms are natural.
+
+Write \(s_i\ge1\) for the length requested at the point \([X_i]\).
+The centres \(X_i\) are rational of full row rank and the projective
+points are distinct. Set
+\[
+ S=\sum_{i=1}^r s_i,\qquad W=\sum_{i=1}^r J_{s_i-1}(X_i),\qquad
+ \mathcal P_T=\{Z\mapsto \ell(Z^{\otimes N}):\ell\in L_T^\perp\}.
+\]
+Here the annihilator is taken over \(\QQ\). To separate these jets
+means to realize arbitrary Taylor polynomials of degrees less than
+\(s_i\) in affine projective charts at all the points simultaneously.
+Each such polynomial has \(\binom{db+s_i-2}{db-1}\) coefficients.
+
+\begin{theorem}[Uniform separation and the first failure]\label{thm:rate}
+Fix \(d\ge2\) and \(\varepsilon>0\). For all sufficiently large \(N\)
+depending only on these two parameters, all integers
+\(1\le T\le\exp(N(\log d-\varepsilon))\) and every \(b\ge d\),
+the set \(\HT\) is nonempty and the following hold.
+\begin{enumerate}
+\item If \(S\le K+1\), then \(\mathcal P_T\) separates the jets,
+\(W\cap L_T=0\) and \(\mathcal B_T(W)\) holds.
+\item For any full-row-rank centre \(X\),
+\(\mathcal B_T(J_k(X))\) holds exactly when \(k\le K\).
+The space \(J_{K+1}(X)\cap L_T\) contains a matrix of rank greater than \(T\).
+\end{enumerate}
+Now let \(d\ge3\) and \((\log T)/N\to t\in(0,\log d)\).
+For all sufficiently large \(N\) along this sequence, if \(r\ge2\) and
+\(S=K+2\), the following three conditions are equivalent.
+\begin{enumerate}
+\item[\rm(i)] \(\mathcal B_T(W)\) fails.
+\item[\rm(ii)] \(W\cap L_T\ne0\).
+\item[\rm(iii)] For a rational \(d\times b\) matrix \(X_0\) of rank \(d\),
+a rational \(d\times d\) matrix \(R\) with \(\rk R=1,\ R^2=0\),
+and distinct \(z_i\in\QQ\),
+\[
+ [X_i]=[(I_d+z_iR)X_0]\quad(1\le i\le r).
+\]
+\end{enumerate}
+In this case the intersection has dimension one. Every nonzero element
+has the same rank, given in \eqref{eq:shearrank}, and this rank exceeds \(T\).
+\end{theorem}
+
+The theorem concerns the matrices themselves. Its proof uses the
+rational constructions in Section~\ref{sec:inputs}. The corresponding
+Lean statements assume those constructions as detailed in
+Section~\ref{sec:scope}.
+
+For pure powers all lengths are one. Thus \(K+2\) is the least
+number of distinct projective centres giving unbounded loss in the
+last regime. Collinearity alone does not suffice.
+
+\begin{example}\label{ex:first}
+Take \(d=b=3,N=10,T=75\). Here \(K=6\). Seven distinct full-rank
+points impose independent conditions on \(\mathcal P_T\).
+At eight distinct points \(X_i\) on \(I_3+zE_{13}\) the evaluations
+on \(\mathcal P_T\) have a unique relation up to scale. Its coefficients
+\(c_i\) give a matrix \(\sum_i c_i\pow{X_i}\) of rank \(342\).
+The eight powers themselves are independent. At eight distinct full-rank
+points on \(\operatorname{diag}(1+z,1,1)\) even the evaluations on
+\(\mathcal P_T\) are independent. Section~\ref{sec:example} checks the finite hypotheses
+that allow these conclusions without an asymptotic bound on \(N\).
+\end{example}
+
+\paragraph{Why the threshold is a width.}
+View each proper column of a Young diagram as the size of a minor.
+For interpolation each such column can supply a linear term or
+kill the value at a different point. Along a shear, every such
+minor has degree at most one, while a full determinant is constant.
+The number of proper columns is exactly the width in \eqref{eq:hook}.
+Forcing a rank above \(T\) at one point requires a different argument
+from counting conditions. We combine a two-letter mixed coefficient
+with a partition-dependent count of active positions.
+
+\paragraph{Relation to interpolation.}
+We use the length convention of jet ampleness
+\cite[equation~(1)]{GZ} for a selected subsystem on the full-rank
+locus. For square matrices of size \(d\ge3\) the rank-one directions, modulo the
+identity, also occur in the description of minimal rational curves
+on the wonderful compactification of the adjoint group of type A
+\cite[Theorem~1.1(iii) and Proposition~5.1]{BF}.
+In that description rank-one directions can be semisimple or
+nilpotent. In the positive-rate regime of Theorem~\ref{thm:rate}
+for \(d\ge3\), a second high partition separates the two cases.
+For two rows both can give relations, as Theorem~\ref{thm:binaryline}
+shows.
+
+We first reduce the arithmetic question to an intersection criterion
+using ordinary matrix rank. This reduction needs no representation
+theory, even for descent from the local fields.
+
+\section{A criterion on a fixed space}\label{sec:criterion}
+
+\begin{lemma}[Compression to a rational line]\label{lem:corner}
+Let \(k\) be any field of characteristic zero. For every nonzero
+invariant square matrix \(H\) over \(k\) on words there are invariant
+rational matrices \(X,Y,P\) and \(t\in k^\times\) such that
+\(XHY=tP\ne0\).
+\end{lemma}
+\begin{proof}
+Number the letters and put \(m(x)=\sum_i x_i\). Write
+\(E_{uv}\) for the zero-one matrix of the orbit of the pair \((u,v)\).
+Choose an invariant rational \(U\) and words \(x,y\) with
+\((UH)_{xy}\ne0\) minimizing \(m(x)\). Set
+\[
+ X=E_{xx}U,\qquad Y=E_{yx},\qquad Q=XHY .
+\]
+The entry \(Q_{xx}=t\) is a positive integer multiple of
+\((UH)_{xy}\), since every contributing summand has the same value.
+Both indices of each nonzero entry of \(Q\) are permutations of \(x\).
+All diagonal entries on this orbit equal \(t\). For every invariant
+rational \(V\), row \(z\) of \(VQ\) vanishes if \(m(z)<m(x)\), by
+minimality applied to \(VX\).
+
+For distinct permutations \(u,v\) of \(x\), take the coordinatewise
+minimum \(z=\min(u,v)\). Then \(m(z)<m(x)\), so
+\[
+ 0=(E_{zu}Q)_{zv}=\sum_{s:\,(z,s)\sim(z,u)} Q_{sv},
+\]
+where \(\sim\) denotes simultaneous permutation. Each such \(s\)
+satisfies \(s\ge z\). If \(\min(s,v)=z\), the pair \((s,v)\)
+belongs to the orbit of \((u,v)\). Indeed, for any function \(g\) of
+two letters, summing
+\[
+ g(s_i,v_i)+g(z_i,z_i)=g(s_i,z_i)+g(z_i,v_i)
+\]
+gives the same total as for \(u\) in place of \(s\).
+Indicators of letter pairs give equality of their multiplicities, so
+matching the positions of each pair gives the required permutation.
+Thus at least one summand, the one for \(s=u\), and all others with
+this minimum equal \(Q_{uv}\). For every remaining term,
+\(m(\min(s,v))>m(z)\). Descending induction on this sum shows that
+each entry belongs to \(\QQ t\). Dividing by \(t\) gives \(P\).
+\end{proof}
+
+\begin{lemma}[Descent of the equations]\label{lem:descent}
+Every integral linear form on the ambient matrix space that vanishes
+on \(L_T\) vanishes on all invariant matrices of rank at most \(T\)
+over any field \(k\) of characteristic zero.
+\end{lemma}
+\begin{proof}
+Sum the form over all simultaneous permutations. On invariant inputs
+this multiplies its value by \(N!\), so we may work with the resulting
+form \(B\mapsto\operatorname{tr}(CB)\) for an invariant rational
+matrix \(C\) of the reverse size. For every invariant rational square
+matrix \(D\) on row words of rank at most \(T\) we have \(CD=0\).
+Indeed, \(D(CD)^\top\) is invariant of rank at most \(T\), and
+\(\operatorname{tr}(CD(CD)^\top)=0\) is a sum of rational squares.
+
+Let \(B\) be invariant over \(k\) of rank at most \(T\). If \(BC\ne0\),
+Lemma~\ref{lem:corner} gives \(XBCY=tP\ne0\). A nonzero rational minor
+stays nonzero over \(k\), so \(\rk P\le T\). Apply the previous paragraph
+to \(D=YP^\top X\). Cyclicity of trace gives
+\[
+ t\operatorname{tr}(PP^\top)
+  =\operatorname{tr}(XBCYP^\top)
+  =\operatorname{tr}(BC D)=0 ,
+\]
+a contradiction. Hence \(BC=0\) and the form vanishes.
+\end{proof}
+
+\begin{definition}[Rational block data]\label{def:blocks}
+Take finitely many invariant rational matrices \(E_a\) spanning the
+invariant space. For each \(a\) specify a nonnegative integer \(w_a\)
+and a factorization of \(E_a\) through \(\QQ^{w_a}\). Require rational
+matrices \(P_a,R_a\) of the appropriate sizes with
+\[
+ P_a E_b R_a=\ind_{a=b} I_{w_a}.
+\]
+We call indices with \(w_a>T\) high. In the intended Schur--Weyl
+coordinates an index records a partition and two multiplicity indices.
+The factorization and extraction maps are inclusions and projections
+for copies of the same simple module. No integral splitting is required.
+\end{definition}
+
+\begin{lemma}\label{lem:local}
+The two moduli in \eqref{eq:moduli} are positive and finite, and
+\(F_T\mid G_T\). Under Definition~\ref{def:blocks}, for
+\(Y\in\Inv(\QQ)\),
+\begin{equation}\label{eq:high}
+ Y\in L_T\quad\Longleftrightarrow\quad P_aYR_a=0\quad(w_a>T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Outside \(L_T\) the rank exceeds \(T\). Fix a nonzero minor of order
+greater than \(T\). Each admissible prime power divides this integer
+minor, so the local exponents have maxima, almost all zero. The
+product \(\prod_p p^{s_p(Y)}\) is the largest positive integer admitting the prescribed local
+approximations separately at all its prime powers.
+
+Every integral form on the invariant lattice extends to an integral form on
+the ambient lattice. Indeed, choose one representative of each orbit of
+entries and repeat its value on the orbit to obtain a lattice retraction.
+A rational linear form separating \(Y\) from \(L_T\), after clearing
+denominators, gives a nonzero value. This proves positivity and finiteness
+of the gcd. By Lemma~\ref{lem:descent} the equations vanish on each
+local approximant, so each \(p^{s_p(Y)}\) divides this gcd.
+
+The rational spanning property persists over any field of characteristic
+zero. To see this, write an invariant matrix as the sum of its distinct
+entry values times their zero-one indicator matrices. Expand each indicator
+over \(\QQ\). If the coefficient of \(E_a\) is nonzero then compression
+by \(P_a,R_a\) gives that scalar times \(I_{w_a}\), so the rank is at
+least \(w_a\). Thus every low-rank matrix uses only indices with
+\(w_a\le T\). Conversely each such unit has rank at most \(T\) by its
+factorization. This proves \eqref{eq:high}.
+\end{proof}
+
+\begin{theorem}[Intersection criterion]\label{thm:fixed}
+Let \(W\) be a rational subspace of \(\Inv(\QQ)\) containing a full-row-rank point and
+a point outside \(L_T\). Then
+\[
+ \mathcal B_T(W)\quad\Longleftrightarrow\quad
+ \rk B\le T\ \text{ for every }B\in W\cap L_T .
+\]
+The rank condition alone gives a positive integer \(D\) such that
+\(G_T(Y)\mid D F_T(Y)\) for every integer \(Y\in W\setminus L_T\),
+even without a full-rank requirement.
+\end{theorem}
+\begin{proof}
+Choose a complement of \(W\cap L_T\) in \(W\). Project onto it along
+the sum of \(L_T\) and a complement of \(W+L_T\) in the ambient space.
+The resulting projection \(P\) kills \(L_T\) and satisfies
+\(Y-PY\in W\cap L_T\) for \(Y\in W\).
+Choose \(D>0\) clearing its denominators. Each entry of \(DP\) is
+an integral equation. Put \(G=G_T(Y)\), \(g=\gcd(D,G)\),
+\(a=D/g\) and \(n=G/g\). Then \(E=DPY/G\) is integral and
+\[
+ aY-nE=a(Y-PY)\in W\cap L_T .
+\]
+Choose \(s\) with \(sa\equiv1\bmod n\). The single integer matrix
+\(s(aY-nE)\) is an admissible approximant modulo \(n\) at every prime
+dividing \(n\). Hence \(n\mid F_T(Y)\), as required.
+
+Conversely, clear denominators in a point \(B\in W\cap L_T\) of rank
+greater than \(T\). Choose an integral full-row-rank \(X_0\in W\)
+outside \(L_T\). Such a point exists because if the initial full-rank
+point lies in \(L_T\), after clearing denominators we can add an integral
+outside point times a prime preserving a maximal minor of the initial
+point. Fix a prime \(q\) preserving a maximal minor of \(X_0\). For
+arbitrarily large primes \(p>q\) preserving a nonzero minor of \(B\)
+of order greater than \(T\), take
+\[
+ Y=qB+pX_0 .
+\]
+It is outside \(L_T\) and has full row rank modulo \(q\).
+Reduction modulo \(p\) gives rank greater than \(T\), so \(p\nmid F_T(Y)\).
+All the equations give multiples of \(p\). By Lemma~\ref{lem:local},
+\(pF_T(Y)\mid G_T(Y)\), proving unboundedness.
+\end{proof}
+
+\section{The selected polynomial system}\label{sec:inputs}
+Before studying jets, we identify the polynomials on which they
+must be tested. This step uses characteristic-zero representation
+theory. We spell out the rational structures because the two word
+alphabets can differ and the positions can repeat.
+
+\subsection{Rational coordinates}
+Write \(U_c=\QQ^c\) and \(M_c=U_c^{\otimes N}\). Fix a rational
+Specht module \([\lambda]\) with basis for each partition of \(N\),
+and take
+\[
+ S_\lambda U_c=\operatorname{Hom}_{S_N}([\lambda],M_c).
+\]
+We use the following standard facts. The Specht modules are split
+simple and exhaust the simple modules. Evaluation gives the
+Schur--Weyl decomposition
+\[
+ M_c=\bigoplus_{\ell(\lambda)\le c} [\lambda]\otimes S_\lambda U_c .
+\]
+The nonzero \(S_\lambda U_c\) are absolutely irreducible polynomial
+representations. The Frobenius dimension formula for \([\lambda]\)
+is \eqref{eq:hook}. For rational forms see the proof of
+\cite[Ch.~III, Corollary~1.7]{Kraemer}, and for the decomposition,
+length condition and dimensions see Theorem~2.3 and Corollaries~2.4,
+2.7 and~5.9 of the same chapter. In particular the numbers in
+\eqref{eq:hook} are positive integers.
+
+An invariant rectangular matrix is an equivariant map \(M_b\to M_d\).
+Postcomposition defines \(S_\lambda Z\) for every linear map
+\(Z:U_b\to U_d\). Thus \(\pow Z\) acts by
+\(I_{[\lambda]}\otimes S_\lambda Z\), also for singular or
+rectangular \(Z\). Choose bases of the multiplicity spaces once.
+An elementary matrix between two such spaces, tensored with the
+identity of \([\lambda]\), has rank \(f^\lambda\).
+Project onto its output copy and include its input copy, using
+the same Specht basis. These maps give \(P_a,R_a\) in
+Definition~\ref{def:blocks}. Schur's lemma gives the spanning and
+extraction identities, and the rank of a tuple of blocks \(U_\lambda\)
+is \(\sum_\lambda f^\lambda\rk U_\lambda\). In particular the
+projection formula \eqref{eq:high} applies on the whole space.
+
+\paragraph{The integral pairing.}
+The positions of a pair of words have a joint histogram, recording
+how often each row and column letter occur together. Equal histograms
+are equivalent to belonging to the same orbit, by matching positions
+within each class. A coordinate on that orbit evaluates on
+\(\pow Z\) to the corresponding monomial. Every degree-\(N\)
+monomial arises once in this orbit basis, with coefficient one.
+Thus the invariant dual is the space of homogeneous polynomials of
+degree \(N\), integrally as well as rationally. In particular the
+powers span the rational invariant space. Equations on powers can
+be checked as polynomial identities since \(\QQ\) is infinite.
+
+\subsection{Products and the two directions of the correspondence}
+For any partition \(\nu\) of length at most \(d\), a column of
+height \(h\) contributes
+\(\det(F_{[h]} Z V)\), with \(V\) an arbitrary \(b\times h\)
+matrix and \(F_{[h]}\) the first \(h\) rows of a common row list.
+For a full column we take \(\det(ZV)\).
+Let \(C_\nu\) be the span of these products over all lists and
+independent choices of the \(V\)'s.
+
+\begin{lemma}[Products and support]\label{lem:pieri}
+For a diagram \(\nu\), \(C_\nu\) is the matrix coefficient space
+of \(S_\nu Z\). Multiplication by a minor of size \(h=1\) or \(d-1\)
+takes this space into the sum of the \(C_\mu\) obtained by adding
+one box to each of \(h\) distinct rows. In degree \(N\),
+\begin{equation}\label{eq:cauchy}
+ \mathcal P_T=\sum_{\lambda\in\HT}C_\lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Cauchy decomposition in degree \(|\nu|\) is multiplicity free
+\cite[(1.1)]{RW}. In the action on polynomial functions, the output
+factor is dual and the input factor is covariant. The entries of
+\(S_\nu Z\) give that summand by the equivariant evaluation above
+in degree \(|\nu|\). They are not all zero, as one sees at the
+projection onto the first \(d\) letters.
+
+With the output flag standard, the product with the first \(h\)
+input columns at every height is a highest-weight vector, using
+opposite triangular groups on the two sides
+\cite[Section~2.4, after (2.7)]{HPPRS}. Its bidegree in the two
+diagonal tori is the pair of weights determined by \(\nu\).
+For arbitrary \(V\)'s each product with this output flag still has
+the same one-sided highest weight. Indeed the first \(h\) rows
+transform by the corresponding triangular determinant. By Cauchy
+decomposition only the \(\nu\) summand has that highest weight.
+Any independent list extends to a basis, and changing the list
+translates the product. For a singular list, complete its longest
+independent prefix instead. Every proper minor using more rows than the
+prefix is zero. Full columns were defined independently of this list.
+The same completion therefore works simultaneously for all
+nonvanishing products with that flag. Conversely the orbit of the nonzero highest-weight
+product spans the summand by irreducibility.
+
+These arguments can be made after complexification. The polynomial
+identities descend since all coefficient spaces used in the comparison
+are defined over \(\QQ\). Rational invertible matrices are Zariski
+dense, by clearing the determinant denominator and using the polynomial
+identity principle. Consequently a rational invariant subspace
+complexifies to an invariant subspace, and spans of rational translates
+give the same spaces after scalar extension.
+
+On the output side multiplication is equivariant. The exterior Pieri
+rule \cite[Ch.~III, Theorem~6.5]{Kraemer} applied before dualizing
+allows exactly the indicated row additions. In the column-length
+convention of \cite[Theorem~1.3]{SW} these are horizontal strips.
+The coefficient assertion in degree \(N\) now follows from
+\eqref{eq:high} and the orbit pairing.
+\end{proof}
+
+\paragraph{A smaller input for the formal proof.}
+For the rectangular system one can use only the two Pieri inclusions
+and containment of \(C_\lambda\) in the span of the diagonal entries
+of \(P\pow Z E\). Here \(P\) projects equivariantly to a split
+simple module of dimension \(f^\lambda\), and \(E\) maps it
+equivariantly to the input tensor space. Both maps may vary.
+The construction above supplies these data. On invariant matrices
+\(Y\), \(PYE\) is scalar. Thus a high entry vanishes on \(L_T\).
+To see the other inclusion in \eqref{eq:cauchy} from these weaker
+inputs, use the one-box rule repeatedly on each monomial. Subtract
+the high terms. Each remaining entry, for \(r=f^\lambda\le T\),
+is \(\operatorname{tr}(EPY)/r\). Their sum is
+\(\operatorname{tr}(CY)\) with \(C\) in the low span for the reversed
+alphabets. Indeed, for a chosen \(\ell\in L_T^\perp\), the remainder
+after subtracting the high terms still annihilates \(L_T\). Its
+values on powers determine it on all invariant matrices. Thus
+\(\operatorname{tr}(CY)=0\) on \(L_T\). Setting \(Y=C^\top\),
+which belongs to \(L_T\) by transposition, gives
+\(\sum_{ij}C_{ij}^2=0\), hence \(C=0\).
+
+A high shape also ensures \(\pow X\notin L_T\) at every full-rank
+centre. Use a right inverse of \(X\), taking its first \(h\) columns
+at each height, with the standard output flag. The resulting
+product has value one.
+
+\paragraph{Square matrices.}
+For square word matrices use the blocks above, labelled by \(\mu(a)\)
+with \(w_a=f^{\mu(a)}>0\). The space \(C_a=C_{\mu(a)}\) is stable
+and irreducible under \(f(X)\mapsto f(UXV)\) for rational invertible
+\(U,V\). It contains both the coefficient
+\(X\mapsto(P_a\pow X R_a)_{11}\) and the polynomial
+\begin{equation}\label{eq:seed}
+ D_\mu(X)=\det(X)^{\mu_d}
+  \prod_{j=\mu_d+1}^{\mu_1}\Delta_{\#\{i:\mu_i\ge j\}}(X),
+ \qquad \mu=\mu(a),
+\end{equation}
+where \(\Delta_h\) is the leading principal minor of order \(h\).
+
+\begin{lemma}\label{lem:translates}
+For any integers \(T,K\ge0\)
+such that \(\mu_1(a)-\mu_d(a)\le K\) whenever \(w_a>T\),
+the line expansion \eqref{eq:line} holds. In particular this applies
+when \(\HT\) is nonempty and \(K\) is given by \eqref{eq:hook}.
+\end{lemma}
+\begin{proof}
+The span of \(X\mapsto D_\mu(PXQ)\) over all rational \(P,Q\)
+is stable. Its intersection with \(C_a\) contains \(D_\mu\),
+which takes value one at \(I_d\). By irreducibility this span contains
+the entire coefficient space. In each translate, expand the rows
+of every minor using \(P\), and then the columns using \(Q\).
+By multilinearity this gives a fixed linear combination of coordinate
+minors. A repeated row contributes zero. The full determinant power
+is a scalar multiple of \(\det(X)^{\mu_d}\). For a high index the
+number of remaining factors is \(\mu_1-\mu_d\le K\).
+Thus Lemma~\ref{lem:line} applies.
+\end{proof}
+
+\section{The chart and the permitted products}\label{sec:chart}
+We first reduce to the centre \(P=[I_d\ 0]\). The extra columns
+in this chart will be indexed by the original \(b\) columns.
+
+\begin{lemma}[Change of columns]\label{lem:transport}
+If \(J_k(P)\cap L_T=0\) for this enlarged chart, the same holds for
+every \(d\times b\) centre \(X\) of full row rank. In the opposite
+direction a rank \(>T\) point in \(J_k(I_d)\cap L_T\) gives one in
+\(J_k(X)\cap L_T\).
+\end{lemma}
+\begin{proof}
+Right multiplication by \(\pow V\) takes \(J_k(X)\) into \(J_k(XV)\),
+by applying it to each pencil in \eqref{eq:jet}. It preserves simultaneous
+permutation invariance and cannot raise rank. Applying it to the generators
+of \(L_T\) gives the corresponding inclusion for \(L_T\).
+For a right inverse \(C\) of \(X\), set
+\[
+ U=[C\ \ I_b-CX],\qquad V=\begin{bmatrix} X\\ I_b\end{bmatrix}.
+\]
+Then \(XU=P\) and \(UV=I_b\). Any point in the original intersection
+maps to zero after multiplication by \(\pow U\). Multiplying back by
+\(\pow V\) recovers it. For the second statement multiply on the right
+by \(\pow X\), which has right inverse \(\pow C\). This also proves that
+\(\pow X\) has full row rank.
+\end{proof}
+
+Use the chart \(Z_{11}=1\) at \(P\). Its chart variables are the off-diagonal entries in the first \(d\) columns,
+the entries in the extra columns and the \(d-1\) forms
+\[
+ (e_i+e_1)^\top Z(e_i-e_1)\qquad(2\le i\le d).
+\]
+In the last display the column vectors use the first \(d\) positions.
+These forms recover the missing diagonal entries by
+\(Z_{ii}=1+x_i+Z_{i1}-Z_{1i}\), where \(x_i\) is the displayed form.
+Write \(Z(\mathbf x)\) for this polynomial matrix.
+
+\begin{lemma}\label{lem:chart}
+Every \(Y\in J_k(P)\) can be written entrywise as
+\(y(Z(\mathbf x)^{\otimes N})\), where \(y\) is a rational linear
+functional on the chart polynomial ring that kills all monomials of
+degree greater than \(k\).
+\end{lemma}
+\begin{proof}
+For \(P+zD\) let \(g=1+zD_{11}\), which is invertible in
+\(\QQ[[z]]\). The matrix \((P+zD)/g\) has chart variables
+\(\mathbf v(z)\) all of constant term zero. For order \(j\le k\)
+use \(y(p)=[z^j]g^N p(\mathbf v(z))\). Every monomial of degree
+greater than \(k\) contains more than \(j\) factors divisible by \(z\).
+The representation follows on generators and passes to sums and scalar
+multiples.
+\end{proof}
+
+\subsection{Constructing the factors}
+For a diagram \(\lambda\) of width \(K\) in \(d\ge3\) rows write
+\[
+ A=\lambda_1-\lambda_2,\quad B=\lambda_{d-1}-\lambda_d,\quad
+ C=\lambda_d,\quad M=\lambda_2-\lambda_{d-1}.
+\]
+Thus \(K=A+B+M\). Remove all columns of heights \(1,d-1,d\);
+the remaining \(M\) columns form the middle block. We will use
+the leading \(d\times d\) determinant to power \(C\), together with
+one factor for each other column, of size its height. The \(A+B\)
+factors of sizes \(1,d-1\) are free, in the sense that their row
+choices are independent. In the middle block the ordered rows must
+be prefixes of one common list. For \(d=2\) take determinant power
+\(m\), \(K\) free linear factors and no middle block. Write \(F\)
+for the number of free factors. Our first numerical condition is
+\begin{equation}\label{eq:gap}
+ (d^2-1)\max(M-1,0)\le F ,
+\end{equation}
+where \(M=0\) in this binary construction.
+
+\begin{lemma}[Row flags]\label{lem:flags}
+Partition the variables into \(d^2-1\) groups as follows. Give each
+off-diagonal variable and each contrast its own group. Set \(j(1)=2\)
+and \(j(i)=1\) for \(i>1\). Put all new
+entries in row \(i\) in the group of \(Z_{i,j(i)}\).
+For any one group, every size \(1\le h<d\) admits factors using the
+same row flag with initial term \(1\) or any one variable of the group,
+with coefficient one.
+\end{lemma}
+\begin{proof}
+For \(Z_{ij}\), take first row \(e_i^\top\) and first column \(e_j\).
+For an extra entry in its group, change just the first column to
+the requested extra column. For contrast \(i\), use \(e_i^\top+e_1^\top\)
+and \(e_i-e_1\). In either case exclude the two original indices
+(\(i,j\) or \(i,1\)). Order the remaining \(d-2\) indices once for
+this group. Append the first \(h-1\) of them as standard rows
+and the same standard columns. At \(P\) the selected matrix is
+\(\operatorname{diag}(0,I_{h-1})\). For a constant initial term,
+use \(e_i\) as the first column instead. The constant matrix is then
+\(I_h\). The group count is \(d(d-1)+(d-1)\).
+
+In the variable case, expand the determinant along the first row.
+The upper left entry is the designated variable and its cofactor has
+constant term one. Every other summand has two factors with zero
+constant term, the entry and its cofactor, since the cofactor
+retains the first column below the corner. This proves the assertion
+also for size one, with the empty determinant equal to one.
+\end{proof}
+
+\begin{lemma}[Triangular tests]\label{lem:triangular}
+Under \eqref{eq:gap} every chart monomial of degree at most \(K\)
+occurs as the entire lowest homogeneous part of some test. If all
+tests vanish on a chart functional of order at most \(K\), that
+functional is zero.
+\end{lemma}
+\begin{proof}
+For a monomial of degree \(q\le F\), fill \(q\) free factors with
+the requested variables. For \(F<q\le F+M\), some group occurs at
+least \(M\) times by \eqref{eq:gap}. Fill the middle block with
+those \(M\) occurrences and the remaining \(q-M\) positions with
+free factors. In both cases use constant initial terms in all unused
+factors. The determinant power has constant term one. Products of
+the indicated initial terms give the required monomial. Start with
+degree \(K\) and descend. When the functional kills every higher
+degree, its value on the constructed test is its value on the requested
+monomial. Thus every monomial has value zero, proving the assertion
+by linearity.
+\end{proof}
+
+\subsection{Several prescribed jets}
+We use a finite criterion which need not start with a diagram.
+Choose \(C\ge0\) full columns and \(K=F+M\) proper columns of heights
+between \(1\) and \(d-1\), of total size \(N\) including full columns.
+Of the proper columns \(F\) may use independent row lists. The
+remaining \(M\) must use a common row list. The column vectors may
+be chosen independently throughout. The full factor may be a single
+maximal minor raised to power \(C\).
+
+\begin{definition}[Support]\label{def:tests}
+A test is any such product. Call the list supported if each test
+\(p\) belongs to \(\mathcal P_T\). Equivalently, in the coordinates
+of Section~\ref{sec:inputs}, for some linear forms \(c_a\) it satisfies
+\begin{equation}\label{eq:expansion}
+ p(Z)=\sum_{a:w_a>T}c_a(P_a\pow Z R_a)
+\end{equation}
+as a polynomial identity. In particular the same coefficients work
+at all points and on all local functionals.
+\end{definition}
+
+The local construction above works for any of these lists.
+For an arbitrary centre choose an invertible column change taking
+it to \(P\), by extending its rows to a basis. Thus one may work
+with exactly \(b-d\) extra columns. Tests transform into tests.
+We next arrange vanishing at the other points.
+
+\begin{lemma}[A common flag for separation]\label{lem:avoid}
+At \(P\), fix finitely many matrices \(Y\) not proportional to \(P\).
+There is a single row list such that for each of these \(Y\) and
+each \(h<d\) a minor of height \(h\) using that list takes value one
+at \(P\) and zero at \(Y\).
+\end{lemma}
+\begin{proof}
+Use a row \(r\) and a column \(z\) as variables and put
+\(v=r_1z-(rPz)e_1\), so \(rPv=0\).
+For each \(Y\), \(rYv\) is a nonzero polynomial. Otherwise,
+substitution of \(r=e_1^\top\) gives equality of the first row
+of \(Y\) with \(Y_{11}\) times that of \(P\). Substitution of
+\(r=e_1^\top\pm e_i^\top\), followed by comparison of the two
+signs, gives \(Y_{i1}=0\) and the same proportionality for row \(i\).
+Choose rational values making all these polynomials and \(r_1v_2\)
+nonzero simultaneously. Extend \(r\) to a basis \(F_0\) of the
+annihilator of \(Pv\). Fix a right inverse \(U\) of \(F_0P\).
+For each \(Y\), replace every column \(w\) of \(U\) by
+\(w-v(rYw)/(rYv)\). At \(P\) the selected matrix is still the
+identity. At \(Y\) its first row vanishes. Take leading minors.
+\end{proof}
+
+\begin{theorem}[Finite simultaneous separation]\label{thm:cutoff}
+Assume \eqref{eq:gap} and \(S\le K+1\). The tests span all prescribed
+projective jets of lengths \(s_i\). If the list is supported then
+\(W\cap L_T=0\) and \(\mathcal B_T(W)\) holds.
+\end{theorem}
+\begin{proof}
+At a chosen point ask for a monomial of degree \(q<s_i\). Put
+\(m=S-s_i\), so \(m+q\le K\).
+We will spend \(m\) factors on the other points, one for each unit
+of length, by Lemma~\ref{lem:avoid}.
+If \(q\le F\), place the \(q\) variables in free factors, and choose
+all needed shared factors with the flag of that lemma. Any unused
+positions can have constant term one with that same flag, using
+the right inverse at the chosen point. If \(q>F\), the pigeonhole
+argument of Lemma~\ref{lem:triangular} fills the shared positions
+with variables of one group. At least \(m\) free positions remain
+for the other points. In both cases the maximal minor can have
+value one at the chosen point. Each constructed product has the
+specified initial monomial there, and vanishes to the requested
+orders elsewhere. Descending through the monomial degrees now
+gives arbitrary local data at all points. This interpolation step
+uses only the list and the gap. We will also apply it to shorter
+lists in Section~\ref{sec:critical}.
+
+Write a member of \(W\) as a sum of the local functionals of
+Lemma~\ref{lem:chart} applied to the matrix of powers.
+If this sum lies in \(L_T\), the tuple annihilates the restrictions
+of all tests. Surjectivity forces every functional to vanish.
+The rank implication of Theorem~\ref{thm:fixed} gives boundedness.
+\end{proof}
+
+\begin{lemma}[Duality]\label{lem:duality}
+If \(S\le N+1\), then the full degree-\(N\) system separates the
+jets, \(\dim W=\sum_i\binom{db+s_i-2}{db-1}\), and the codimension
+of the image of \(\mathcal P_T\) in the prescribed local data is
+\(\dim(W\cap L_T)\).
+\end{lemma}
+\begin{proof}
+Apply the interpolation construction with \(N\) free linear factors.
+The transpose of restriction is injective. At a single point its
+image is precisely the jet in \eqref{eq:jet}. One inclusion was
+proved in Lemma~\ref{lem:chart}. In the reverse direction the degree
+\(j\) coefficients in the affine chart are spanned by evaluations
+along rational directions, since a homogeneous polynomial vanishing
+on all these directions is zero. Summing over the points gives the
+image \(W\), with the stated dimension by counting monomials.
+The kernel after restriction of the transpose to tests in
+\(\mathcal P_T\) corresponds to \(W\cap(L_T^\perp)^\perp\).
+\end{proof}
+
+\subsection{Reading support from a diagram}
+For \(d\ge3\) use the indicated \(A,B,C,M\) of a partition
+\(\lambda\) of width \(K\). By Lemma~\ref{lem:pieri}, the supported
+indices of the expansion into coefficient spaces can occur only for
+\begin{equation}\label{eq:pieri}
+ \mu-\lambda=a'-A e_1+B e_d-b',\qquad
+ a',b'\in\ZZ_{\ge0}^{d},\qquad \sum_i a'_i=A,\quad\sum_i b'_i=B .
+\end{equation}
+Indeed the shared and full factors belong to the type of the
+remaining diagram. A free column of height one adds a box anywhere.
+One of height \(d-1\) adds a box in all rows except one. The list
+is supported if all resulting partitions are high. The same argument
+works when only the \(A\) one-box columns are free, setting \(B=0\)
+in \eqref{eq:pieri} and retaining all other proper columns in the
+shared list. In two rows, start with \(m\) full columns and use
+\(K=N-2m\) free factors of height one. The possible shapes are
+\((N-i,i)\) with \(m\le i\le\lfloor N/2\rfloor\).
+
+\section{A finite comparison for the hook formula}\label{sec:hook}
+We now verify that all the test coefficients in
+\eqref{eq:expansion} are attached to high indices under a spacing
+condition. Write \(m_i=\mu_i+d-i\), \(H=N+d\), \(P_d=\binom d2\).
+Suppose there are real \(D>1\) and \(R\) such that
+\begin{equation}\label{eq:spacing}
+ \begin{gathered}
+ l_i-l_j\ge D\quad(i<j),\qquad
+ 4H P_d\,\frac{\log D}{D-1}\le R,\\
+ l_1-R\ge l_i\ge l_d+R\quad(1<i<d).
+ \end{gathered}
+\end{equation}
+For \(d\ge3\) the last line ensures that moving both endpoints
+inwards by \(R\) leaves the first entry maximal and the last minimal.
+
+\begin{lemma}[Endpoint control]\label{lem:move}
+Under \eqref{eq:pieri} put \(x=l_1-m_1\), \(y=m_d-l_d\), \(S=x+y\).
+Then \(x,y\ge0\), \(\sum_i|m_i-l_i|\le 2S\), and \(S=0\) forces
+\(m=l\). For any weights \(v_i\) with \(v_1\ge v_i\ge v_d\),
+\begin{equation}\label{eq:weight}
+ \sum_i v_i(l_i-m_i)\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have \(x=A-a'_1+b'_1\) and \(y=B-b'_d+a'_d\).
+The two differences \(a'-A e_1\) and \(B e_d-b'\) have absolute
+sums \(2(A-a'_1)\) and \(2(B-b'_d)\). Add these bounds. The weighted
+sum is \(\sum_i a'_i(v_1-v_i)+\sum_i b'_i(v_i-v_d)\).
+Figure~\ref{fig:move} illustrates the two contributions.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.44cm,y=.44cm]
+\foreach \u/\labelname in {0/{\lambda},11/{\mu}} {
+ \begin{scope}[shift={(\u,0)}]
+ \node at (3.5,1) {$\labelname$};
+ \end{scope}}
+\foreach \r/\len in {1/7,2/4,3/2,4/1}
+ \foreach \i in {1,...,\len} \draw[thin] (\i-1,-\r) rectangle ++(1,1);
+\foreach \r/\len in {1/6,2/3,3/3,4/2}
+ \foreach \i in {1,...,\len} \draw[thin] (10+\i,-\r) rectangle ++(1,1);
+\foreach \u/\v/\s in {6/-1/{a},3/-2/{b},13/-3/{a},12/-4/{b}}{
+ \draw[thick,fill=black!14] (\u,\v) rectangle ++(1,1);
+ \node at (\u+.5,\v+.5) {\small$\s$};}
+\draw[->,thick] (8,-2)--(10,-2);
+\end{tikzpicture}
+\caption{An illustrative move under \eqref{eq:pieri}. The box marked
+\(a\) leaves the first row. The box marked \(b\) enters the last.
+The two labels identify the same boxes before and after the move.}
+\label{fig:move}
+\end{figure}
+
+\begin{proposition}\label{prop:hook}
+For \(d\ge3\), under \eqref{eq:pieri} and \eqref{eq:spacing}, \(f^\mu\ge f^\lambda\).
+\end{proposition}
+\begin{proof}
+The log factorials provide the gain. Set
+\(C_H(n)=2H\log(n!)-n^2\). Its forward difference
+\[
+ v(n)=2H\log(n+1)-(2n+1)
+\]
+is nondecreasing up to \(H-1\). Indeed,
+\(\log((n+2)/(n+1))\ge1/(n+2)\) follows from
+\(\log z\le z-1\) at \(z=(n+1)/(n+2)\).
+Summing the differences in either direction gives
+\(C_H(l_i)-C_H(m_i)\ge v(m_i)(l_i-m_i)\).
+Apply \eqref{eq:weight} first with \(v(m_i)\), then with \(m_i\),
+and finally with the entries of \(l-R e_1+R e_d\).
+For \(\delta=l-m\) the last two applications give the nonnegative
+terms in
+\[
+ \langle l+m,\delta\rangle
+ =\langle l-R e_1+R e_d,\delta\rangle+\langle m,\delta\rangle+RS,
+\]
+since \(\delta_1-\delta_d=S\). Consequently
+\begin{equation}\label{eq:gain}
+ 2H\sum_i \log(l_i!/m_i!)\ge
+ \sum_i(l_i^2-m_i^2)\ge RS .
+\end{equation}
+
+For each pair set \(a=l_i-l_j\), \(b'=m_i-m_j\), so \(a\ge D\),
+\(b'\ge1\) and \(a-b'\le2S\). If \(a>b'\), concavity bounds the
+slope of \(\log\) on \([b',a]\) by its slope on \([1,D]\).
+If \(a\le b'\) there is no loss. Hence
+\[
+ \log a-\log b'\le 2S\,\frac{\log D}{D-1}.
+\]
+The sum of these losses is at most \(RS/(2H)\) by
+\eqref{eq:spacing}. Comparing with \eqref{eq:gain} proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:positive}
+If \(d\ge3\) and \(\lambda\in\HT\) satisfies \eqref{eq:gap}
+and \eqref{eq:spacing}, its list separates jets of total length
+at most \(K+1\) for \(K=\lambda_1-\lambda_d\).
+\end{corollary}
+\begin{proof}
+Every final shape in \eqref{eq:pieri} is high by Proposition~\ref{prop:hook}.
+Use Theorem~\ref{thm:cutoff}.
+\end{proof}
+
+\section{A mixed coefficient for two letters}\label{sec:two}
+
+Fix \(1\le m\le\lfloor N/2\rfloor\). Set \(K=N-2m\), \(r=K+2\), \(u=r-1\). Use two indeterminates and set
+\[
+ A(v)=\binom{1}{v}(-v,1),\qquad
+ H(v,z)=I_2+zA(v),\qquad
+ B=[v^uz^u]H(v,z)^{\otimes N}.
+\]
+The auxiliary variable \(v\) lets us combine directions while keeping
+the order in \(z\) fixed at \(u\). In the first block below \(m\)
+this will give a diagonal matrix with at most one zero. Direct
+expansion gives \(\det H(v,z)=1\).
+
+\paragraph{Binary block data.}
+For \(0\le i\le\lfloor N/2\rfloor\) use the linear assembly of
+square blocks of sizes \(N-2i+1\) into invariant matrices on pairs of binary words.
+Each matrix unit in block \(i\) has image of rank \(f_i\).
+For every rational block tuple \((U_i)_i\), the rank of
+the assembled matrix is \(\sum_i f_i\rk U_i\). For \(H(v,z)^{\otimes N}\), assemble the blocks from
+the following columns, indexed by \(0\le j\le s=N-2i\), in the basis
+\(1,y,\ldots,y^s\).
+\begin{equation}\label{eq:column}
+ (1-zv(1+vy))^{s-j}(y+z(1+vy))^j .
+\end{equation}
+These are the coefficient data for the binary symmetric powers along
+this particular curve.
+
+Indeed \(S_{(N-i,i)}U_2=\det^i\otimes\operatorname{Sym}^{s} U_2\).
+To see this in Young symmetrizer coordinates, antisymmetrize the
+\(i\) columns of height two, then symmetrize the rows
+\cite[Ch.~III, Lemma~2.6 and proof of Corollary~2.7]{Kraemer}.
+The row operation is invariant under permuting the \(s\) remaining
+boxes. The resulting surjection from
+\(\det^i\otimes\operatorname{Sym}^s U_2\) is an isomorphism by
+irreducibility. For any rational matrix \(M\) the \(j\)-th column is
+\[
+ \det(M)^i(M_{11}+M_{21}y)^{s-j}(M_{12}+M_{22}y)^j
+\]
+by substitution \(e_1=1,\ e_2=y\). This gives \eqref{eq:column}
+since \(\det H=1\). We also use the coordinates at shorter lengths.
+
+\paragraph{An alternative binary support test.}
+In the enlarged chart each \(E_a\)
+has a label \(i\) with \(0\le2i\le N\), \(w_a=f_i\), and belongs to
+the rational span of
+\begin{equation}\label{eq:probe}
+ (\pow U e_x)c^\top,\qquad
+ U\in\Mat_{2,2}(\QQ),\quad x\in\{0,1\}^N,\quad
+ \sum_j x_j=i .
+\end{equation}
+Here \(e_x\) is a word basis vector and \(c^\top\) an arbitrary
+covector on the column words.
+
+To prove the assertion, fix a rational basis vector of the Specht
+factor in the output summand of type \((N-i,i)\). Tensor it with the
+highest vector \((e_1\wedge e_2)^{\otimes i}\otimes e_1^{N-2i}\)
+in the multiplicity space just described. In word coordinates its
+diagonal weight \((N-i,i)\) puts it in the span of words with exactly
+\(i\) second letters. Its \(\mathrm{GL}_2(\QQ)\)-orbit spans the
+whole copy of the multiplicity space by irreducibility and the
+density argument of Section~\ref{sec:inputs}. Varying the Specht
+basis vector thus spans the entire output summand. Each column of
+\(E_a\) lies there. Attach the corresponding coordinate covector
+to each column and sum to obtain \eqref{eq:probe}.
+
+\begin{lemma}\label{lem:binarytests}
+If the indices from \(m\) through the central index are high,
+the \(m\)-th power of the front determinant times any \(N-2m\)
+linear forms belongs to \(\mathcal P_T\) before restriction to the
+chart.
+\end{lemma}
+\begin{proof}
+Write \(p\) for the product. Expanding the linear forms into entries
+gives a linear combination of tests. An arbitrary linear form need not
+itself be one height-one minor. Realize \(p\) by a functional \(L\)
+on word matrices. For each determinant
+use two successive positions, fixing the two columns and alternating
+the two rows. For each linear factor take the same linear combination of
+entry evaluations at one position. Thus \(L(\pow Z)=p(Z)\) and,
+after restriction, \(L(y(Z^{\otimes N}))=y(p)\) for every chart
+functional \(y\).
+On a generator of \eqref{eq:probe} each alternating pair with two
+equal letters in \(x\) gives zero, since the two entries come from
+the same column of \(U\). If \(i<m\) there must be such a pair.
+Thus \(L(E_a)=0\) for \(i<m\). All remaining units are high,
+so \eqref{eq:high} gives \(L(L_T)=0\) and \(p\in\mathcal P_T\).
+No condition on the dimensions below \(m\) is needed.
+Every \(f_i\) is positive by the binomial formula in
+Lemma~\ref{lem:interval}. Extracting the
+upper-left entry of each compression and multiplying by \(L(E_a)\)
+now gives \eqref{eq:expansion}.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+Under the binary block data, if \(f_i\le T\) for \(i<m\) and
+\(f_m>T\), then \(B\in J_{K+1}(I_2)\cap L_T\) and
+\(\rk B\ge r f_{m-1}>T\).
+\end{proposition}
+\begin{proof}
+Take the \(z^u\) coefficient first. Rational interpolation in \(v\)
+at distinct integers, using a degree bound common to the finitely many
+entries, expresses the second coefficient as a linear combination of
+order-\(u\) directional coefficients. Thus \(B\) lies in the stated
+jet. For \(i\ge m\), \eqref{eq:column} has \(z\)-degree at most
+\(K\), so only matrix units of rank at most \(T\) remain.
+
+At \(i=m-1\) the degree parameter is \(s=r\). Taking \(z^{r-1}\)
+leaves exactly one constant factor in each contributing product.
+The resulting column is
+\[
+ (1+vy)^{r-1}\big((r-j)(-v)^{r-j-1}+jy(-v)^{r-j}\big),
+\]
+with the first term omitted at \(j=r\). Taking \(v^{r-1}\) now gives
+\begin{equation}\label{eq:mixed}
+ (-1)^{r-j+1}(r-2j)\binom rj\,y^j .
+\end{equation}
+Indeed, after the sign is removed, the two contributions are
+\((r-j)\binom{r-1}j\) and \(-j\binom{r-1}{j-1}\).
+Their sum gives the displayed value, including the endpoints.
+The matrix is diagonal with at most one zero, so its rank is at least \(r\).
+
+For the last inequality put \(h=m-1\).
+The adjacent binomial identity gives
+\[
+ (h+1)f_{h+1}=(N-2h-1)\binom Nh,\qquad
+ \binom Nh\le(h+1)f_h .
+\]
+The latter is immediate for \(h=0\), and otherwise follows from
+\(\binom N{h-1}/\binom Nh=h/(N-h+1)\le h/(h+1)\).
+Hence \(T<f_m\le(r-1)f_{m-1}\le r f_{m-1}\).
+\end{proof}
+
+\subsection{A uniform obstruction at one centre}
+The binary formula is also useful in higher dimensions. Only two
+letters will be active, but the number of ways of placing them matters.
+
+\begin{theorem}\label{thm:mix}
+Whenever \(\HT\ne\varnothing\), \(J_{K+1}(X)\cap L_T\) contains
+a matrix of rank greater than \(T\) for every full-row-rank centre.
+Consequently \(\mathcal B_T(J_k(X))\) fails for every \(k>K\).
+\end{theorem}
+\begin{proof}
+In two rows apply Proposition~\ref{prop:two} at the first high index.
+Assume \(d\ge3\). Take \(\lambda\in\HT\) of width \(K\), write
+\(a=\lambda_1,\ b_0=\lambda_2,\ c=\lambda_d,\ u=a-c+1\).
+We have \(b_0\ge1\) since the one-row shape has dimension one.
+Use
+\[
+ A(v)=(e_1+ve_d)(-ve_1^\top+e_d^\top),\qquad
+ B=[v^uz^u](I_d+zA(v))^{\otimes N}.
+\]
+For every rational \(v\), \(A(v)\) is conjugate to \(E_{1d}\).
+Thus every coefficient of a high block has \(z\)-degree at most
+\(K\), by Lemma~\ref{lem:translates}. Equivalently one can use the
+minor expansion directly, since a rank-one perturbation gives minors
+of degree at most one and the determinant is one. Interpolation in
+\(v\) now gives \(B\in J_u(I_d)\cap L_T\).
+
+The positions and values of the middle letters give invariant
+summands for \(B\). Retain the assignments with \(b_0-1\) letters
+of type \(2\) and \(\lambda_i\) of type \(i\) for \(3\le i<d\).
+There remain \(n=a+c+1\) active positions. In the binary block at
+index \(c\), \(n-2c=u\), so \eqref{eq:column} gives at the top degree
+\[
+ [v^u](-v)^{u-j}(1+vy)^u=(-1)^{u-j}\binom uj y^j .
+\]
+This diagonal block is invertible. With \(D=\prod_{i=2}^{d-1}\lambda_i!\)
+the rank is therefore at least
+\[
+ L=\frac{N!\,b_0}{(a+c+1)!\,D}(u+1)f^{(a+1,c)}.
+\]
+For comparison, rewrite \eqref{eq:hook} as a multinomial times
+\(\prod_{i<j}(l_i-l_j)/(l_i-(d-j))\).
+Every factor is at most one. In row one, each \(2\le j\le d\)
+has \(\lambda_j\ge c\). Equivalently, matching the numerator
+to descending factors of \(l_1!\), the first loss at \(j=2\)
+is at most \((a+1-c)/(a+1)\). Hence
+\[
+ f^\lambda\le U=\frac{N!}{a!c!D}\frac{u}{a+1}
+    =\frac{N!}{(a+c)!D}f^{(a,c)},\qquad
+ \frac LU=\frac{b_0(u+1)^2}{u(a+2)}>1.
+\]
+Indeed the numerator minus the denominator of the last ratio is
+\((b_0-1)u^2+(2b_0-c-1)u+b_0>0\).
+Lemma~\ref{lem:transport} carries the obstruction to every centre.
+The high products of Section~\ref{sec:inputs} detect the full-rank
+outside point \(\pow X\). Apply Theorem~\ref{thm:fixed} and nesting
+of the spaces \(J_k(X)\).
+\end{proof}
+
+This argument varies the direction with \(v\). For the classification
+of critical configurations we will need a rank bound on a single line.
+
+\section{A disjointness matrix for three or more letters}\label{sec:many}
+Number the letters \(1,\ldots,d\) in the same order as the chart
+rows and the principal minors in Section~\ref{sec:inputs}. Thus
+\(E_{1d}\) sends \(e_d\) to \(e_1\). Set \(u=K+1\) and
+\[
+ P(z)=(I_d+zE_{1d})^{\otimes N},\qquad B_u=[z^u]P(z).
+\]
+Write \(w_d(N,u)\) for the number of words having \(u\) more
+occurrences of letter \(d\) than of letter \(1\).
+The line expansion used below is
+\begin{equation}\label{eq:line}
+ P(z)=\sum_\gamma w_\gamma(z)E_\gamma,\qquad z\in\QQ ,
+\end{equation}
+with a finite family of fixed invariant rational matrices. For every
+\(E_\gamma\) of rank greater than \(T\), require
+\(w_\gamma(z)=c_\gamma\prod_{i=1}^K(a_{\gamma i}+b_{\gamma i}z)\)
+with rational coefficients. For the remaining indices the functions
+\(w_\gamma:\QQ\to\QQ\) are arbitrary.
+
+\begin{lemma}\label{lem:line}
+A sufficient input for \eqref{eq:line} is rational block data of
+positive widths for the square word matrices, where each high
+coordinate of \(X^{\otimes N}\), as a function of square \(X\), is a fixed finite
+rational linear combination of products of a determinant power and
+at most \(K\) coordinate minors.
+\end{lemma}
+\begin{proof}
+For each block use the scalar extracted by its compression.
+Positivity of the width makes this scalar unique, so the spanning
+property reconstructs the matrix from these coefficients. On
+\(I_d+zE_{1d}\) the determinant is one, by a row operation. Each minor
+is affine because only one row can vary. Separate the terms of the
+linear combination, reusing the same unit in \eqref{eq:line}, and pad
+short products by ones. A unit of rank greater than \(T\) necessarily
+has high width.
+\end{proof}
+
+\begin{lemma}[Compression]\label{lem:compression}
+There is a square submatrix of \(P(z)\) of size \(w_d(N,u)\) equal to
+\(z^u\) times a nonsingular rational matrix.
+\end{lemma}
+\begin{proof}
+Tag a word by the positions and values of the middle letters
+\(2,\ldots,d-1\). For each tag let \(U\) be the remaining positions.
+Use tags with \(|U|=2h+u\) for some \(h\ge0\).
+Index input words by the \(h\)-set \(S\) of positions in \(U\) bearing
+the first letter, filling the rest with the last letter.
+Conversely, erasing the active letters and recording the positions
+of the first recovers the tag and \(S\) from any word counted by
+\(w_d(N,u)\). The difference of the two counts forces \(|U|=2|S|+u\).
+For output
+words use an \(h\)-set \(R\) of last letters in \(U\) and first letters
+elsewhere in \(U\). Swapping the two active letters identifies
+the input and output index sets. Different tags give zero entries. For the same
+tag the input can reach the output precisely when \(R\cap S=\varnothing\),
+in which case \(u\) letters change, with entry \(z^u\).
+
+Complementing \(R\) gives the inclusion matrix of \(h\)-sets in
+\((h+u)\)-sets. Its full rank also follows from
+Gottlieb \cite[Corollary~2]{Gottlieb}. We give the argument here.
+For a fixed tag let \(v\) be in the kernel of the disjointness matrix.
+Then \(\sum_{S\cap A=\varnothing}v(S)=0\) for every \(h\)-set \(A\).
+Descend on \(|A|\) by adding the equations for
+\(A\cup\{i\}\), \(i\in U\setminus A\). Each term disjoint from \(A\)
+occurs \(|U|-|A|-h>0\) times when \(|A|<h\).
+Thus the sum vanishes for every \(|A|\le h\). Inclusion and exclusion
+now gives \(\sum_{S\supseteq R}v(S)=0\) for \(|R|=h\), hence \(v(R)=0\).
+\end{proof}
+
+\begin{proposition}\label{prop:many}
+Under \eqref{eq:line}, \(B_u\in J_u(I_d)\cap L_T\) and
+\(\rk B_u\ge w_d(N,u)\).
+\end{proposition}
+\begin{proof}
+The jet membership follows from \eqref{eq:jet}, and the rank assertion
+from Lemma~\ref{lem:compression}. Apply the rational interpolation
+functional recovering the coefficient of degree \(u\) on polynomials
+of degree at most \(\max(N,K)\), using consecutive integers starting
+at zero. Applied to \(P\) it gives \(B_u\). Every term of rank greater
+than \(T\) in \eqref{eq:line} has coefficient of degree at most \(K\)
+and is killed. The remaining terms belong to \(L_T\).
+\end{proof}
+
+\begin{corollary}[Pure powers]\label{cor:pure}
+If \(d\ge3\), \(\HT\ne\varnothing\) and \(w_d(N,K+1)>T\), take
+the \(K+2\) distinct integral centres \(I_d+jE_{1d}\),
+\(0\le j\le K+1\). Then \(\mathcal B_T\) fails on the span of their
+pure powers.
+\end{corollary}
+\begin{proof}
+Each centre has determinant one and the entry in position \((1,d)\)
+distinguishes them. Interpolate at just the indicated nodes, extracting
+degree \(u\) on polynomials of degree at most \(u\). The resulting
+combination still kills the high terms of \eqref{eq:line}. It may
+differ from \(B_u\), but on the compressed matrix it is exact by
+Lemma~\ref{lem:compression}. Thus its rank exceeds \(T\). The centre
+at zero supplies the full-rank outside point. Apply
+Theorem~\ref{thm:fixed}.
+\end{proof}
+
+\subsection{A finite test for the word count}
+\begin{proposition}\label{prop:words}
+Take a histogram of \(N\) letters with \(a\) copies of the last letter,
+\(c\) copies of the first and \(b_0\) copies of one middle letter.
+Assume \(a=c+K\). If some integer \(M_0>0\) satisfies
+\[
+ a+1\le M_0 b_0,\qquad \min(b_0-1,c)\ge144M_0^2,
+\]
+then \(w_d(N,K+1)\) is at least the multinomial coefficient of this histogram.
+\end{proposition}
+\begin{proof}
+Move one middle letter to the last letter. For the three selected
+counts \((A,B,C)=(a+1,b_0-1,c)\) the factorial product is multiplied
+by \((a+1)/b_0\le M_0\). For each \(0\le j<3M_0\), compare the
+two triples
+\[
+ (A+j,B-2j,C+j),\qquad (A-j,B+2j,C-j).
+\]
+For \(x\ge4s^2\) one has
+\((x+s)!(x-s)!\le2(x!)^2\).
+For \(s=0\) this is immediate. For \(s>0\), induct up to \(s\)
+using the stronger bound
+\((x-2i^2)(x+i)!(x-i)!\le x(x!)^2\).
+The step follows from
+\((x-2(i+1)^2)(x+i+1)\le(x-i)(x-2i^2)\).
+Apply the estimate at \(s=j,2j,j\), respectively. The product of
+the two factorial ratios is at most eight, so one ratio is at most
+three. Choose that triple. The unchanged counts cancel in the ratios.
+
+These \(3M_0\) histograms are distinct by the absolute change in \(C\).
+Each contributes at least \(1/(3M_0)\) times the initial multinomial
+coefficient, with the required difference \(K+1\). For the counting
+lower bound, permute the \(N\) labelled occurrences, then forget the
+labels within each letter. A word has at most the product of the
+factorials of its counts as many labelings. Summing over the disjoint
+histograms proves the bound.
+\end{proof}
+
+\section{Uniformity in the threshold}\label{sec:rate}
+Put \(\tau_N=(\log T)/N\). First treat sequences with positive
+limiting rate. This also gives the count needed for the critical case.
+The binary calculation covers zero as well.
+
+\subsection{Two rows}
+\begin{lemma}\label{lem:interval}
+For \(0\le\tau_N\le t<\log 2\) and all sufficiently large \(N\), there is an
+\(m\ge1\) for which the high indices are exactly
+\(m,\ldots,\lfloor N/2\rfloor\).
+\end{lemma}
+\begin{proof}
+From the binomial formula,
+\[
+ (N-i+1)f_i=(N-2i+1)\binom Ni .
+\]
+Thus \(2^N\le(N+1)^2 f_{\lfloor N/2\rfloor}\), since the central
+binomial coefficient is at least \(2^N/(N+1)\). The final index
+is high for large \(N\), as \(e^{N(\log 2-t)}\) eventually exceeds
+\((N+1)^2\). Also \(f_0=1\le T\). For \(2(i+1)\le N\),
+\[
+ (i+1)(N-i+1)(f_{i+1}-f_i)
+ =\big((N-2i)^2-N-2\big)\binom Ni .
+\]
+The sign can only change from positive to negative, with a possible
+tie. Every index between two high ones is therefore high.
+\end{proof}
+
+\subsection{An interior limit for maximizers}
+Assume now \(\tau_N\to t\in(0,\log d)\). Use the real score
+\[
+ S_N(l)=\log(N!)+\Phi(l),\qquad
+ \Phi(l)=\sum_{i<j}\log(l_i-l_j)-\sum_i\log(l_i!).
+\]
+The shifted lists \(l\) are strictly decreasing nonnegative integers
+of sum \(N+P_d\). Indeed \(l_i\ge d-i\) and \(l_i-l_j\ge j-i\)
+for \(i<j\), so subtraction of the shifts gives a partition.
+We first use the test \(S_N(l)>N\tau_N\) directly. When the numbers
+in \eqref{eq:hook} are positive integers, this is exactly \(f^\lambda>T\).
+
+\begin{lemma}\label{lem:entropy}
+For all sufficiently large \(N\), there exist lists with \(S_N(l)>N\tau_N\).
+Among these, maximize \(l_1-l_d\). For every sequence of maximizers,
+\(l_i/N\) converges to \(s_i\), where
+\[
+ s=s(x)=Z(x)^{-1}(1,x,\ldots,x,x^2),\qquad
+ Z(x)=1+(d-2)x+x^2
+\]
+for some \(0<x<1\). Here the middle entry \(x\) occurs \(d-2\) times.
+\end{lemma}
+\begin{proof}
+Put \(\mathcal H(r)=-\sum_i r_i\log r_i\), with \(0\log0=0\).
+Along any subsequence with \(l_i/N\to r_i\), the limit is a probability
+vector and \(S_N(l)/N\to\mathcal H(r)\). To see this, put
+\(E(a)=\log(a!)-a\log a+a\) for positive integers \(a\).
+We have \(0\le E(a)\le1+\log a\). For \(a=1\) this is direct.
+For \(a\ge1\) the increment \(1-a\log((a+1)/a)\) is between zero
+and \(\log((a+1)/a)\), by applying \(\log z\le z-1\) at the ratio
+and its reciprocal. Thus if \(a/N\to v\) with \(0\le a\le N+P_d\),
+\[
+ \frac{\log(a!)-a\log N}{N}\longrightarrow v\log v-v,
+\]
+including \(v=0\) by continuity and the direct value at \(a=0\).
+Every pair difference is between \(1\) and \(N+P_d\).
+The residual term \(-P_d\log N/N\) from the sum of the shifts also
+tends to zero. This gives the score limit.
+
+Round a decreasing probability vector \(r\) by taking
+\(\lfloor Nr_i\rfloor\) and placing the remaining boxes in the first row.
+The resulting shifted lists have normalized limit \(r\). If
+\(\mathcal H(r)>t\), they are eventually eligible. In particular
+the uniform vector proves existence. The set of candidates at each
+size is finite.
+
+Take the largest \(x\in[0,1]\) with \(\mathcal H(s(x))=t\).
+Continuity and the endpoint values \(0,\log d\) give \(0<x<1\),
+and \(\mathcal H(s(y))>t\) for \(x<y\le1\). The normalized
+maximizers eventually lie in \([0,2]^d\). For any accumulation point
+\(r\), the score limit gives \(\mathcal H(r)\ge t\). For each fixed
+\(y>x\) with \(y\le1\), comparison with the rounded \(s(y)\)
+gives \(r_1-r_d\ge s_1(y)-s_d(y)\). Let \(y\downarrow x\).
+If \(r\ne s(x)\), the strict entropy inequality yields
+\[
+ \mathcal H(r)<-\sum_i r_i\log s_i(x)
+ =\log Z(x)-(1-r_1+r_d)\log x
+ \le\mathcal H(s(x))=t .
+\]
+For the strict inequality apply \(\log z\le z-1\) to \(s_i/r_i\)
+when \(r_i>0\), with equality only at one. When \(r_i=0\) the
+corresponding bound is strict since \(s_i>0\). This contradiction
+gives a unique accumulation point and hence convergence.
+\end{proof}
+
+\subsection{Spacing at fixed width}\label{sec:shape}
+The numerical comparison \eqref{eq:spacing} allows arbitrarily slow
+divergence of the smallest gap if the endpoint gaps grow linearly.
+This is where we refine the choice of maximizer.
+
+\begin{proposition}\label{prop:spacing}
+Let \(d\ge3\) be fixed. For each sufficiently large \(N\), let \(l\) maximize \(\Phi(l)\)
+among strictly decreasing nonnegative integer lists of the specified
+sum and endpoint difference. Suppose all entries tend to infinity,
+as do the differences of each endpoint from every other entry
+in absolute value. Then \(l_i-l_j\to\infty\) for all \(i<j\).
+\end{proposition}
+\begin{proof}
+If a difference fails to diverge, choose such a pair \(i<j\) with
+\(j-i\) largest. Both indices are interior. Infinitely often
+\(l_i-l_j\le C_0\) for some positive integer \(C_0\). The maximal
+index separation implies that along these occurrences all gaps
+\(l_k-l_i\) for \(k<i\) and \(l_j-l_k\) for \(k>j\) tend to infinity.
+For instance, subtract the bounded gap \(l_i-l_j\) from the
+divergent gap \(l_k-l_j\) when \(k<i\).
+Put \(D_0=(P_d+1)(C_0+2)\). Choose an occurrence with all these outer
+gaps at least \(D_0+1\) and \(l_j\ge D_0(C_0+1)\).
+Increase \(l_i\) by one and decrease \(l_j\) by one. This preserves
+the constraints. The pair \(i,j\) gains at least \(2/(C_0+2)\) in
+logarithm. Each decreasing pair loses at most \(1/D_0\), and
+the factorial cost is
+\(\log((l_i+1)/l_j)\le(C_0+1)/l_j\le1/D_0\).
+The total possible loss is at most \((P_d+1)/D_0\), strictly smaller
+than the gain. This contradicts maximality.
+\end{proof}
+
+\begin{proposition}\label{prop:certificate}
+For \(d\ge3\), choose a width maximizer as in Lemma~\ref{lem:entropy}
+and, among the ties, one maximizing \(S_N\). For all sufficiently
+large \(N\), its partition satisfies \eqref{eq:gap},
+\eqref{eq:spacing} and \(w_d(N,K+1)>T\), with \(K=\lambda_1-\lambda_d\).
+\end{proposition}
+\begin{proof}
+Any list at this sum and width of larger score would also be eligible.
+Thus Proposition~\ref{prop:spacing} applies by Lemma~\ref{lem:entropy}.
+Choose a fixed \(D>1\) so large that
+\(8P_d\log D/(D-1)\) is smaller than every positive difference
+\(s_1-s_i\) and \(s_j-s_d\). With
+\(R=4(N+d)P_d\log D/(D-1)\), the endpoint differences eventually
+exceed \(2R\), and every pair difference eventually exceeds \(D\).
+This proves \eqref{eq:spacing}. Also \(M/N\to0\) and
+\(K/N\to s_1-s_d>0\). Thus \(d^2M\le K\) eventually, which implies
+\eqref{eq:gap} since \(F=K-M\).
+
+Use \(a=\lambda_1\), \(b_0=\lambda_2\), \(c=\lambda_d\) in
+Proposition~\ref{prop:words}, leaving the other middle counts
+in row order. This exchanges the endpoint counts only. Letter \(d\)
+receives \(\lambda_1\) occurrences and letter \(1\) receives
+\(\lambda_d\).
+Take an integer \(M_0>s_1/s_2\). Both numerical inequalities there
+hold eventually, by positivity of the limits and the strict choice
+of \(M_0\). The multinomial coefficient is at least \(\exp S_N(l)\).
+Indeed, for each \(i\),
+\[
+ \prod_{j>i}(l_i-l_j)\le
+ \prod_{h=0}^{d-i-1}(l_i-h)=\frac{l_i!}{\lambda_i!},
+\]
+since \(l_j\ge d-j\). Multiplying proves the comparison.
+Now \(\exp S_N(l)>e^{N\tau_N}=T\), as required.
+\end{proof}
+
+\subsection{The endpoint of zero rate}
+It matters which columns are freed. At zero limiting rate, free only
+the \(A=\lambda_1-\lambda_2\) columns of height one. Use all the
+other proper columns in the common flag.
+
+\begin{lemma}\label{lem:zero}
+Suppose \(\tau_N=(\log T)/N\to0\) with \(d\ge3\) fixed.
+For all large \(N\), any high partition of maximum width gives a
+supported list of this kind satisfying \eqref{eq:gap}.
+\end{lemma}
+\begin{proof}
+The uniform probability vector still proves nonemptiness. A decreasing
+probability vector arbitrarily close to \((1,0,\ldots,0)\) with
+positive entropy gives rounded high shapes. Thus maximum width
+divided by \(N\) tends to one. In particular \(A/N\to1\) and
+\(M/N=(\lambda_2-\lambda_d)/N\to0\), giving \eqref{eq:gap}.
+
+Now every sequence of low shapes has normalized shifted rows
+converging to \((1,0,\ldots,0)\), since the score limit forces
+zero entropy at every accumulation point. In particular for every
+low list \(m\), eventually \(m_1\ge e^{2P_d}m_2\).
+If such a list were obtained from \(l\) by the one-box rule,
+it would move \(q=l_1-m_1\) boxes out of the first row and increase
+all other rows weakly. For \(q>0\) the log factorial gain is at least
+\(q\log(m_1/m_2)\), comparing each removed factor with each added
+one. Each pair difference changes by at most \(2q\) and stays at
+least one. Hence its logarithmic loss is at most \(2q\) by
+\(\log z\le z-1\). Summing gives \(S_N(m)\ge S_N(l)\), impossible.
+The case \(q=0\) gives the same contradiction by equality.
+\end{proof}
+
+\begin{proof}[Proof of the uniform assertions of Theorem~\ref{thm:rate}]
+In two rows the proof of Lemma~\ref{lem:interval} works uniformly
+with any fixed upper rate below \(\log 2\).
+In higher dimension a sequence of failures for unbounded lengths
+would have a subsequence with \(\tau_N\) converging in
+\([0,\log d-\varepsilon]\). At a positive limit apply
+Proposition~\ref{prop:certificate} and Corollary~\ref{cor:positive},
+and at zero apply Lemma~\ref{lem:zero}. Each supplies the needed
+finite list, independently of \(b\), so Theorem~\ref{thm:cutoff}
+contradicts failure of separation. Theorem~\ref{thm:mix} gives
+the other direction at a single point.
+\end{proof}
+
+\section{The first exceptional configurations}\label{sec:critical}
+For this section take \(S=K+2,\ r\ge2,\ K<N\). Until the last
+paragraph we use finite hypotheses. Suppose a list with
+\(A\ge1\) free linear factors, \(B\) free factors of height \(d-1\),
+\(C\) full columns and \(M\) shared factors is supported and satisfies
+\eqref{eq:gap} even with one fewer free factor. For \(d=2\) count
+linear factors only once. By Lemma~\ref{lem:duality}, a nonzero
+intersection is equivalent to a nonzero relation on the prescribed
+jets of \(\mathcal P_T\).
+
+\begin{lemma}[Reduction to a pencil]\label{lem:pencil}
+A nonzero relation forces collinearity, lives on the one-variable
+jets on that line and is unique up to scale. When \(C>0\) the
+centres also have the same row space.
+\end{lemma}
+\begin{proof}
+Write the relation as a tuple \((y_i)\) of local functionals.
+Take a linear form \(\ell\) vanishing at two or more points.
+Remove one free linear factor from the list. Products for the
+shorter list, multiplied by \(\ell\), belong to \(\mathcal P_T\)
+by expanding \(\ell\) in coordinate forms. Lower each length by
+one where \(\ell\) vanishes, dropping any zero requests. The new
+sum is at most \(K\), so the interpolation argument with the shorter
+list makes \(y_i(\ell\,\cdot)=0\) individually at each point.
+
+A point off the hyperplane would therefore have \(y_i=0\) since
+\(\ell\) is locally invertible there. All other functionals would
+then vanish by Theorem~\ref{thm:cutoff}. Hence the points lie on
+every hyperplane through any given two of them, so they lie on a line.
+The ideal of that line is generated by its linear equations. Each
+\(y_i\) thus depends only on the one-variable jet. If its top
+coefficient were zero, dropping one unit of length at that point
+would make the relation zero. This shows uniqueness and nonvanishing
+of every top coefficient.
+
+Finally let \(C>0\) and suppose two row spaces differ. There is a vector in the
+kernel at one point with nonzero image at the other. Complete this
+image to a basis and lift the remaining basis vectors. The resulting
+maximal minor is zero at the first point and invertible at the
+second. Prescribe the other factors by the same interpolation
+argument, dropping one request at the first point. Multiplication
+by the \(C\)-th power of this minor shows that the component at
+the second point is zero, a contradiction.
+\end{proof}
+
+For the following parametrization assume the collinear centres
+have a common row space. Lemma~\ref{lem:pencil} guarantees this
+for a nonzero relation when \(C>0\). Fix any node \(X_0\).
+A second node has a representative \(PX_0\) for some rational
+square \(P\). Choose \(\delta\in\QQ\) so that
+\((P-\delta I)X_0\) represents none of the finitely many nodes.
+With \(R=P-\delta I\) the pencil has representatives
+\[
+ Z(z)=(I+zR)X_0,\qquad Z(0)=X_0 .
+\]
+Here \(R\) is nonscalar and all node parameters are rational and
+finite. A right inverse of \(X_0\) allows arbitrary column choices
+on \(I+zR\).
+A relation is impossible if the restricted system contains
+\begin{equation}\label{eq:interval}
+ g(z)\,\QQ[z]_{\le K+1}\qquad\text{with } g(0)\ne0.
+\end{equation}
+Indeed Hermite interpolation of degree \(K+1=S-1\) permits a
+polynomial vanishing to the full requested orders at the other
+nodes, with just the top coefficient nonzero at zero. This argument
+requires no condition on \(g\) at the other nodes.
+
+\begin{lemma}[Increasing the interval]\label{lem:intervalgrow}
+Suppose the products selected so far span a space containing
+\(g\QQ[z]_{\le m}\), \(g(0)\ne0\). Let the next factor space consist
+of polynomials of degree at most \(h\le m+1\).
+If it contains \(p,zr\) with \(p(0)r(0)\ne0\), the new span contains
+\(gr\QQ[z]_{\le m+1}\). If it also contains \(z^2t\) with \(t(0)\ne0\),
+the new span contains \(gt\QQ[z]_{\le m+2}\).
+\end{lemma}
+\begin{proof}
+Suppress \(g\). The positive powers multiplying \(r\) are immediate.
+For the constant use
+\(p(0)r=rp-((p-p(0))/z)\,zr\).
+For the second statement, powers \(z^jt\) for \(2\le j\le m+2\)
+are immediate. For \(a=p,zr\) use
+\[
+ (a_0+a_1 z)t=ta-\frac{a-a_0-a_1 z}{z^2}\,z^2t,
+ \qquad a_i=[z^i]a .
+\]
+The two linear polynomials span \(1,z\), and all multipliers on the
+right have degree at most \(m\).
+\end{proof}
+
+\begin{proposition}[Excluding other directions]\label{prop:direction}
+Assume \(d\ge3,\ A\ge d-2,\ B,C>0\), and for \(d\ge4\) suppose
+the shared list contains a column of height two. Assume also that
+another supported list has \(C-1\) full columns and only shared
+proper columns. Then a nonzero relation forces a rank-one
+square-zero shear as in Theorem~\ref{thm:rate}.
+\end{proposition}
+\begin{proof}
+The free linear factors supply all powers up to \(A\), since \(I,R\)
+are independent. Choose a row \(x\) with \(x,xR\) independent.
+Choose \(v\) with \(xv=0,\ xRv=1\) and complete \(x\) to a row basis
+of the annihilator of \(v\). At any height \(h<d\), take dual columns
+for its prefix. They give a determinant with constant term one.
+Replacing the first column by \(v\) gives a simple zero with
+coefficient one, by expansion in that column. Hence every proper
+column after the \(A\) linear ones increases the interval by one
+in Lemma~\ref{lem:intervalgrow}. A single two-step increase would
+give \eqref{eq:interval}, since the full determinant has constant
+term one.
+
+If \(I,R,R^2\) are independent, a free column of height \(d-1\)
+gives such an increase. Its space contains the cofactors of \(I+zR\).
+Writing the determinant as \(1+d_1z+d_2z^2+\cdots\), the first
+three adjugate coefficients are
+\[
+ I,\qquad d_1 I-R,\qquad d_2 I-d_1 R+R^2 ,
+\]
+by multiplication. Linear combinations of their entries can thus
+realize orders zero, one and two, contradicting the relation.
+
+Now \(R^2\) is in the span of \(I,R\). Right multiplication by \(R\)
+on rows has an invariant plane spanned by \(x,xR\). For a functional
+\(l\) taking values \(0,1\) there, the common kernel of \(l(y)\)
+and \(l(yR)\) is an invariant complement. If the action there is
+nonscalar, choose \(y\) in it with \(y,yR\) independent. Then
+\(x,y,xR,yR\) are independent. In the preceding flag construction
+take \(v\) dual to \(xR\) among these rows and start the flag with
+\(x,y\). At height two the columns dual to \(xR,yR\) give the minor
+\(z^2\). This again gives the forbidden increase. In dimension three
+the complement is a line, so this case is empty.
+
+The action on the complement is therefore scalar, say \(\alpha\).
+Since the complement is nonzero, \(\alpha\) is a root of the
+quadratic satisfied on the plane. Hence \(H=R-\alpha I\) has rank
+one. Passing from \(z\) to \(w=z/(1+\alpha z)\) gives the pencil
+\(I+wH\) projectively. The denominator is nonzero at every node
+by its full rank.
+
+Suppose \(H^2\ne0\). Write \(H=ab^\top\),
+\(\rho=b^\top a\ne0\) and \(J=1+\rho w\).
+Each proper minor has degree at most one, so the flag construction
+above gives both \(1,w\) in every height. Each full column can give
+\(J\). The principal list thus gives \(J^C w^j\), \(0\le j\le K\),
+and the second list gives \(J^{C-1}\). The polynomials
+\(1,J,Jw,\ldots,Jw^K\) span all degrees through \(K+1\) by their
+distinct degrees. This contradicts \eqref{eq:interval} in the new
+coordinate. Hence \(H^2=0\).
+\end{proof}
+
+\begin{proposition}[Rank on a shear]\label{prop:shearrank}
+Suppose \(\HT\ne\varnothing\), with width \(K\) as in \eqref{eq:hook}.
+For centres on the shear in Theorem~\ref{thm:rate} at total length
+\(K+2\), under the finite hypotheses at the start of this section
+the intersection has dimension one. Its nonzero elements have rank,
+with \(u=K+1\),
+\begin{equation}\label{eq:shearrank}
+ \mathcal R_{d,N}(u)=
+ \sum_{n=u}^N\binom Nn(d-2)^{N-n}
+ \sum_{j=0}^{\lfloor(n-u)/2\rfloor}
+ (n-2j-u+1)\left(\binom nj-\binom n{j-1}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write the shear direction as \(R=UE_{1d}U^{-1}\) over \(\QQ\).
+Take a basis of its kernel starting with a generator of its image,
+then append a preimage of that generator. The nodes on
+\((I+zR)X_0\) have lengths summing to \(u+1\). Let \(\Psi\)
+extract the coefficient of \(z^u\) in their Hermite interpolant of
+degree at most \(u\). It kills every polynomial of degree at most
+\(K\) and takes value one on \(z^u\).
+
+First work with square word matrices. Modulo their low-rank span,
+\eqref{eq:line} expresses \(P(z)\) as a polynomial of degree at most
+\(K\). This is a polynomial identity since it holds at every rational
+\(z\). All terms with arbitrary coefficient functions have disappeared
+before taking jets. Thus \(V=\Psi(P)\) belongs to the square low-rank
+span. The rectangular matrix we need is
+\[
+ \Psi\bigl(((I+zR)X_0)^{\otimes N}\bigr)
+ =\pow U\,V\,(U^{-1}X_0)^{\otimes N}.
+\]
+The left side belongs to \(W\) by Taylor expansion at the nodes,
+since rescaling representatives preserves each jet space. On the
+right, the outer factors preserve invariance and cannot increase
+the rank of any summand, giving membership in \(L_T\). The left
+factor is invertible and the right factor has a right inverse,
+so this matrix has rank \(\rk V\).
+
+Write \(B_j=[z^j]P(z)\).
+From \(P(z)P(w)=P(z+w)\),
+\(B_jB_k=\binom{j+k}j B_{j+k}\), interpreting out-of-range indices
+as zero. Thus \(\Psi(P)\) is \(B_u\) times the identity plus a
+nilpotent correction inside the right factor. Explicitly it equals
+\(B_u(I+\sum_{j=1}^{N-u}\Psi(z^{u+j}) B_j/\binom{u+j}j)\).
+The factor in parentheses is invertible. The rank therefore equals
+\(\rk B_u\).
+
+Fixing the positions and values of the middle letters gives
+\(\binom Nn(d-2)^{N-n}\) summands with \(n\) active positions.
+On the binary block of index \(j\), the coefficient of \(z^u\)
+in the shear acts on \(\operatorname{Sym}^{n-2j}\) by sending the
+basis vector with \(a\) last letters to that with \(a-u\), multiplied
+by \(\binom au\), for \(a\ge u\), and to zero otherwise. This gives
+\eqref{eq:shearrank}, which is positive from \(n=N,j=0\).
+Uniqueness follows from Lemma~\ref{lem:pencil}.
+\end{proof}
+
+\begin{proof}[Proof of the critical assertion of Theorem~\ref{thm:rate}]
+Choose the maximizer of Proposition~\ref{prop:certificate}.
+The lengths \(A,B,C\) grow linearly, \(M=o(N)\), \(K<N\), and the
+gap condition still holds after deleting one free linear factor.
+For \(d\ge4\) there are columns of height two because
+\(l_2-l_3\to\infty\).
+The second supported list is supplied by
+\[
+ \mu=\lambda-2e_1+3e_2-e_d.
+\]
+All gaps diverge, so this is eventually a partition, and the
+Vandermonde ratio in \eqref{eq:hook} tends to one. The factorial
+ratio is
+\[
+ \frac{l_1(l_1-1)l_d}{(l_2+1)(l_2+2)(l_2+3)}
+ \longrightarrow\frac1x>1.
+\]
+Thus \(\mu\) is high. Take all its proper columns on one flag.
+Proposition~\ref{prop:direction} forces the shear, and
+Proposition~\ref{prop:shearrank} gives the converse.
+By Lemma~\ref{lem:compression} and Proposition~\ref{prop:certificate}
+the rank is greater than \(T\). The full-rank outside point is
+available at each centre, so Theorem~\ref{thm:fixed} proves the
+remaining equivalence.
+\end{proof}
+
+\begin{corollary}\label{cor:ratepure}
+In the positive limiting-rate regime of Theorem~\ref{thm:rate},
+for \(d\ge3\) and all sufficiently large \(N\), the least number
+of projectively distinct pure powers with unbounded loss on their
+span is \(K+2\). The minimizing configurations are precisely those
+on the displayed shear lines.
+\end{corollary}
+\begin{proof}
+Take all lengths equal to one. Such a line exists, for example
+\((I_d+z E_{1d})[I_d\ 0]\) at distinct integer values of \(z\).
+\end{proof}
+
+\section{Finite results for two rows}\label{sec:binary}
+The binary system can miss the central indices at finite \(N\).
+Even when it includes them, a nonzero relation on several jets
+need not force unbounded loss.
+
+\paragraph{Testing rectangular matrices with square blocks.}
+For \(2m\le N\), put \(K=N-2m\). Fix a \(b\times2\) matrix
+\(V\) and write \(D(M)=\det(MV)^m\). We use only the square
+binary blocks of Section~\ref{sec:two}, including the substitution
+formula there for every rational \(2\times2\) matrix. Write
+\(E^i_{ab}\) for the assembled matrix units in block \(i\), indexed
+from \(0\) to \(N-2i\). Assembly is injective by the rank formula
+and surjective onto the square invariant matrices since its image
+contains all powers. Substitution respects multiplication on the
+tuples representing powers. These tuples span by injectivity, so
+the assembled units obey the matrix unit rules. Their diagonal sum
+is the identity. With \(D_t=\operatorname{diag}(1,t)\) we have
+\[
+ D_t^{\otimes N} E^i_{ab}=t^{i+a} E^i_{ab}.
+\]
+
+Let \(p=D\prod_{\nu=1}^K\ell_\nu\) for arbitrary linear forms,
+and use the orbit pairing to write \(\phi(\pow M)=p(M)\). For
+invariant square \(Z\) and invariant rectangular \(Y\),
+\begin{equation}\label{eq:divtest}
+ t^m\mid \phi(ZD_t^{\otimes N}Y)\quad\text{in }\QQ[t].
+\end{equation}
+Indeed it suffices by bilinearity to take \(Z=\pow U,\ Y=\pow M\).
+Then \(\det(UD_tMV)=t\det(U)\det(MV)\).
+For \(i<m\), substitute \(E^i_{a0}\) and \(E^i_{0a}Y\)
+for \(Z,Y\) in \eqref{eq:divtest}. The result
+\(t^i\phi(E^i_{aa}Y)\) is divisible by \(t^m\), so its coefficient
+vanishes.
+
+Now let \(\rk Y\le T\). For \(f_i>T\), the square invariant matrix
+\(YY^\top\) has zero block \(i\) by the rank formula.
+Hence \(E^i_{aa}YY^\top=0\). Multiplying on the right by
+\((E^i_{aa})^\top\) and taking the trace gives a zero sum of
+squares, so \(E^i_{aa}Y=0\). This proves \(p\in\mathcal P_T\)
+whenever every \(i\ge m\) up to the centre is high, and in
+particular gives a second proof of Lemma~\ref{lem:binarytests}.
+
+For a shorter high interval, take \(p=Du^{K-j}v^j\) with \(u,v\)
+linear forms on the first and second rows respectively. The weight
+\(w=m+j\) gives
+\(\phi(D_t^{\otimes N}Y)=t^w\phi(Y)\), again by checking powers.
+Apply this at \(t=2\) to \(E^i_{aa}Y\). A nonzero value requires
+\(i+a=w\), hence \(i\le\min(w,N-w)\). It therefore suffices that
+all indices from \(m\) through \(m+\min(j,K-j)\) be high.
+
+\begin{theorem}[The effective order]\label{thm:binary}
+Let \(d=2\) and \(\HT\ne\varnothing\). The high indices form an
+interval \(m,\ldots,r_0\). Put \(c_0=r_0-m+1\) and \(K=N-2m\).
+For every full-row-rank rational centre,
+\[
+ \mathcal B_T(J_k(X))\quad\Longleftrightarrow\quad
+ k\le K_{\rm eff}:=\min(K,2c_0-1).
+\]
+The intersection is zero throughout this range.
+\end{theorem}
+\begin{proof}
+The difference formula of Lemma~\ref{lem:interval} gives the interval.
+First suppose \(k\le K\) and \(k<2c_0\). Represent an element of
+\(J_k(X)\cap L_T\) by a local functional \(y\) of order at most
+\(k\). Let \(D\) be the \(m\)-th power of a maximal minor and let
+\(u,v\) be linear forms from the first and second row respectively,
+each normalized to take value one at the centre. For \(0\le j\le K\),
+\[
+ y(Du^{K-j}v^j)=\sum_{i=0}^k\binom ji y(Du^{K-i}(v-u)^i).
+\]
+Indeed \(v-u\) vanishes at the centre. This is a polynomial in \(j\)
+of degree at most \(k\). For \(j<c_0\) or \(K-j<c_0\) the last
+index needed in the square block argument is at most \(r_0\).
+The product thus belongs to \(\mathcal P_T\) and the value vanishes.
+These ranges either cover the interval or give \(2c_0\) distinct
+zeros. Thus all the displayed values vanish.
+
+Rescaling permits arbitrary nonzero values at the centre. To allow
+a form vanishing there, add a parameter times a form nonzero there
+and use the polynomial identity in the parameter. The binomial
+theorem now gives \(y(Dw^K)=0\) for every linear form \(w\).
+Polarization gives all products of \(K\) linear factors.
+Lemma~\ref{lem:triangular} forces \(y=0\).
+
+At order zero the separation just proved puts the full-rank
+power of the centre outside \(L_T\). At \(K+1\) the obstruction
+of Proposition~\ref{prop:two} transfers by Lemma~\ref{lem:transport}.
+For an earlier obstruction suppose \(2c_0\le K\).
+At \(I_2\) the product of matrices in \(J_i,J_j\) belongs to
+\(J_{i+j}\). Indeed take the coefficient of \(x^i z^{i+j}\) in
+the tensor power of \((I+zxD)(I+zE)\). For fixed \(x\) the order in
+the increment from the identity is at most \(i+j\), by expansion
+in labelled placements. Interpolate in \(x\) and use linearity,
+also for the lower orders.
+
+Write \(D_0,D_1,E,F\) for the first-order actions of the two diagonal
+units, the upper and the lower off-diagonal units. The operator
+\[
+ L=D_0D_1-EF+D_0
+\]
+lies in \(J_2(I_2)\) and acts on the block of index \(i\) by
+\(i(N-i+1)\). In fact on the basis vector with \(j\) second letters
+in the symmetric power of degree \(s=N-2i\), the diagonal weights
+are \(i+s-j,i+j\), and \(EF\) has eigenvalue \((s-j)(j+1)\).
+The eigenvalues of \(L\) strictly increase up to the central index.
+Hence
+\[
+ \prod_{i=m}^{r_0}\bigl(L-i(N-i+1)I\bigr)
+\]
+lies in \(J_{2c_0}(I_2)\cap L_T\) and has rank at least
+\((K+3)f_{m-1}>T\), using the block at \(m-1\) and
+Proposition~\ref{prop:two}. Transfer by Lemma~\ref{lem:transport}
+and apply Theorem~\ref{thm:fixed}.
+\end{proof}
+
+For comparison with the full binary Schur algebra, Doty and
+Giaquinto \cite[Theorems~2.1--2.3]{DG} give a presentation and
+truncated bases. Here the number of retained indices directly
+limits the first detectable order. For \(N=6,T=5\) the dimensions
+are \(1,5,9,5\), so \(K=2\) and \(K_{\rm eff}=1\).
+
+\begin{theorem}[Several binary centres]\label{thm:binaryline}
+Suppose \(r_0=\lfloor N/2\rfloor,\ K\ge1,\ r\ge2,\ S=K+2\).
+Then \(W\cap L_T\ne0\) exactly for collinear centres with a common
+row space. Equivalently \([X_i]=[(I+z_iR)X_0]\) for a full-rank
+\(X_0\), a nonscalar rational \(R\) and distinct rational \(z_i\).
+In that case the intersection is a line. Its nonzero
+elements have rank at most
+\begin{equation}\label{eq:binaryrank}
+ R_{\rm sh}=2\sum_{i=0}^{m-1}\binom Ni ,
+\end{equation}
+attained on shear lines. Boundedness fails exactly when the actual
+rank exceeds \(T\).
+\end{theorem}
+\begin{proof}
+The calculation using \eqref{eq:divtest} supports the list of
+\(m\) full and \(K\) free linear factors. Since \(f_0=1\le T\)
+we have \(m>0\), so Lemma~\ref{lem:pencil} gives necessity and the
+dimension bound.
+Indeed a second point on a common-row-space line has the form
+\(PX_0\). Choose a direction \(R=P-\delta I\) avoiding the finitely
+many nodes at infinity. Conversely full rank in this parametrization
+forces equality of the row spaces. On this pencil set
+\(J(z)=\det(I+zR)\). Restrict a functional annihilating \(L_T\)
+to the powers on the pencil. Every block of \(I+zR\) with \(i<m\)
+is assembled from units of rank at most \(T\), which remain of
+rank at most \(T\) after multiplication by \(\pow{X_0}\).
+For \(i\ge m\), the remaining entries are multiples of \(J^i\)
+times polynomials of degree at most \(N-2i\) by the substitution
+formula. The restriction therefore lies in \(J^m\QQ[z]_{\le K}\).
+Conversely these polynomials are all obtained
+by the supported list and the independence of \(I,R\). Multiplication
+by \(J^m\) is locally invertible at all nodes. Thus the univariate
+system has a single relation by Hermite interpolation. This relation
+is nonzero on the matrix of powers because products of \(N\)
+linear forms span all polynomials of degree at most \(N\) on the
+line and \(K+1\le N\). The criterion now follows from
+Theorem~\ref{thm:fixed}.
+
+For a repeated eigenvalue of \(R\), subtract it projectively as
+in Proposition~\ref{prop:direction}. The resulting nonscalar
+square-zero matrix gives the shear. Formula~\eqref{eq:shearrank}
+at \(d=2\) gives \(\sum_{i<m}2(m-i)f_i=R_{\rm sh}\) by telescoping.
+
+For distinct eigenvalues pass to a splitting field, where the pencil
+is projectively \(\operatorname{diag}(1,z)\) with nonzero finite
+parameters. Invertible changes of rows and columns and scalar
+extension preserve the rank of the relation matrix. The multiset
+\(\mathcal Z\) lists the resulting parameters with multiplicities
+\(s_i\). The moment functional \(\Psi\) annihilates
+\(z^m,\ldots,z^{N-m}\). Its two adjacent moments are nonzero, since
+any \(K+2\) consecutive powers give an invertible jet map.
+Define \(h_j(\mathcal Z)\) by
+\(\sum_{j\ge0}h_j(\mathcal Z)w^j=\prod_{a\in\mathcal Z}(1-aw)^{-1}\).
+The rank is
+\begin{equation}\label{eq:roots}
+ \sum_{j=0}^{m-1}\binom N{m-1-j}
+ \bigl(\ind_{h_j(\mathcal Z)\ne0}+
+       \ind_{h_j(\mathcal Z^{-1})\ne0}\bigr).
+\end{equation}
+Indeed the moments obey the recurrence with characteristic polynomial
+\(\prod_{a\in\mathcal Z}(z-a)\), whose multiples have zero jets.
+Starting just beyond the \(K+1\) consecutive zero moments, normalize
+the next one to one. The recurrence gives precisely the coefficients
+\(h_j(\mathcal Z)\). Reading backwards uses the reciprocal roots,
+which gives the other sequence. Each moment of exponent \(i\)
+occurs \(\binom Ni\) times on the diagonal. This proves
+\eqref{eq:roots}, and dropping both indicators gives
+\eqref{eq:binaryrank} as an upper bound.
+\end{proof}
+
+At \(N=8,T=2\) one has \(m=1,K=6,R_{\rm sh}=2\).
+All configurations with at least two centres and total length
+eight give bounded loss. A single jet of order seven gives unbounded
+loss by Theorem~\ref{thm:binary}.
+
+\section{Integral bounds and exact valuations}\label{sec:arithmetic}
+The criterion of Theorem~\ref{thm:fixed} allows a denominator.
+We now control it directly and identify the primes at which no loss
+occurs. Write \(\operatorname{cont}Y\) for the positive gcd of the
+entries of a nonzero integer matrix.
+
+\begin{theorem}[An integral right inverse]\label{thm:integral}
+Let \(X\) be integral of full row rank, and suppose \(XR=\delta I_d\)
+with \(R\) integral and \(\delta>0\).
+Use a supported list as in Theorem~\ref{thm:cutoff}, with the
+support available in \(b+d\) columns. For \(k\le K\), every nonzero
+integer matrix \(Y\in J_k(X)\) lies outside \(L_T\) and satisfies
+\begin{equation}\label{eq:chain}
+ \operatorname{cont}Y\ \mid\ F_T(Y)\ \mid\ G_T(Y)\
+ \mid\ \delta^N\operatorname{cont}Y.
+\end{equation}
+In particular \(Q_T(Y)\mid\delta^N\), and at primes not dividing
+\(\delta\) all three valuations coincide. If \(X\) has an integer
+right inverse then \(G_T(Y)=F_T(Y)=\operatorname{cont}Y\).
+One can take \(\delta\) equal to the largest Smith invariant factor.
+\end{theorem}
+\begin{proof}
+Set \(U=[R\ \ \delta I_b-RX]\) and \(V=[X^\top\ \ I_b]^\top\).
+Then \(XU=\delta P,\ UV=\delta I_b\). The argument of
+Lemma~\ref{lem:transport} sends \(Y\) to \(Y'=Y\pow U\) in
+\(J_k(P)\), since rescaling a centre does not change the jet.
+This gives the outside assertion by Theorem~\ref{thm:cutoff}.
+
+Use the one-point triangular tests at \(P\). All the row and column
+choices in Lemma~\ref{lem:flags} are integral and every leading
+coefficient is one. The tests therefore correspond to integral
+forms by the orbit pairing. Pulled back by right multiplication by
+\(\pow U\), they still vanish on \(L_T\) and are integral.
+Hence their values at \(Y'\) are multiples of \(G_T(Y)\).
+Write \(Y'\) using Lemma~\ref{lem:chart}. Descend through the
+degrees as in Lemma~\ref{lem:triangular}, now modulo \(G_T(Y)\).
+At each step the higher terms have integral coefficients, so the
+functional on every monomial, and hence each entry of \(Y'\), is a
+multiple of \(G_T(Y)\). Multiply by \(\pow V\) to obtain the last
+divisibility. Approximation by zero gives the first, and
+Lemma~\ref{lem:local} the second. In Smith coordinates a denominator
+for the right inverse must clear each diagonal factor and their
+least common multiple suffices.
+\end{proof}
+
+\begin{theorem}[Two order statistics]\label{thm:smith}
+Suppose \(\HT\ne\varnothing\) and \(X\) is an integral full-row-rank
+matrix. At a prime \(p\) write its Smith valuations as
+\(\alpha_1\le\cdots\le\alpha_d\). List the \(d^N\) numbers
+\(\sum_{j=1}^N\alpha_{w_j}\), for all words \(w\), in increasing
+order with repetitions, as \(a_{(1)},\ldots,a_{(d^N)}\). Then
+\begin{equation}\label{eq:smith}
+ v_p(F_T(\pow X))=a_{(T+1)},\qquad
+ v_p(G_T(\pow X))=\min_{\lambda\in\HT}\sum_{i=1}^d\lambda_i\alpha_i .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Integer changes of basis have inverse integer changes, and tensoring
+preserves invariance and both systems of tests. Equivalently, choose
+a basis for the image lattice in Smith form and lift it through \(X\).
+This factors \(X\) into a unimodular matrix, a square diagonal and
+an integral rectangular matrix with an integer right inverse.
+Multiplication by the last matrix and by its right inverse transports
+the congruences and pulls back the integral forms in both directions.
+Thus we can work with the square diagonal \(D\), ordered at the
+chosen prime.
+
+Modulo \(p^j\) retain the words of weight less than \(j\).
+In every approximation the corresponding square submatrix, after
+dividing each row by the power of \(p\) associated with its word,
+is integral and diagonal invertible modulo \(p\). Its size is a
+lower bound for rank. Keeping these diagonal entries and zeroing the
+rest attains the bound. This truncation preserves invariance because
+weight is constant on position orbits. This proves the first equality.
+
+Restrict an integral equation to powers of the formal diagonal
+\(\operatorname{diag}(z_1,\ldots,z_d)\). By the orbit pairing this
+gives an integer polynomial. By \eqref{eq:cauchy} it is a rational
+combination of the prescribed high products. In every minor of
+height \(h\), a nonzero monomial on the diagonal uses \(h\)
+distinct variables, by alternation. Its weight is at least
+\(\alpha_1+\cdots+\alpha_h\). Thus every surviving monomial has
+weight at least the minimum in \eqref{eq:smith}. Denominators in
+the rational expansion do not affect the support, and the resulting
+coefficients are integral. The product of leading minors for a
+minimizing shape is itself integral and has exactly that valuation
+on \(D\), proving equality.
+\end{proof}
+
+\subsection{Three phenomena at length ten}\label{sec:example}
+For \(d=3,N=10,T=75\) the high shapes, with a trailing zero
+retained, are as follows. The dimensions come from \eqref{eq:hook}.
+\[
+\begin{array}{c|rrrrrrrr}
+\lambda&721&640&631&622&541&532&442&433\\ \hline
+f^\lambda&160&90&315&225&288&450&252&210\\
+\lambda_1-\lambda_3&6&6&5&4&4&3&2&1
+\end{array}
+\]
+The high set consists of \(640\) together with all shapes satisfying
+\(\lambda_1\le7,\ \lambda_3\ge1\).
+Shape \(721\) gives \(A=5,B=C=1,M=0\). Every final shape in
+\eqref{eq:pieri} satisfies the two inequalities, so the list is
+supported. The one-centre bound at the identity is equality with
+content through order six and fails to be bounded at order seven.
+Shape \(640\) supplies the second list in
+Proposition~\ref{prop:direction}. The rank in \eqref{eq:shearrank}
+is \(120+90+110+22=342\). Thus the two lines of
+Example~\ref{ex:first} have evaluation ranks seven and eight by
+Lemma~\ref{lem:duality}. Indeed the dilation direction has
+distinct eigenvalues \(0\) and \(1\), whereas a scalar shift of
+a square-zero matrix has only one.
+
+For \(X=\operatorname{diag}(1,p^a,p^a)\), \(a\ge1\), the word
+weights \(0,a,2a\) have counts \(1,20,180\). The longest first row
+among the high shapes has length seven. Thus \(F_T(\pow X)=p^{2a}\),
+\(G_T(\pow X)=p^{3a}\) and \(Q_T(\pow X)=p^a\). Already at order
+zero a uniform bound over the centres can fail.
+
+\section{The logarithmic correction}\label{sec:cost}
+We now fix \(0<t<\log d\) and \(T=\lfloor e^{Nt}\rfloor\).
+In contrast to maximizing the dimension itself under a bound on
+the number of rows, as in the problem of Askey and Regev
+\cite{AR}, we minimize a linear cost subject to a lower bound on
+dimension. Here \(s\) denotes a probability vector.
+
+\begin{theorem}[Cost of a high shape]\label{thm:cost}
+Let \(c_1<c_2\le\cdots\le c_d\) be fixed real costs.
+There is a unique \(\theta>0\) for which
+\[
+ s_i=\frac{e^{-\theta c_i}}{\sum_j e^{-\theta c_j}},
+ \qquad \mathcal H(s)=t.
+\]
+Write \(E=\#\{i<j:c_i=c_j\}\), \(\beta=(d-1+E)/2\). Then
+\begin{equation}\label{eq:cost}
+ \min_{\lambda\in\HT}c\cdot\lambda
+ = N c\cdot s + \frac{\beta}{\theta}\log N + O(1).
+\end{equation}
+Uniformly over all minimizers, \(\lambda_i=Ns_i+O(\sqrt N)\).
+For \(i<j\) with equal costs the gap \(\lambda_i-\lambda_j\) lies
+between two positive multiples of \(\sqrt N\). The constants depend
+only on \(d,c,t\).
+\end{theorem}
+\begin{proof}
+Normalize the weights \(x^{c_i-c_1}\) for \(0\le x\le1\), using
+weight one at the first index. The entropy is continuous with endpoint
+values zero and \(\log d\). Set \(\theta=-\log x\) at a solution.
+For any other positive probability vector \(r\) of entropy \(t\),
+strict cross-entropy gives
+\[
+ t<-\sum_i r_i\log s_i=t+\theta c\cdot(r-s).
+\]
+Two distinct solutions would each strictly minimize the same cost
+against the other. The ratio \(s_2/s_1\) then determines \(\theta\).
+
+Use shifted rows \(l_i\) throughout. Put
+\[
+ \xi_i=\frac{l_i+1-Ns_i}{\sqrt N},\quad
+ a_{ij}=\begin{cases}\sqrt N&s_i=s_j,\\ N&s_i\ne s_j,\end{cases}
+ \qquad g_{ij}=\frac{l_i-l_j}{a_{ij}} .
+\]
+For \(y=Ns>0\), where \(s\) here denotes one component, set
+\[
+ R(n,s)=\log(n!)-(n+\tfrac12)\log y+y .
+\]
+We record explicitly the bounds that keep the estimate valid also
+at the boundary of the simplex. For integers \(n\ge0\) with \(n+1\le 2N\), taking
+\(x=n+1,\ \xi=(x-y)/\sqrt N\), one has
+\begin{equation}\label{eq:rem}
+ \xi^2/8-1/s\le R(n,s)\le 2+2\xi^2/s .
+\end{equation}
+Indeed \(0\le\log(x!)-(x+1/2)\log x+x\le1\) for positive integers
+\(x\) by Stirling's bounds. Subtracting \(\log x\) leaves
+\(D(x,y)-\tfrac12\log(x/y)\) plus this bounded remainder, where
+\(D=x\log(x/y)-x+y\). Applying \(\log z\le z-1\) at
+\(\sqrt{y/x}\) and \(x/y\) gives
+\((\sqrt x-\sqrt y)^2\le D\le(x-y)^2/y\).
+Use \((\sqrt x+\sqrt y)^2\le8N,\ x/y\le2/s\) for the lower bound.
+For the upper bound \(y\le2(\sqrt x-\sqrt y)^2+2x\) implies
+\(\log(y/x)\le2D+1\) since \(x\ge1\). This proves \eqref{eq:rem}.
+
+Write \(L=\theta(c\cdot\lambda-Nc\cdot s)-\beta\log N\).
+Substituting in the hook formula gives
+\begin{equation}\label{eq:centered}
+ \log f^\lambda-Nt
+ =L+\sum_{i<j}\log g_{ij}-\sum_i R(l_i,s_i)+O(1).
+\end{equation}
+The bounded term is the Stirling remainder for \(N\) minus
+\(\sum_i(d-i+1/2)\log s_i\). Indeed the numerator contributes
+\((P_d-E/2)\log N\) from the scales, and the factorial terms
+contribute \(-(P_d+(d-1)/2)\log N\).
+
+Let \(V=\sum_i\xi_i^2\), \(D_0=16(P_d+1)\).
+For large \(N\), all \(l_i+1\le2N\). Then \(g_{ij}\le V+2\),
+using \(g_{ij}=\xi_i-\xi_j\) on ties and \(g_{ij}\le2\) otherwise.
+In particular
+\(b_{ij}=\log D_0+V/D_0-\log g_{ij}\ge0\) by the logarithm inequality.
+For every high shape, integrality gives \(\log f^\lambda>Nt\).
+Equations \eqref{eq:rem} and \eqref{eq:centered} thus yield
+\begin{equation}\label{eq:energy}
+ V/16+\sum_{i<j}b_{ij}\le L+O(1).
+\end{equation}
+
+To match this bound choose
+\(v_i=\sum_{j:s_j=s_i}(j-i)\).
+On each tied group the entries sum to zero and strictly decrease.
+Let \(w=(e_d-e_1)/(\log s_1-\log s_d)\). Round down the coordinates
+of
+\[
+ Ns+\sqrt N\,v+(\beta\log N+C_0)w
+\]
+and put the remainder needed for sum \(N+P_d\) in the first
+coordinate. The rounding errors are bounded in terms of \(d\).
+For every fixed \(C_0\) the resulting list is eventually strictly
+decreasing and positive. We have \(\xi_i\to v_i\), and \(g_{ij}\)
+tends to \(v_i-v_j\) on ties and \(s_i-s_j\) otherwise. All these
+gap limits are positive. Moreover \(L=C_0+O(1)\) since
+\(c\cdot v=0\) and \(\theta c\cdot w=1\). The lower bound in
+\eqref{eq:centered} is therefore \(C_0-O(1)\) with the constant
+independent of \(C_0\), allowing the starting length to depend on it.
+Fix \(C_0\) sufficiently large. The candidate is high, so every
+minimizer has \(L\) bounded above. Equation~\eqref{eq:energy}
+bounds \(L\) below and bounds \(V\) and each \(b_{ij}\) above.
+Thus every normalized gap is bounded away from zero. Subtracting
+the fixed row shifts proves the assertions.
+\end{proof}
+
+\begin{corollary}\label{cor:width}
+For the \(x\) of Lemma~\ref{lem:entropy}, in every \(d\ge2\),
+\[
+ K=N\frac{1-x^2}{1+(d-2)x+x^2}
+   -\frac{d^2-3d+4}{4\log(1/x)}\log N+O(1).
+\]
+Every maximizing shape has all its middle row gaps of order
+\(\sqrt N\).
+\end{corollary}
+\begin{proof}
+Take \(c=(-1,0,\ldots,0,1)\), for which \(\theta=\log(1/x)\)
+and \(E=\binom{d-2}2\). Apply Theorem~\ref{thm:cost}.
+\end{proof}
+
+\begin{theorem}[Dependence on the centre]\label{thm:height}
+Put \(q=d-1\). There is \(0<\rho<1\) such that
+\[
+ -(1-\rho)\log(1-\rho)-\rho\log\rho+\rho\log q=t,\qquad
+ \theta_0=\log\frac{q(1-\rho)}{\rho}>0 .
+\]
+For \(X=\operatorname{diag}(1,p^a,\ldots,p^a)\), \(p\) prime,
+\(a\ge1\), one has \(Q_T(\pow X)=p^{a e_N}\) with
+\[
+ e_N=\frac{(d-2)(d+1)}{4\theta_0}\log N+O(1).
+\]
+In particular for \(d\ge3\) and each sufficiently large \(N\)
+there is no bound uniform in the primitive integral centre, even
+at order zero.
+\end{theorem}
+\begin{proof}
+Use \(c=(0,1,\ldots,1)\), with Gibbs law
+\((1-\rho,\rho/q,\ldots,\rho/q)\).
+By Theorems~\ref{thm:smith} and \ref{thm:cost},
+\[
+ v_p(G_T(\pow X))/a=\min_{\lambda\in\HT}(N-\lambda_1)
+ =N\rho+\frac{d(d-1)}{4\theta_0}\log N+O(1).
+\]
+The other exponent divided by \(a\) is the least \(j\) with
+\(\sum_{i=0}^j\binom Ni q^i>T\). For \(j=N\rho+O(\log N)\)
+the term ratio going backwards is at most \(j/(q(N-j+1))\),
+which tends to \(e^{-\theta_0}<1\). The sum is between the final term
+and a fixed multiple of it. By \eqref{eq:rem} for the two counts
+\(j,N-j\) its logarithm is
+\(Nt+\theta_0(j-N\rho)-\tfrac12\log N+O(1)\).
+Round \(N\rho+\log N/(2\theta_0)\) with a fixed positive or negative
+shift. The remainder is uniformly bounded for all large \(N\) for
+each fixed shift, since both deviations divided by \(\sqrt N\) tend
+to zero. Taking sufficiently large shifts of both signs brackets
+the first crossing within \(O(1)\). Subtracting gives the formula,
+and other primes contribute nothing by \eqref{eq:chain} for a right
+inverse with denominator a power of \(p\). For \(d\ge3\) the exponent
+\(e_N\) is eventually positive, so varying \(a\) proves the last
+assertion. For two rows the logarithmic coefficient vanishes.
+\end{proof}
+
+\section{Scope and formalization}\label{sec:scope}
+The bound in Theorem~\ref{thm:rate} allows arbitrary positive lengths.
+Its classification concerns total length \(K+2\) with at least two
+centres in the stated positive-rate regime. We make no classification
+for larger totals. Theorem~\ref{thm:height} concerns a different
+quantifier, varying the centre while fixing the length.
+
+\paragraph{Checked statements.}
+The Lean development uses Lean 4.35.0 and mathlib at revision
+\texttt{56a005855ea1}. The entry point is
+\texttt{OsculatingCongruences.lean}. In the namespace
+\texttt{OsculatingCongruences}, the general criterion
+\texttt{Descent.criterion}, the polarizations in
+\texttt{Polarization}, the duality in \texttt{Jet.Multi} and
+the numerical optimizer theorems in \texttt{Jet.Cost} require
+no representation data. The two simultaneous cutoff statements are
+\texttt{Jet.Uniform.uniform\_binary\_cutoff} and
+\texttt{Jet.Uniform.uniform\_cutoff}. The finite obstruction in
+higher dimension is \texttt{Mixed.maximum\_obstruction}.
+The critical theorem for varying rates is
+\texttt{Critical.varying\_classification}. Integral bounds,
+valuations and nonuniformity are in \texttt{Arithmetic}.
+
+\paragraph{External inputs.}
+The formal statements using representation theory are implications.
+The construction from the classical results of
+Section~\ref{sec:inputs} is outside Lean. 
+
+The input \texttt{Representation.Model} takes the two multiplication inclusions
+of Lemma~\ref{lem:pieri}, simple factors with scalar commutant, and
+the one-way containment of the common-flag products in their
+compression coefficients. The specified dimensions are given by
+\eqref{eq:hook}, or by the binary differences. Lean proves the
+reverse inclusion needed for valuations. The square input
+\texttt{Witness.SimpleFactors} takes the rational units and their
+extractions, dimension formula and simple coefficient spaces containing
+both the corresponding entry and \eqref{eq:seed}.
+The binary input \texttt{Two.Coordinates} consists of the block
+assembly, ranks and \eqref{eq:column}, used at the indicated active
+lengths. Invariance of the individual units is required when used
+to exhibit a low-span expansion. Each input refers to ordinary
+word matrices before any passage to jets. The changes of coordinates,
+width comparisons, interpolation, obstruction and critical direction
+arguments are checked from those data.
+
+For the finite binary refinements, \texttt{Binary.Data} additionally
+specifies the assembly of every square power from
+\(\det^i\otimes\operatorname{Sym}^{N-2i}\), with invariant units.
+Lean proves multiplicativity by substitution on the tuples
+representing powers. These span because powers span the invariant
+space and the rank formula implies injectivity.
+The proof via \texttt{Two.Pieri.Data.generated} takes
+\eqref{eq:probe} as input. Its rational realization is proved in
+Section~\ref{sec:two}. The alternative \texttt{Binary.direct\_tail}
+uses \eqref{eq:divtest} and only \texttt{Binary.Data}, as does
+\texttt{Binary.direct\_finite\_threshold} at one centre.
+The corresponding several-centre result is
+\texttt{TwoFinite.direct\_binary\_line}, with ranks in
+\texttt{TwoFinite.Chart}. Its pencil condition is equivalent to
+collinearity and equality of row spaces by \texttt{TwoFinite.chart\_iff}.
+
+\paragraph{Project reference.}
+\url{https://github.com/ixixi/osculating-space-congruences}
+
+\paragraph{Acknowledgments and use of AI.}
+ChatGPT provided suggestions for extensions, arguments and computational
+checks during revision.
+OpenAI Codex was used to develop proofs from research notes, write the
+Lean formalization, run checks, prepare the manuscript and inspect the
+typeset pages.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+
+\bibitem{AR}
+R.~Askey and A.~Regev, \href{https://doi.org/10.1016/S0195-6698(84)80001-3}{\emph{Maximal degrees for Young diagrams in a strip}},
+European J. Combin. \textbf{5} (1984), 189--191.
+\bibitem{BF}
+M.~Brion and B.~Fu, \emph{Minimal rational curves on wonderful group
+compactifications}, \href{https://arxiv.org/abs/1503.02275v2}{arXiv:1503.02275v2} (2015).
+\bibitem{DG}
+S.~Doty and A.~Giaquinto, \emph{Presenting Schur algebras as quotients
+of the universal enveloping algebra of \(\mathfrak{gl}_2\)},
+\href{https://arxiv.org/abs/math/0010005v1}{arXiv:math/0010005v1} (2000).
+\bibitem{GZ}
+J.~L.~Gonz\'alez and Z.~Zhu, \emph{Generation of jets and Fujita's
+jet ampleness conjecture on toric varieties},
+\href{https://arxiv.org/abs/1909.06949v2}{arXiv:1909.06949v2} (2021).
+
+\bibitem{BCGI}
+A.~Bernardi, M.~V.~Catalisano, A.~Gimigliano and M.~Id\`a,
+\emph{Secant varieties to osculating varieties of Veronese embeddings
+of \(\mathbb P^n\)}, \href{https://arxiv.org/abs/0807.2455v2}{arXiv:0807.2455v2} (2008).
+\bibitem{BCGIearly}
+A.~Bernardi, M.~V.~Catalisano, A.~Gimigliano and M.~Id\`a,
+\emph{Osculating varieties of Veronesean and their higher secant
+varieties}, \href{https://arxiv.org/abs/math/0403132v1}{arXiv:math/0403132v1} (2004).
+\bibitem{Gottlieb}
+D.~H.~Gottlieb, \href{https://www.math.purdue.edu/~gottlieb/Bibliography/5.pdf}{\emph{A certain class of incidence matrices}},
+Proc. Amer. Math. Soc. \textbf{17} (1966), 1233--1237.
+\bibitem{HPPRS}
+H.~Huang, M.~Perlman, C.~Polini, C.~Raicu and A.~Sammartano,
+\emph{Relations between the \(2\times2\) minors of a generic matrix},
+\href{https://arxiv.org/abs/1909.11705v2}{arXiv:1909.11705v2} (2021).
+\bibitem{Kraemer}
+T.~Kr\"amer, \href{https://www.math.uni-hamburg.de/en/forschung/bereiche/ad/komplex-alg-geo/personen/kraemer-thomas/lecture-notes/reptheory.pdf}{\emph{Representation Theory}},
+HU Berlin, Winter 2017/18, lecture notes dated 21 February 2018.
+\bibitem{Nilsson}
+W.~Nilsson, \emph{Rank with unrestricted divisible errors},
+second edition, \href{https://certxiv.org/pdf/certxiv:2612.00081v2.pdf}{certXiv:2612.00081v2} (2026).
+\bibitem{Signs}
+Y.~Odagiri, \emph{Harmonic cutoffs and the rank cost of symmetry in
+lifting sign matrices}, preprint, 26 December 2026,
+\href{https://doi.org/10.5281/zenodo.25648248}{doi:10.5281/zenodo.25648248}.
+\bibitem{RW}
+C.~Raicu and J.~Weyman, \emph{Local cohomology with support in
+generic determinantal ideals},
+\href{https://arxiv.org/abs/1309.0617v1}{arXiv:1309.0617v1} (2013).
+\bibitem{SW}
+S.~V.~Sam and J.~Weyman, \emph{Pieri resolutions for classical groups},
+\href{https://arxiv.org/abs/0907.4505v5}{arXiv:0907.4505v5} (2012).
+\end{thebibliography}
+\end{document}

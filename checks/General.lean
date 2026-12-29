@@ -1,0 +1,263 @@
+import OsculatingCongruences.GeneralRank
+import OsculatingCongruences.GeneralLocal
+import OsculatingCongruences.GeneralProjection
+import OsculatingCongruences.GeneralDual
+import OsculatingCongruences.GeneralFinite
+import OsculatingCongruences.GeneralBlocks
+import OsculatingCongruences.General
+
+#check OsculatingCongruences.ratMat
+#print OsculatingCongruences.ratMat
+#print axioms OsculatingCongruences.ratMat
+#check OsculatingCongruences.ratMat_apply
+#print OsculatingCongruences.ratMat_apply
+#print axioms OsculatingCongruences.ratMat_apply
+#check OsculatingCongruences.ratMat_add
+#print OsculatingCongruences.ratMat_add
+#print axioms OsculatingCongruences.ratMat_add
+#check OsculatingCongruences.ratMat_sub
+#print OsculatingCongruences.ratMat_sub
+#print axioms OsculatingCongruences.ratMat_sub
+#check OsculatingCongruences.ratMat_smul
+#print OsculatingCongruences.ratMat_smul
+#print axioms OsculatingCongruences.ratMat_smul
+#check OsculatingCongruences.commonDenominator
+#print OsculatingCongruences.commonDenominator
+#print axioms OsculatingCongruences.commonDenominator
+#check OsculatingCongruences.integerMultiple
+#print OsculatingCongruences.integerMultiple
+#print axioms OsculatingCongruences.integerMultiple
+#check OsculatingCongruences.selectColumns
+#print OsculatingCongruences.selectColumns
+#print axioms OsculatingCongruences.selectColumns
+#check OsculatingCongruences.existsRankMinor
+#print OsculatingCongruences.existsRankMinor
+#print axioms OsculatingCongruences.existsRankMinor
+#check OsculatingCongruences.minorLeRank
+#print OsculatingCongruences.minorLeRank
+#print axioms OsculatingCongruences.minorLeRank
+#check OsculatingCongruences.intMinor
+#print OsculatingCongruences.intMinor
+#print axioms OsculatingCongruences.intMinor
+#check OsculatingCongruences.integerRankMinor
+#print OsculatingCongruences.integerRankMinor
+#print axioms OsculatingCongruences.integerRankMinor
+#check OsculatingCongruences.rank_intCast_le
+#print OsculatingCongruences.rank_intCast_le
+#print axioms OsculatingCongruences.rank_intCast_le
+#check OsculatingCongruences.rank_mod_prime
+#print OsculatingCongruences.rank_mod_prime
+#print axioms OsculatingCongruences.rank_mod_prime
+#check OsculatingCongruences.goodReduction
+#print OsculatingCongruences.goodReduction
+#print axioms OsculatingCongruences.goodReduction
+#check OsculatingCongruences.Fixed
+#print OsculatingCongruences.Fixed
+#print axioms OsculatingCongruences.Fixed
+#check OsculatingCongruences.fixedSpace
+#print OsculatingCongruences.fixedSpace
+#print axioms OsculatingCongruences.fixedSpace
+#check OsculatingCongruences.lowSpan
+#print OsculatingCongruences.lowSpan
+#print axioms OsculatingCongruences.lowSpan
+#check OsculatingCongruences.pairing
+#print OsculatingCongruences.pairing
+#print axioms OsculatingCongruences.pairing
+#check OsculatingCongruences.Annihilates
+#print OsculatingCongruences.Annihilates
+#print axioms OsculatingCongruences.Annihilates
+#check OsculatingCongruences.CommonDivisor
+#print OsculatingCongruences.CommonDivisor
+#print axioms OsculatingCongruences.CommonDivisor
+#check OsculatingCongruences.G
+#print OsculatingCongruences.G
+#print axioms OsculatingCongruences.G
+#check OsculatingCongruences.LocalLift
+#print OsculatingCongruences.LocalLift
+#print axioms OsculatingCongruences.LocalLift
+#check OsculatingCongruences.Admissible
+#print OsculatingCongruences.Admissible
+#print axioms OsculatingCongruences.Admissible
+#check OsculatingCongruences.F
+#print OsculatingCongruences.F
+#print axioms OsculatingCongruences.F
+#check OsculatingCongruences.LocalSpan
+#print OsculatingCongruences.LocalSpan
+#print axioms OsculatingCongruences.LocalSpan
+#check OsculatingCongruences.BoundedRatio
+#print OsculatingCongruences.BoundedRatio
+#print axioms OsculatingCongruences.BoundedRatio
+#check OsculatingCongruences.pairing_map
+#print OsculatingCongruences.pairing_map
+#print axioms OsculatingCongruences.pairing_map
+#check OsculatingCongruences.integer_approximation
+#print OsculatingCongruences.integer_approximation
+#print axioms OsculatingCongruences.integer_approximation
+#check OsculatingCongruences.one_admissible
+#print OsculatingCongruences.one_admissible
+#print axioms OsculatingCongruences.one_admissible
+#check OsculatingCongruences.minor_dvd_of_lift
+#print OsculatingCongruences.minor_dvd_of_lift
+#print axioms OsculatingCongruences.minor_dvd_of_lift
+#check OsculatingCongruences.admissible_bounded
+#print OsculatingCongruences.admissible_bounded
+#print axioms OsculatingCongruences.admissible_bounded
+#check OsculatingCongruences.F_admissible
+#print OsculatingCongruences.F_admissible
+#print axioms OsculatingCongruences.F_admissible
+#check OsculatingCongruences.le_F
+#print OsculatingCongruences.le_F
+#print axioms OsculatingCongruences.le_F
+#check OsculatingCongruences.F_pos
+#print OsculatingCongruences.F_pos
+#print axioms OsculatingCongruences.F_pos
+#check OsculatingCongruences.lift_dvd_of_localSpan
+#print OsculatingCongruences.lift_dvd_of_localSpan
+#print axioms OsculatingCongruences.lift_dvd_of_localSpan
+#check OsculatingCongruences.F_commonDivisor
+#print OsculatingCongruences.F_commonDivisor
+#print axioms OsculatingCongruences.F_commonDivisor
+#check OsculatingCongruences.dvd_F
+#print OsculatingCongruences.dvd_F
+#print axioms OsculatingCongruences.dvd_F
+#check OsculatingCongruences.lift_mono
+#print OsculatingCongruences.lift_mono
+#print axioms OsculatingCongruences.lift_mono
+#check OsculatingCongruences.lift_iff_dvd_F
+#print OsculatingCongruences.lift_iff_dvd_F
+#print axioms OsculatingCongruences.lift_iff_dvd_F
+#check OsculatingCongruences.localMaximum
+#print OsculatingCongruences.localMaximum
+#print axioms OsculatingCongruences.localMaximum
+#check OsculatingCongruences.F_product
+#print OsculatingCongruences.F_product
+#print axioms OsculatingCongruences.F_product
+#check OsculatingCongruences.compatibleProjection
+#print OsculatingCongruences.compatibleProjection
+#print axioms OsculatingCongruences.compatibleProjection
+#check OsculatingCongruences.integerCoordinates
+#print OsculatingCongruences.integerCoordinates
+#print axioms OsculatingCongruences.integerCoordinates
+#check OsculatingCongruences.pairing_ratMat
+#print OsculatingCongruences.pairing_ratMat
+#print axioms OsculatingCongruences.pairing_ratMat
+#check OsculatingCongruences.equations_detect
+#print OsculatingCongruences.equations_detect
+#print axioms OsculatingCongruences.equations_detect
+#check OsculatingCongruences.G_bounded
+#print OsculatingCongruences.G_bounded
+#print axioms OsculatingCongruences.G_bounded
+#check OsculatingCongruences.G_commonDivisor
+#print OsculatingCongruences.G_commonDivisor
+#print axioms OsculatingCongruences.G_commonDivisor
+#check OsculatingCongruences.G_pos
+#print OsculatingCongruences.G_pos
+#print axioms OsculatingCongruences.G_pos
+#check OsculatingCongruences.dvd_G
+#print OsculatingCongruences.dvd_G
+#print axioms OsculatingCongruences.dvd_G
+#check OsculatingCongruences.F_dvd_G
+#print OsculatingCongruences.F_dvd_G
+#print axioms OsculatingCongruences.F_dvd_G
+#check OsculatingCongruences.fixedLattice
+#print OsculatingCongruences.fixedLattice
+#print axioms OsculatingCongruences.fixedLattice
+#check OsculatingCongruences.fixed_ratMat_iff
+#print OsculatingCongruences.fixed_ratMat_iff
+#print axioms OsculatingCongruences.fixed_ratMat_iff
+#check OsculatingCongruences.lattice_retraction
+#print OsculatingCongruences.lattice_retraction
+#print axioms OsculatingCongruences.lattice_retraction
+#check OsculatingCongruences.integral_coefficients
+#print OsculatingCongruences.integral_coefficients
+#print axioms OsculatingCongruences.integral_coefficients
+#check OsculatingCongruences.pairing_linear
+#print OsculatingCongruences.pairing_linear
+#print axioms OsculatingCongruences.pairing_linear
+#check OsculatingCongruences.annihilates_of_integral
+#print OsculatingCongruences.annihilates_of_integral
+#print axioms OsculatingCongruences.annihilates_of_integral
+#check OsculatingCongruences.dvd_G_iff_integral_forms
+#print OsculatingCongruences.dvd_G_iff_integral_forms
+#print axioms OsculatingCongruences.dvd_G_iff_integral_forms
+#check OsculatingCongruences.lowSpan_le_fixedSpace
+#print OsculatingCongruences.lowSpan_le_fixedSpace
+#print axioms OsculatingCongruences.lowSpan_le_fixedSpace
+#check OsculatingCongruences.bezout_approximation
+#print OsculatingCongruences.bezout_approximation
+#print axioms OsculatingCongruences.bezout_approximation
+#check OsculatingCongruences.uniform_approximation
+#print OsculatingCongruences.uniform_approximation
+#print axioms OsculatingCongruences.uniform_approximation
+#check OsculatingCongruences.rank_gt_of_outside
+#print OsculatingCongruences.rank_gt_of_outside
+#print axioms OsculatingCongruences.rank_gt_of_outside
+#check OsculatingCongruences.uniform_modulus
+#print OsculatingCongruences.uniform_modulus
+#print axioms OsculatingCongruences.uniform_modulus
+#check OsculatingCongruences.bounded_of_intersection
+#print OsculatingCongruences.bounded_of_intersection
+#print axioms OsculatingCongruences.bounded_of_intersection
+#check OsculatingCongruences.SplitBlocks
+#print OsculatingCongruences.SplitBlocks
+#print axioms OsculatingCongruences.SplitBlocks
+#check OsculatingCongruences.SplitBlocks.rank_unit_le
+#print OsculatingCongruences.SplitBlocks.rank_unit_le
+#print axioms OsculatingCongruences.SplitBlocks.rank_unit_le
+#check OsculatingCongruences.SplitBlocks.expandField
+#print OsculatingCongruences.SplitBlocks.expandField
+#print axioms OsculatingCongruences.SplitBlocks.expandField
+#check OsculatingCongruences.SplitBlocks.extractField
+#print OsculatingCongruences.SplitBlocks.extractField
+#print axioms OsculatingCongruences.SplitBlocks.extractField
+#check OsculatingCongruences.SplitBlocks.extractCoefficient
+#print OsculatingCongruences.SplitBlocks.extractCoefficient
+#print axioms OsculatingCongruences.SplitBlocks.extractCoefficient
+#check OsculatingCongruences.SplitBlocks.width_le_rank
+#print OsculatingCongruences.SplitBlocks.width_le_rank
+#print axioms OsculatingCongruences.SplitBlocks.width_le_rank
+#check OsculatingCongruences.SplitBlocks.pairing_of_lowRank
+#print OsculatingCongruences.SplitBlocks.pairing_of_lowRank
+#print axioms OsculatingCongruences.SplitBlocks.pairing_of_lowRank
+#check OsculatingCongruences.SplitBlocks.localSpan
+#print OsculatingCongruences.SplitBlocks.localSpan
+#print axioms OsculatingCongruences.SplitBlocks.localSpan
+#check OsculatingCongruences.SplitBlocks.extractRational
+#print OsculatingCongruences.SplitBlocks.extractRational
+#print axioms OsculatingCongruences.SplitBlocks.extractRational
+#check OsculatingCongruences.SplitBlocks.high_zero_of_lowRank
+#print OsculatingCongruences.SplitBlocks.high_zero_of_lowRank
+#print axioms OsculatingCongruences.SplitBlocks.high_zero_of_lowRank
+#check OsculatingCongruences.SplitBlocks.high_zero
+#print OsculatingCongruences.SplitBlocks.high_zero
+#print axioms OsculatingCongruences.SplitBlocks.high_zero
+#check OsculatingCongruences.SplitBlocks.mem_lowSpan_iff
+#print OsculatingCongruences.SplitBlocks.mem_lowSpan_iff
+#print axioms OsculatingCongruences.SplitBlocks.mem_lowSpan_iff
+#check OsculatingCongruences.perturbed_minor
+#print OsculatingCongruences.perturbed_minor
+#print axioms OsculatingCongruences.perturbed_minor
+#check OsculatingCongruences.prime_not_dvd_F
+#print OsculatingCongruences.prime_not_dvd_F
+#print axioms OsculatingCongruences.prime_not_dvd_F
+#check OsculatingCongruences.integerFullOutside
+#print OsculatingCongruences.integerFullOutside
+#print axioms OsculatingCongruences.integerFullOutside
+#check OsculatingCongruences.integerIntersection
+#print OsculatingCongruences.integerIntersection
+#print axioms OsculatingCongruences.integerIntersection
+#check OsculatingCongruences.prime_dvd_G_of_perturbation
+#print OsculatingCongruences.prime_dvd_G_of_perturbation
+#print axioms OsculatingCongruences.prime_dvd_G_of_perturbation
+#check OsculatingCongruences.prime_obstruction
+#print OsculatingCongruences.prime_obstruction
+#print axioms OsculatingCongruences.prime_obstruction
+#check OsculatingCongruences.intersection_of_bounded
+#print OsculatingCongruences.intersection_of_bounded
+#print axioms OsculatingCongruences.intersection_of_bounded
+#check OsculatingCongruences.bounded_iff
+#print OsculatingCongruences.bounded_iff
+#print axioms OsculatingCongruences.bounded_iff
+#check OsculatingCongruences.bounded_iff_of_blocks
+#print OsculatingCongruences.bounded_iff_of_blocks
+#print axioms OsculatingCongruences.bounded_iff_of_blocks

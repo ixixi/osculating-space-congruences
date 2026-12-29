@@ -1,0 +1,17 @@
+import OsculatingCongruences.WitnessFinite
+
+#check OsculatingCongruences.Witness.SimpleFactors.width_of_shape_bound
+#print OsculatingCongruences.Witness.SimpleFactors.width_of_shape_bound
+#print axioms OsculatingCongruences.Witness.SimpleFactors.width_of_shape_bound
+#check OsculatingCongruences.Witness.SimpleFactors.component_of_width
+#print OsculatingCongruences.Witness.SimpleFactors.component_of_width
+#print axioms OsculatingCongruences.Witness.SimpleFactors.component_of_width
+#check OsculatingCongruences.Witness.SimpleFactors.minors_of_width
+#print OsculatingCongruences.Witness.SimpleFactors.minors_of_width
+#print axioms OsculatingCongruences.Witness.SimpleFactors.minors_of_width
+#check OsculatingCongruences.Witness.SimpleFactors.expansion_of_width
+#print OsculatingCongruences.Witness.SimpleFactors.expansion_of_width
+#print axioms OsculatingCongruences.Witness.SimpleFactors.expansion_of_width
+#check OsculatingCongruences.Witness.SimpleFactors.line_of_width
+#print OsculatingCongruences.Witness.SimpleFactors.line_of_width
+#print axioms OsculatingCongruences.Witness.SimpleFactors.line_of_width

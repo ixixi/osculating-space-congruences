@@ -1,0 +1,19 @@
+module
+public import OsculatingCongruences.GeneralDual
+public import OsculatingCongruences.RepresentationDescent
+public import OsculatingCongruences.JetTheorem
+public import OsculatingCongruences.JetOrder
+public import OsculatingCongruences.Polarization
+public import OsculatingCongruences.WitnessFinite
+public import OsculatingCongruences.JetFinite
+public import OsculatingCongruences.RepresentationTrace
+public import OsculatingCongruences.UniformExample
+public import OsculatingCongruences.UniformConclusion
+public import OsculatingCongruences.AsymptoticWidth
+public import OsculatingCongruences.ArithmeticApplied
+public import OsculatingCongruences.CriticalRank
+public import OsculatingCongruences.BinaryAlgebra
+public import OsculatingCongruences.BinarySharp
+public import OsculatingCongruences.CriticalExample
+public import OsculatingCongruences.TwoFiniteTheorem
+public import OsculatingCongruences.TwoFiniteChartDirect
