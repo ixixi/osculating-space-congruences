@@ -627,6 +627,9 @@ import OsculatingCongruences
 #check OsculatingCongruences.Jet.Cost.Gibbs.eqv
 #print OsculatingCongruences.Jet.Cost.Gibbs.eqv
 #print axioms OsculatingCongruences.Jet.Cost.Gibbs.eqv
+#check OsculatingCongruences.Jet.Cost.Gibbs.cross_entropy
+#print OsculatingCongruences.Jet.Cost.Gibbs.cross_entropy
+#print axioms OsculatingCongruences.Jet.Cost.Gibbs.cross_entropy
 #check OsculatingCongruences.Jet.Cost.Gibbs.strict_min
 #print OsculatingCongruences.Jet.Cost.Gibbs.strict_min
 #print axioms OsculatingCongruences.Jet.Cost.Gibbs.strict_min
@@ -960,6 +963,57 @@ import OsculatingCongruences
 #check OsculatingCongruences.Binary.Data
 #print OsculatingCongruences.Binary.Data
 #print axioms OsculatingCongruences.Binary.Data
+#check OsculatingCongruences.Binary.Line.Width
+#print OsculatingCongruences.Binary.Line.Width
+#print axioms OsculatingCongruences.Binary.Line.Width
+#check OsculatingCongruences.Binary.Line.width_iff
+#print OsculatingCongruences.Binary.Line.width_iff
+#print axioms OsculatingCongruences.Binary.Line.width_iff
+#check OsculatingCongruences.Binary.Line.width_of_interval
+#print OsculatingCongruences.Binary.Line.width_of_interval
+#print axioms OsculatingCongruences.Binary.Line.width_of_interval
+#check OsculatingCongruences.Binary.Line.Index
+#print OsculatingCongruences.Binary.Line.Index
+#print axioms OsculatingCongruences.Binary.Line.Index
+#check OsculatingCongruences.Binary.Line.words
+#print OsculatingCongruences.Binary.Line.words
+#print axioms OsculatingCongruences.Binary.Line.words
+#check OsculatingCongruences.Binary.Line.unit
+#print OsculatingCongruences.Binary.Line.unit
+#print axioms OsculatingCongruences.Binary.Line.unit
+#check OsculatingCongruences.Binary.Line.weight
+#print OsculatingCongruences.Binary.Line.weight
+#print axioms OsculatingCongruences.Binary.Line.weight
+#check OsculatingCongruences.Binary.Line.fixed
+#print OsculatingCongruences.Binary.Line.fixed
+#print axioms OsculatingCongruences.Binary.Line.fixed
+#check OsculatingCongruences.Binary.Line.rank
+#print OsculatingCongruences.Binary.Line.rank
+#print axioms OsculatingCongruences.Binary.Line.rank
+#check OsculatingCongruences.Binary.Line.weight_eq
+#print OsculatingCongruences.Binary.Line.weight_eq
+#print axioms OsculatingCongruences.Binary.Line.weight_eq
+#check OsculatingCongruences.Binary.Line.reindex
+#print OsculatingCongruences.Binary.Line.reindex
+#print axioms OsculatingCongruences.Binary.Line.reindex
+#check OsculatingCongruences.Binary.Line.assemble
+#print OsculatingCongruences.Binary.Line.assemble
+#print axioms OsculatingCongruences.Binary.Line.assemble
+#check OsculatingCongruences.Binary.Line.pad
+#print OsculatingCongruences.Binary.Line.pad
+#print axioms OsculatingCongruences.Binary.Line.pad
+#check OsculatingCongruences.Binary.Line.expansion
+#print OsculatingCongruences.Binary.Line.expansion
+#print axioms OsculatingCongruences.Binary.Line.expansion
+#check OsculatingCongruences.Binary.Line.line_of_width
+#print OsculatingCongruences.Binary.Line.line_of_width
+#print axioms OsculatingCongruences.Binary.Line.line_of_width
+#check OsculatingCongruences.Binary.Line.six
+#print OsculatingCongruences.Binary.Line.six
+#print axioms OsculatingCongruences.Binary.Line.six
+#check OsculatingCongruences.Binary.Line.finite_shear
+#print OsculatingCongruences.Binary.Line.finite_shear
+#print axioms OsculatingCongruences.Binary.Line.finite_shear
 #check OsculatingCongruences.Binary.Band.row_high
 #print OsculatingCongruences.Binary.Band.row_high
 #print axioms OsculatingCongruences.Binary.Band.row_high

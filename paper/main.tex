@@ -9,7 +9,7 @@
 \usepackage[colorlinks,allcolors=ink]{hyperref}
 
 \newcommand{\PaperTitle}{Jet Separation and Low-Rank Congruences for Kronecker Powers}
-\newcommand{\VersionDate}{29 December 2026}
+\newcommand{\VersionDate}{30 December 2026}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries \PaperTitle}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
@@ -57,8 +57,9 @@ positive amount, let \(K\) be the largest row difference
 parts and Specht dimension greater than \(T\).
 The corresponding polynomial system separates jets of total length
 at most \(K+1\) at arbitrary projectively distinct full-row-rank centres.
-In this regime, at each fixed full-row-rank centre the ratio is
-bounded exactly through order \(K\).
+In this regime, at each fixed full-row-rank centre, the ratio of
+the modulus allowed by the equations to the attainable modulus
+is bounded exactly through order \(K\).
 For \(d\ge3\) and a limiting rate strictly between zero and \(\log d\),
 failure at total length \(K+2\) at two or more centres occurs precisely
 on rank-one square-zero shear lines. We compute the rank of the unique
@@ -601,7 +602,13 @@ the line expansion \eqref{eq:line} holds. In particular this applies
 when \(\HT\) is nonempty and \(K\) is given by \eqref{eq:hook}.
 \end{lemma}
 \begin{proof}
-The span of \(X\mapsto D_\mu(PXQ)\) over all rational \(P,Q\)
+For two letters, set \(v=0\) in \eqref{eq:column}. In block
+\((N-i,i)\), column \(j\) is \((y+z)^j\), so the coefficient
+of the unit \(E^i_{\ell j}\) of rank \(f_i\) is
+\(\binom j\ell z^{j-\ell}\) for \(\ell\le j\), and zero otherwise.
+In a high block \(j\le N-2i\le K\). Pad the product by ones.
+
+For \(d\ge3\), the span of \(X\mapsto D_\mu(PXQ)\) over rational \(P,Q\)
 is stable. Its intersection with \(C_a\) contains \(D_\mu\),
 which takes value one at \(I_d\). By irreducibility this span contains
 the entire coefficient space. In each translate, expand the rows
@@ -1208,7 +1215,8 @@ rows and the principal minors in Section~\ref{sec:inputs}. Thus
 \]
 Write \(w_d(N,u)\) for the number of words having \(u\) more
 occurrences of letter \(d\) than of letter \(1\).
-The line expansion used below is
+Here and in Proposition~\ref{prop:shearrank}, which also covers two
+letters, we use the expansion
 \begin{equation}\label{eq:line}
  P(z)=\sum_\gamma w_\gamma(z)E_\gamma,\qquad z\in\QQ ,
 \end{equation}
@@ -1732,11 +1740,10 @@ so this matrix has rank \(\rk V\).
 Write \(B_j=[z^j]P(z)\).
 From \(P(z)P(w)=P(z+w)\),
 \(B_jB_k=\binom{j+k}j B_{j+k}\), interpreting out-of-range indices
-as zero. Thus \(\Psi(P)\) is \(B_u\) times the identity plus a
-nilpotent correction inside the right factor. Explicitly it equals
-\(B_u(I+\sum_{j=1}^{N-u}\Psi(z^{u+j}) B_j/\binom{u+j}j)\).
-The factor in parentheses is invertible. The rank therefore equals
-\(\rk B_u\).
+as zero. The product identity gives
+\(\Psi(P)=B_u(I+\sum_{j=1}^{N-u}\Psi(z^{u+j}) B_j/\binom{u+j}j)\).
+The sum added to \(I\) is nilpotent, so the right factor is
+invertible and the rank is \(\rk B_u\).
 
 Fixing the positions and values of the middle letters gives
 \(\binom Nn(d-2)^{N-n}\) summands with \(n\) active positions.
@@ -2148,7 +2155,7 @@ Normalize the weights \(x^{c_i-c_1}\) for \(0\le x\le1\), using
 weight one at the first index. The entropy is continuous with endpoint
 values zero and \(\log d\). Set \(\theta=-\log x\) at a solution.
 For any other positive probability vector \(r\) of entropy \(t\),
-strict cross-entropy gives
+strict cross-entropy and the affine formula for \(\log s_i\) give
 \[
  t<-\sum_i r_i\log s_i=t+\theta c\cdot(r-s).
 \]
@@ -2283,7 +2290,8 @@ assertion. For two rows the logarithmic coefficient vanishes.
 \end{proof}
 
 \section{Scope and formalization}\label{sec:scope}
-The bound in Theorem~\ref{thm:rate} allows arbitrary positive lengths.
+The bound in Theorem~\ref{thm:rate} allows every allocation of
+positive lengths with total at most \(K+1\).
 Its classification concerns total length \(K+2\) with at least two
 centres in the stated positive-rate regime. We make no classification
 for larger totals. Theorem~\ref{thm:height} concerns a different
@@ -2298,8 +2306,9 @@ in \texttt{Polarization}, the jet duality in \texttt{Jet.Multi}
 and the numerical optimizations in \texttt{Jet.Cost} require no
 representation inputs. The direct binary construction
 \texttt{Binary.realization} proves the assembly, ranks, invariance
-and substitution formulas at every length. The enlarged rectangular
-blocks and \eqref{eq:probe} are constructed in
+and substitution formulas at every length. The binary expansion \eqref{eq:line} follows in
+\texttt{Binary.Line.line\_of\_width} for any threshold.
+The enlarged rectangular blocks and \eqref{eq:probe} are constructed in
 \texttt{Two.Pieri.realization}. The consequences include
 \texttt{Binary.uniform}, \texttt{Binary.finite\_cutoff} and
 \texttt{Binary.critical\_line}. The alternative argument by
@@ -2321,7 +2330,7 @@ From these facts Lean constructs the rectangular projections and
 inclusions, proves the rank formula, and identifies the flag-product
 spaces with the individual coefficient spaces. It deduces the
 exterior multiplication rule by induction on row indices and
-constructs the square factors for \eqref{eq:line}. In
+constructs the square factors for \eqref{eq:line} when \(d\ge3\). In
 \texttt{Schur.SpechtTheorem} the resulting theorems include
 \texttt{obstruction}, \texttt{uniform}, \texttt{varying} and
 \texttt{fixed}. In the same namespace \texttt{uniform\_integral},

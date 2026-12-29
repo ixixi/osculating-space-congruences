@@ -22,3 +22,4 @@ public import OsculatingCongruences.SchurExpansion
 public import OsculatingCongruences.SchurArithmetic
 public import OsculatingCongruences.BinaryYoung
 public import OsculatingCongruences.SchurExample
+public import OsculatingCongruences.BinaryLine

@@ -12,7 +12,7 @@ For example, take $d=3,N=10,T=75$. At eight distinct points along $I+zE_{13}$, e
 
 The intersection criterion, jet duality, two-row constructions and numerical optimization need no representation-theoretic hypotheses in Lean. In general dimension the results are implications from [Schur.SpechtTheorem](OsculatingCongruences/SchurModel.lean). This is the classical input stated in Section 3.1, with the precise abstract hypotheses in [Specht.Laws](OsculatingCongruences/SchurAbstract.lean). For each degree they specify rational modules for the partitions of length at most the row dimension, Schur’s lemma and the Frobenius dimensions on their complexifications, the rational Schur–Weyl decomposition by evaluation, and the highest-weight property for vectors. The classical theorems themselves are external.
 
-From these facts the formalization transfers the dimensions and Schur’s lemma to the rational modules, derives the covector criterion by the trace pairing, constructs both rectangular and square matrix units, proves the flag-product description of the coefficient spaces, and derives multiplication by minors. For two rows there is also a direct proof from substitution, including the rectangular construction for the alternative support argument in Section 6.
+From these facts the formalization transfers the dimensions and Schur’s lemma to the rational modules, derives the covector criterion by the trace pairing, constructs both rectangular and square matrix units, proves the flag-product description of the coefficient spaces, and derives multiplication by minors. For two rows the direct substitution proof covers the rectangular construction in Section 6 and the shear expansion (16) at any threshold. The high indices need not extend to the middle partition for this expansion.
 
 Names below are relative to `OsculatingCongruences`. The links give starting points for each argument.
 
@@ -20,12 +20,13 @@ Names below are relative to `OsculatingCongruences`. The links give starting poi
 |---|---|---|
 | 2 | `Descent.criterion`, `Descent.divisibility` | [Descent](OsculatingCongruences/RepresentationDescent.lean) |
 | 3 | `Schur.SpechtTheorem.model`, `Schur.SpechtTheorem.factors` | [Construction](OsculatingCongruences/SchurModel.lean), [flags](OsculatingCongruences/SchurLeading.lean), [multiplication](OsculatingCongruences/SchurPieri.lean) |
+| 3, 7, 9 | `Binary.Line.width_iff`, `Binary.Line.line_of_width`, `Binary.Line.finite_shear` | [Binary shear](OsculatingCongruences/BinaryLine.lean) |
 | 4–5 | `Jet.Multi.intersection`, `Jet.Multi.iff_onto` | [Separation](OsculatingCongruences/MultiJet.lean), [duality](OsculatingCongruences/MultiDual.lean), [polynomial identity](OsculatingCongruences/SchurExpansion.lean) |
 | 6–7 | `Binary.realization`, `Two.Pieri.realization`, `Many.compression_words` | [Two-row proofs](OsculatingCongruences/BinaryConclusion.lean), [Young coordinates](OsculatingCongruences/BinaryYoung.lean), [words](OsculatingCongruences/WitnessBounds.lean) |
 | 8–9 | `Schur.SpechtTheorem.uniform`, `Schur.SpechtTheorem.varying`, `Schur.SpechtTheorem.fixed` | [Cutoff and classification](OsculatingCongruences/SchurConclusion.lean), [minimal sets](OsculatingCongruences/CriticalMinimum.lean) |
 | 10 | `Binary.finite_cutoff`, `Binary.critical_line`, `Binary.contrast` | [Binary cutoffs](OsculatingCongruences/BinaryConclusion.lean), [restriction](OsculatingCongruences/TwoFiniteRestriction.lean), [generating function](OsculatingCongruences/TwoFiniteSeries.lean) |
 | 11 | `Arithmetic.chain_exists`, `Schur.SpechtTheorem.smith`, `Schur.SpechtTheorem.uniform_integral` | [Smith factors](OsculatingCongruences/ArithmeticSmithChain.lean), [applications](OsculatingCongruences/SchurArithmetic.lean) |
-| 12 | `Jet.Cost.linear_cost`, `Jet.Cost.max_width`, `Schur.SpechtTheorem.gap`, `Schur.SpechtTheorem.no_bound` | [Optimization](OsculatingCongruences/AsymptoticCost.lean), [row lengths](OsculatingCongruences/AsymptoticRows.lean), [height](OsculatingCongruences/SchurArithmetic.lean) |
+| 12 | `Jet.Cost.Gibbs.cross_entropy`, `Jet.Cost.linear_cost`, `Jet.Cost.max_width`, `Schur.SpechtTheorem.gap`, `Schur.SpechtTheorem.no_bound` | [Cost comparison](OsculatingCongruences/AsymptoticLaw.lean), [optimization](OsculatingCongruences/AsymptoticCost.lean), [row lengths](OsculatingCongruences/AsymptoticRows.lean), [height](OsculatingCongruences/SchurArithmetic.lean) |
 
 ## Reproduction
 
@@ -35,7 +36,7 @@ The project uses Lean 4.35.0 and mathlib revision `56a005855ea17e0b0958f73ec801a
 lake build
 lake env lean checks/Verify.lean
 cd paper
-SOURCE_DATE_EPOCH=1798502400 FORCE_SOURCE_DATE=1 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+SOURCE_DATE_EPOCH=1798588800 FORCE_SOURCE_DATE=1 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 ChatGPT suggested extensions and checks. OpenAI Codex assisted with proofs, formalization, verification, writing and typesetting.

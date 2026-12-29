@@ -28,20 +28,34 @@ theorem Gibbs.eqv (h : Gibbs c s t θ) (i j) : s i = s j ↔ c i = c j := by
   rw [← log_injOn_pos.eq_iff (h.pos i) (h.pos j),ha,ha]
   exact (sub_right_inj).trans (mul_right_injective₀ h.angle.ne').eq_iff
 
-theorem Gibbs.strict_min {r : Fin d → ℝ} (h : Gibbs c s t θ)
-    (hr : Profile r) (ht : entropy r = t) (hne : r ≠ s) :
-    ∑ i, c i * s i < ∑ i, c i * r i := by
+/-- The affine logarithm turns the entropy inequality into a cost comparison.
+The competitor is a positive probability vector in any order. -/
+theorem Gibbs.cross_entropy {r : Fin d → ℝ} (h : Gibbs c s t θ)
+    (hr : ∀ i, 0 < r i) (hsum : ∑ i, r i = 1) (ht : entropy r = t) (hne : r ≠ s) :
+    t < -(∑ i, r i * log (s i)) ∧
+      -(∑ i, r i * log (s i)) = t + θ * ∑ i, c i * (r i - s i) := by
   obtain ⟨a,ha⟩ := h.affine
-  have he (f : Fin d → ℝ) (hf : Profile f) :
+  have he (f : Fin d → ℝ) (hf : ∑ i, f i = 1) :
       -(∑ i, f i * log (s i)) = θ*(∑ i, c i * f i) - a := by
     have hb (i) : f i * log (s i) = f i * a - θ * (c i * f i) := by rw [ha]; ring
     simp_rw [hb]
-    rw [sum_sub_distrib,←sum_mul,←mul_sum,hf.sum]
+    rw [sum_sub_distrib,←sum_mul,←mul_sum,hf]
     ring
   have hs := h.ent
-  rw [entropy,sum_neg_distrib,he s h.toProfile] at hs
-  have hk := entropy_strict (fun i => (hr.pos i).le) h.pos hr.sum h.sum hne
-  rw [ht,he r hr] at hk
+  rw [entropy,sum_neg_distrib,he s h.sum] at hs
+  have hk := entropy_strict (fun i => (hr i).le) h.pos hsum h.sum hne
+  rw [ht] at hk
+  refine ⟨hk,?_⟩
+  rw [he r hsum,← hs]
+  simp_rw [mul_sub,sum_sub_distrib]
+  ring
+
+theorem Gibbs.strict_min {r : Fin d → ℝ} (h : Gibbs c s t θ)
+    (hr : Profile r) (ht : entropy r = t) (hne : r ≠ s) :
+    ∑ i, c i * s i < ∑ i, c i * r i := by
+  obtain ⟨hk,he⟩ := h.cross_entropy hr.pos hr.sum ht hne
+  rw [he] at hk
+  simp_rw [mul_sub,sum_sub_distrib] at hk
   exact lt_of_mul_lt_mul_left (by linarith : θ*(∑ i, c i * s i) < θ*(∑ i, c i * r i))
     h.angle.le
 
