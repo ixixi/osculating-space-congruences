@@ -2,15 +2,27 @@
 
 [Paper (PDF)](paper/main.pdf) · [TeX source](paper/main.tex) · [Lean entry point](OsculatingCongruences.lean)
 
-How much does a linear test for approximating an invariant matrix lose compared with approximation by a matrix of bounded rank? For words of length $N$ the answer on a fixed rational subspace is governed by its intersection with the span of invariant matrices of rank at most $T$.
+How much congruence precision can one lose by replacing a rank bound with all the linear equations it implies? At word length $10$ and rank bound $75$, consider the two lines of $3\times3$ matrices
 
-At full-row-rank centres, let $K$ be the largest first-to-last row difference among the partitions of $N$ with at most $d$ rows and Specht dimension greater than $T$. When $N$ is sufficiently large and $\log(T)/N$ stays below $\log d$ by a fixed positive amount, arbitrary distinct projective centres admit simultaneous jet separation up to total length $K+1$. At one centre the first unbounded ratio occurs at order $K+1$. For $d\ge3$ and an interior positive limiting rate, the first failures at two or more centres occur precisely on rank-one square-zero shear lines.
+$$
+X(z)=I_3+zE_{13},\qquad Y(z)=\operatorname{diag}(1+z,1,1).
+$$
 
-For example, take $d=3,N=10,T=75$. At eight distinct points along $I+zE_{13}$, evaluation on the selected polynomial system has rank seven. The unique relation up to scale combines the eight independent powers into a matrix of rank 342. At eight distinct full-rank points along $\operatorname{diag}(1+z,1,1)$ the evaluations have rank eight. Both configurations are collinear.
+Take eight distinct full-rank rational points on either line and form their tenth Kronecker powers. On the first line the eight powers are independent, yet **a unique combination up to scale passes every linear test and has rank $342$**. On the second line no nonzero combination passes. The paper determines which lines cause the first failure.
 
-The valuation formulas also give exact moduli for a family of integral centres. Suppose there is at least one high partition, that is, one with Specht dimension greater than $T$. Fix integers $0\le\beta_1\le\cdots\le\beta_d$. Let $r$ be the $(T+1)$-st smallest weight of a word of length $N$ with letter weights $\beta_i$, counting multiplicities, and let $g$ be the minimum of $\beta\cdot\lambda$ over high partitions. Then $r\le g$. For all positive integers $c,m$ and all integral $d\times b$ matrices with $b\ge d$ and Smith factors $c m^{\beta_i}$, the attainable modulus is $c^N m^r$ and the equation modulus is $c^N m^g$. This includes $m=1$ and bases sharing prime factors with $c$.
+Rows and columns are words of length $N$ on $d$ and $b$ letters, with $2\le d\le b$. Matrices are invariant under simultaneous permutations of the word positions. Let $L_T$ be the rational span of invariant matrices of rank at most $T$. For integral inputs outside $L_T$, the equation modulus $G_T$ is the gcd of the values of all integral linear forms vanishing on $L_T$. The attainable modulus $F_T$ combines the best congruence precisions achieved at each prime $p$ by invariant matrices over $\mathbb Z_p$ of rank at most $T$.
 
-For $\beta=(0,1,\ldots,1)$ the example above gives $r=2$ and $g=3$. More generally, fix $0<t<\log d$ and put $T=\lfloor e^{Nt}\rfloor$. For each sufficiently large $N$, Theorem 12.3 gives a single nonnegative exponent $e_N=g-r$ for the ratio $m^{e_N}$ at all such centres, including $\operatorname{diag}(1,p^a,\ldots,p^a)$ for all primes $p$ and all integers $a\ge1$.
+On a rational invariant-matrix subspace $W$ containing a full-row-rank point and a point outside $L_T$, the ratio $G_T/F_T$ is bounded on full-row-rank integral inputs outside $L_T$ exactly when every matrix in $W\cap L_T$ has rank at most $T$.
+
+**The order of contact.** Call a partition $\lambda$ of $N$ with at most $d$ rows high if its Specht dimension exceeds $T$. Pad with zeroes and put $K=\max_{\lambda\ \mathrm{high}}(\lambda_1-\lambda_d)$. Fix $d$ and $\varepsilon>0$. For all sufficiently large $N$ and $1\le T\le e^{N(\log d-\varepsilon)}$, the polynomials $Z\mapsto\ell(Z^{\otimes N})$ with $\ell$ vanishing on $L_T$ separate jets of total length at most $K+1$ at any projectively distinct rational full-row-rank centres. At one fixed centre the ratio on the osculating space is bounded exactly through order $K$. If $d\ge3$ and $(\log T)/N\to t\in(0,\log d)$, failure at total length $K+2$ at two or more centres occurs for large $N$ precisely on shear lines $[(I+zR)X_0]$ with $\operatorname{rank}R=1$ and $R^2=0$.
+
+**Varying the centre.** Whenever a high partition exists, fix integers $0\le\beta_1\le\cdots\le\beta_d$. Let $r$ be the $(T+1)$-st smallest weight of a word with letter weights $\beta_i$, counting multiplicity, and $g$ the minimum of $\beta\cdot\lambda$ over high partitions. Then $r\le g$. For integral $d\times b$ centres $X$ with Smith factors $cm^{\beta_i}$ and any positive integers $c,m$, even if they share prime factors,
+
+$$
+F_T(X^{\otimes N})=c^N m^r,\qquad G_T(X^{\otimes N})=c^N m^g.
+$$
+
+The length-ten example with $\beta=(0,1,1)$ gives $r=2$ and $g=3$. Thus varying $m$ already gives unbounded loss for pure powers. More generally, for $\beta=(0,1,\ldots,1)$, fixed $0<t<\log d$ and $T=\lfloor e^{Nt}\rfloor$, Theorem 12.3 gives the logarithmic correction to the exponent $e_N=g-r$ in the ratio $m^{e_N}$, including for $X=\operatorname{diag}(1,p^a,\ldots,p^a)$ at every prime $p$ and integer $a\ge1$.
 
 ## Scope of the proofs
 
