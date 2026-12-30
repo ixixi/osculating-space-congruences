@@ -5,7 +5,7 @@
 How much congruence precision can one lose by replacing a rank bound with all the linear equations it implies? At word length $10$ and rank bound $75$, consider the two lines of $3\times3$ matrices
 
 $$
-X(z)=I_3+zE_{13},\qquad Y(z)=\operatorname{diag}(1+z,1,1).
+X(z)=I_3+zE_{13},\qquad Y(z)=\mathrm{diag}(1+z,1,1).
 $$
 
 Take eight distinct full-rank rational points on either line and form their tenth Kronecker powers. On the first line the eight powers are independent, yet **a unique combination up to scale passes every linear test and has rank $342$**. On the second line no nonzero combination passes. The paper determines which lines cause the first failure.
@@ -14,7 +14,7 @@ Rows and columns are words of length $N$ on $d$ and $b$ letters, with $2\le d\le
 
 On a rational invariant-matrix subspace $W$ containing a full-row-rank point and a point outside $L_T$, the ratio $G_T/F_T$ is bounded on full-row-rank integral inputs outside $L_T$ exactly when every matrix in $W\cap L_T$ has rank at most $T$.
 
-**The order of contact.** Call a partition $\lambda$ of $N$ with at most $d$ rows high if its Specht dimension exceeds $T$. Pad with zeroes and put $K=\max_{\lambda\ \mathrm{high}}(\lambda_1-\lambda_d)$. Fix $d$ and $\varepsilon>0$. For all sufficiently large $N$ and $1\le T\le e^{N(\log d-\varepsilon)}$, the polynomials $Z\mapsto\ell(Z^{\otimes N})$ with $\ell$ vanishing on $L_T$ separate jets of total length at most $K+1$ at any projectively distinct rational full-row-rank centres. At one fixed centre the ratio on the osculating space is bounded exactly through order $K$. If $d\ge3$ and $(\log T)/N\to t\in(0,\log d)$, failure at total length $K+2$ at two or more centres occurs for large $N$ precisely on shear lines $[(I+zR)X_0]$ with $\operatorname{rank}R=1$ and $R^2=0$.
+**The order of contact.** Call a partition $\lambda$ of $N$ with at most $d$ rows high if its Specht dimension exceeds $T$. Pad with zeroes and put $K=\max_{\lambda\ \mathrm{high}}(\lambda_1-\lambda_d)$. Fix $d$ and $\varepsilon>0$. For all sufficiently large $N$ and $1\le T\le e^{N(\log d-\varepsilon)}$, the polynomials $Z\mapsto\ell(Z^{\otimes N})$ with $\ell$ vanishing on $L_T$ separate jets of total length at most $K+1$ at any projectively distinct rational full-row-rank centres. At one fixed centre the ratio on the osculating space is bounded exactly through order $K$. If $d\ge3$ and $(\log T)/N\to t\in(0,\log d)$, failure at total length $K+2$ at two or more centres occurs for large $N$ precisely on shear lines $[(I+zR)X_0]$ with $\mathrm{rank}(R)=1$ and $R^2=0$.
 
 **Varying the centre.** Whenever a high partition exists, fix integers $0\le\beta_1\le\cdots\le\beta_d$. Let $r$ be the $(T+1)$-st smallest weight of a word with letter weights $\beta_i$, counting multiplicity, and $g$ the minimum of $\beta\cdot\lambda$ over high partitions. Then $r\le g$. For integral $d\times b$ centres $X$ with Smith factors $cm^{\beta_i}$ and any positive integers $c,m$, even if they share prime factors,
 
@@ -22,7 +22,7 @@ $$
 F_T(X^{\otimes N})=c^N m^r,\qquad G_T(X^{\otimes N})=c^N m^g.
 $$
 
-The length-ten example with $\beta=(0,1,1)$ gives $r=2$ and $g=3$. Thus varying $m$ already gives unbounded loss for pure powers. More generally, for $\beta=(0,1,\ldots,1)$, fixed $0<t<\log d$ and $T=\lfloor e^{Nt}\rfloor$, Theorem 12.3 gives the logarithmic correction to the exponent $e_N=g-r$ in the ratio $m^{e_N}$, including for $X=\operatorname{diag}(1,p^a,\ldots,p^a)$ at every prime $p$ and integer $a\ge1$.
+The length-ten example with $\beta=(0,1,1)$ gives $r=2$ and $g=3$. Thus varying $m$ already gives unbounded loss for pure powers. More generally, for $\beta=(0,1,\ldots,1)$, fixed $0<t<\log d$ and $T=\lfloor e^{Nt}\rfloor$, Theorem 12.3 gives the logarithmic correction to the exponent $e_N=g-r$ in the ratio $m^{e_N}$, including for $X=\mathrm{diag}(1,p^a,\ldots,p^a)$ at every prime $p$ and integer $a\ge1$.
 
 ## Scope of the proofs
 
