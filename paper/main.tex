@@ -55,11 +55,11 @@ Fix the row alphabet size \(d\ge2\). For all sufficiently large lengths
 positive amount, let \(K\) be the largest row difference
 \(\lambda_1-\lambda_d\) of a partition of \(N\) with at most \(d\)
 parts and Specht dimension greater than \(T\).
-The corresponding polynomial system separates jets of total length
-at most \(K+1\) at arbitrary projectively distinct full-row-rank centres.
-In this regime, at each fixed full-row-rank centre, the ratio of
-the modulus allowed by the equations to the attainable modulus
-is bounded exactly through order \(K\).
+The polynomials \(Z\mapsto\ell(Z^{\otimes N})\), as \(\ell\) ranges over
+the rational annihilator of the low-rank span, separate jets of total length
+at most \(K+1\) at any projectively distinct rational centres of full row rank.
+At each fixed full-row-rank centre the ratio of the equation modulus to
+the attainable modulus is bounded exactly through order \(K\).
 For \(d\ge3\) and a limiting rate strictly between zero and \(\log d\),
 failure at total length \(K+2\) at two or more centres occurs precisely
 on rank-one square-zero shear lines. We compute the rank of the unique
@@ -2376,9 +2376,9 @@ The enlarged rectangular blocks and \eqref{eq:probe} are constructed in
 \eqref{eq:divtest} is independent of the rectangular construction.
 
 \paragraph{Rational modules in all dimensions.}
-The theorem \texttt{Schur.spechtTheorem} proves the representation
-properties used in Section~\ref{sec:inputs}. We describe the construction
-because it explains which alphabet determines the list of blocks.
+The theorem \texttt{Schur.spechtTheorem} constructs a family of rational
+modules with the properties needed for the word spaces in
+Section~\ref{sec:inputs}. The output alphabet determines the list of blocks.
 Fix the output dimension \(d\). In the rational word space \(M_d\), take
 \(H_w\) to be the space on which every invertible upper triangular
 \(U\) acts by \(\chi_w(U)\). It is stable under permutations of positions.
@@ -2430,8 +2430,12 @@ maps in the reverse direction preserves these pairings. By
 Schur's lemma, after scaling by the dimension of the simple module,
 their compositions with the chosen maps are identity or zero
 according to whether the indices agree. This gives a left inverse.
-Only the output needs this spanning argument. For \(b>d\), retain
-the same \(H_\lambda\) in the input multiplicity spaces.
+For an invariant matrix \(Y:M_b\to M_d\), each equivariant output
+projection \(P:M_d\to H_\lambda\) gives an intertwiner
+\(PY:M_b\to H_\lambda\). Expand each \(PY\) in a basis of
+\(\operatorname{Hom}_{S_N}(M_b,H_\lambda)\). Summing after composition
+with the corresponding output inclusions recovers \(Y\) without
+decomposing \(M_b\), even when \(b>d\).
 
 \paragraph{Dimensions by restriction.}
 For a partition \(\lambda\), tensor the alternating tensors on
@@ -2447,8 +2451,8 @@ Otherwise place a column of height \(j\) first and permute its
 positions to put letter \(j\) first in a word of nonzero coefficient.
 The image is then nonzero, hence all of \(H_{\lambda-e_j}\) by
 simplicity under the remaining permutations.
-
 This proves the branching recurrence \texttt{Schur.Word.branching}.
+
 For \(\Delta(l)=\prod_{i<j}(l_i-l_j)\), the identity
 \[
  \sum_j l_j\Delta(l-e_j)=
@@ -2540,7 +2544,7 @@ second edition, \href{https://certxiv.org/pdf/certxiv:2612.00081v2.pdf}{certXiv:
 \bibitem{Signs}
 Y.~Odagiri, \emph{Harmonic cutoffs and the rank cost of symmetry in
 lifting sign matrices}, preprint, 26 December 2026,
-\href{https://doi.org/10.5281/zenodo.25648248}{doi:10.5281/zenodo.25648248}.
+\href{https://hexagonmath.org/pdf/2612.08202v1}{Hexagon 2612.08202v1}.
 \bibitem{PTY}
 D.~Petersen, M.~Tavakol and Q.~Yin, \emph{Tautological classes
 with twisted coefficients},
