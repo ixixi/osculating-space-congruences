@@ -570,8 +570,8 @@ Finally \eqref{eq:high} and the orbit pairing give \eqref{eq:cauchy}.
 \end{proof}
 
 \paragraph{A trace proof of the high-space identity.}
-For the rectangular system one can use only the two Pieri inclusions
-and containment of \(C_\lambda\) in the span of the diagonal entries
+For rectangles, the Pieri inclusions at heights \(1\) and \(d-1\)
+suffice if each \(C_\lambda\) lies in the span of the diagonal entries
 of \(P\pow Z E\). Here \(P\) projects equivariantly to a split
 simple module of dimension \(f^\lambda\), and \(E\) maps it
 equivariantly to the input tensor space. Both maps may vary.
@@ -606,6 +606,8 @@ and irreducible under \(f(X)\mapsto f(UXV)\) for rational invertible
  \qquad \mu=\mu(a),
 \end{equation}
 where \(\Delta_h\) is the leading principal minor of order \(h\).
+On the shear \(I_d+zE_{1d}\) we need a degree bound only for the
+coefficients multiplying matrices of rank greater than \(T\).
 
 \begin{lemma}\label{lem:translates}
 For any integers \(T,K\ge0\)
@@ -2411,8 +2413,9 @@ the permutations scalar and every intertwiner between distinct
 weights zero. An averaged projection onto any invariant subspace
 gives simplicity. The commutant identities persist over \(\mathbb C\)
 by applying rational linear functionals to the coefficients.
-A highest-weight intertwiner from \(H_\lambda\) to \(M_d\)
-has image in some \(H_w\), so a nonzero one has \(w=\lambda\).
+If an \(S_N\)-intertwiner \(F:H_\lambda\to M_d\) satisfies
+\(\pow U F=\chi_w(U)F\) for every invertible upper triangular \(U\),
+its image lies in \(H_w\), so \(F\ne0\) implies \(w=\lambda\).
 
 To see that evaluation spans \(M_d\), suppose a nonzero \(v\)
 is orthogonal to every image. Among nonzero coordinates of \(Qv\)
