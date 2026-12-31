@@ -18,14 +18,12 @@ theorem table_values :
   decide
 
 namespace SpechtTheorem
-variable (h : SpechtTheorem 3)
-include h
 
 theorem all_diagrams (v : ShapeIndex 1) (hv : Antitone v) (ht : ∑ i, v i = 10) :
     75 < degree 10 (shifted v) ↔ v ∈ diagrams := by
-  let m := h.model (n := 1) (Equiv.refl (Row 1)) (B := Row 1) le_rfl 10
-  have hm : m.HookSizes := h.model_hook _ _ _
-  rw [← h.formula _ (shift_valid hv ht),unshift]
+  let m := SpechtTheorem.model (n := 1) (Equiv.refl (Row 1)) (B := Row 1) le_rfl 10
+  have hm : m.HookSizes := SpechtTheorem.model_hook _ _ _
+  rw [← SpechtTheorem.formula _ (shift_valid hv ht),unshift]
   change 75 < m.size v ↔ _
   rw [example_high m hm hv ht]
   have h0 : v 0 + v 1 + v 2 = 10 := by simpa [Fin.sum_univ_succ,add_assoc] using ht
@@ -56,9 +54,9 @@ theorem examples {z : Fin 8 → ℚ} (hz : Function.Injective z) (hp : ∀ i, 1 
     ¬ BoundedRatio Orbit 75 W ∧ evaluationRank S = 7 ∧
       (∀ V ∈ W ⊓ lowSpan Orbit 75, V ≠ 0 → V.rank = 342) ∧
       evaluationRank D = 8 ∧ Multi.space (Fin 10) D unitLengths ⊓ lowSpan Orbit 75 = ⊥ := by
-  let m := h.model (n := 1) (Rate.reindex 0) (B := Three) le_rfl 10
-  have hm : m.HookSizes := h.model_hook _ _ _
-  obtain ⟨h₁,h₂,h₃⟩ := arbitrary_shear m hm (h.factors 10)
+  let m := SpechtTheorem.model (n := 1) (Rate.reindex 0) (B := Three) le_rfl 10
+  have hm : m.HookSizes := SpechtTheorem.model_hook _ _ _
+  obtain ⟨h₁,h₂,h₃⟩ := arbitrary_shear m hm (SpechtTheorem.factors 0 10)
     (fun j => (Binary.realization j).toCoordinates) hz
   exact ⟨h₁,h₂,h₃,(arbitrary_dilation m hm hz hp).2⟩
 
@@ -66,7 +64,7 @@ theorem height_ten (p a : ℕ) [Fact p.Prime] :
     let Y := power (Fin 10) (heightMatrix 1 p a)
     ratMat Y ∉ lowSpan Orbit 75 ∧ F Orbit 75 Y = p^(2*a) ∧
     G (lowSpan Orbit 75) Y = p^(3*a) ∧ G (lowSpan Orbit 75) Y / F Orbit 75 Y = p^a :=
-  small_example (h.square_hook 10) p a
+  small_example (SpechtTheorem.square_hook 1 10) p a
 
 end SpechtTheorem
 end OsculatingCongruences.Schur

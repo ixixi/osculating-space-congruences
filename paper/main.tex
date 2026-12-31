@@ -9,7 +9,7 @@
 \usepackage[colorlinks,allcolors=ink]{hyperref}
 
 \newcommand{\PaperTitle}{Jet Separation and Low-Rank Congruences for Kronecker Powers}
-\newcommand{\VersionDate}{30 December 2026}
+\newcommand{\VersionDate}{31 December 2026}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries \PaperTitle}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
@@ -72,9 +72,9 @@ For pure powers of integral
 rectangular centres with Smith factors \(c m^{\beta_i}\), two valuation
 formulas give the ratio \(m^e\) with one integer \(e\ge0\) for all
 positive integers \(c,m\) and all such centres.
-Our Lean proofs construct the binary blocks directly. In general
-dimension they derive the required matrix identities from the
-classical representation theorems stated in Section~\ref{sec:inputs}.
+Our Lean proofs construct the binary blocks directly and derive the
+Schur--Weyl decomposition, highest weights and Specht dimensions
+used in general dimension.
 \end{abstract}
 
 \section{Two moduli and the order of contact}\label{sec:problem}
@@ -200,7 +200,7 @@ elements have the rank given in \eqref{eq:shearrank}, which exceeds \(T\).
 Section~\ref{sec:inputs} constructs the general coefficient spaces
 from characteristic-zero representation theory. Section~\ref{sec:two}
 gives a direct construction for two rows. Section~\ref{sec:scope}
-specifies the classical inputs to the Lean proofs.
+describes the proof of the representation formulas in Lean.
 
 For pure powers all lengths are one. Thus \(K+2\) is the least
 number of distinct projective centres giving unbounded loss in the
@@ -2375,18 +2375,97 @@ The enlarged rectangular blocks and \eqref{eq:probe} are constructed in
 \texttt{Binary.critical\_line}. The alternative argument by
 \eqref{eq:divtest} is independent of the rectangular construction.
 
-\paragraph{Classical input in general dimension.}
-The general results are formalized as implications from
-\texttt{Schur.SpechtTheorem}. For every degree this states existence
-of abstract rational modules for the partitions with at most \(d\)
-rows. The inputs are Schur's lemma and \eqref{eq:hook} on their
-complexifications, the rational tensor decomposition by evaluation,
-and the highest-weight property for vectors in Section~\ref{sec:inputs}.
-These classical results are external. Lean proves the descent to
-\(\QQ\) and the covector criterion. Only the output alphabet needs
-the decomposition. Input multiplicity spaces use the same modules,
-also when \(b>d\).
+\paragraph{Rational modules in all dimensions.}
+The theorem \texttt{Schur.spechtTheorem} proves the representation
+properties used in Section~\ref{sec:inputs}. We describe the construction
+because it explains which alphabet determines the list of blocks.
+Fix the output dimension \(d\). In the rational word space \(M_d\), take
+\(H_w\) to be the space on which every invertible upper triangular
+\(U\) acts by \(\chi_w(U)\). It is stable under permutations of positions.
+Diagonal matrices show that each word in the support of a vector
+in \(H_w\) has letter counts \(w\). Give a word the cost
+\(\sum_i(i-1)w_i\).
 
+The invariant square matrices are spanned by \(\pow{(LU)}\)
+with \(L,U\) invertible lower and upper triangular, respectively
+(\texttt{Schur.Word.triangular\_span}). Indeed, begin with the powers
+from the orbit pairing in Section~\ref{sec:inputs}. Eliminate one column
+at a time, retaining the lower triangular factor on the left.
+If a pivot vanishes, vary only that entry of the remaining matrix.
+Every linear equation on the products after this step holds at
+all nonzero pivot values, hence at zero by polynomiality.
+Consequently an invariant matrix applied to \(v\in H_w\)
+can only produce words of at least the original cost. Swapping
+two letters shows that \(w\) must be weakly decreasing if \(v\ne0\).
+
+For \(v\in H_w\), \(u\in H_z\) and any invariant \(Q\),
+\[
+ \langle u,Qv\rangle=c_{Q,w,z}\langle u,v\rangle .
+\]
+For a triangular product move \(L\) to the other side by transposition.
+The two characters give the scalar, and linearity suffices.
+Any equivariant map between the spaces extends to an invariant
+matrix by averaging an extension over permutations of positions.
+The pairing therefore makes every endomorphism commuting with
+the permutations scalar and every intertwiner between distinct
+weights zero. An averaged projection onto any invariant subspace
+gives simplicity. The commutant identities persist over \(\mathbb C\)
+by applying rational linear functionals to the coefficients.
+A highest-weight intertwiner from \(H_\lambda\) to \(M_d\)
+has image in some \(H_w\), so a nonzero one has \(w=\lambda\).
+
+To see that evaluation spans \(M_d\), suppose a nonzero \(v\)
+is orthogonal to every image. Among nonzero coordinates of \(Qv\)
+for all invariant \(Q\), choose one of least cost and project onto
+its letter counts. Absorb this invariant projection into \(Q\).
+An upper triangular matrix acts on \(Qv\) by the diagonal character,
+since all off-diagonal terms would have smaller cost. Thus \(Qv\)
+belongs to a highest-weight space. Restricting \(Q^\top\) to that
+space gives an intertwiner and
+\(\langle v,Q^\top Qv\rangle>0\), a contradiction.
+For injectivity choose a basis of intertwiners for each shape.
+The coordinate functionals extend to the ambient matrix space
+and are represented by trace pairings. Averaging the representing
+maps in the reverse direction preserves these pairings. By
+Schur's lemma, after scaling by the dimension of the simple module,
+their compositions with the chosen maps are identity or zero
+according to whether the indices agree. This gives a left inverse.
+Only the output needs this spanning argument. For \(b>d\), retain
+the same \(H_\lambda\) in the input multiplicity spaces.
+
+\paragraph{Dimensions by restriction.}
+For a partition \(\lambda\), tensor the alternating tensors on
+the first \(h\) letters for its columns of height \(h\).
+Each factor transforms by a leading determinant and has a word
+of coefficient one, giving \(H_\lambda\ne0\).
+For \(N>0\), filter \(H_\lambda\) by allowing the first letter to be
+at most \(j\). Read the coefficient of that letter \(j\), leaving
+a tensor of degree \(N-1\). Its transformation law under \(U\)
+loses one factor \(U_{jj}\), and the kernel is the preceding
+stage. The image is zero unless row \(j\) has a removable box.
+Otherwise place a column of height \(j\) first and permute its
+positions to put letter \(j\) first in a word of nonzero coefficient.
+The image is then nonzero, hence all of \(H_{\lambda-e_j}\) by
+simplicity under the remaining permutations.
+
+This proves the branching recurrence \texttt{Schur.Word.branching}.
+For \(\Delta(l)=\prod_{i<j}(l_i-l_j)\), the identity
+\[
+ \sum_j l_j\Delta(l-e_j)=
+ \left(\sum_j l_j-\binom d2\right)\Delta(l)
+\]
+follows by writing the Vandermonde determinant at \(-l_i\)
+in the monic basis \(p_k(x)=x(x+1)\cdots(x+k-1)\) for \(0\le k<d\).
+In each determinant term use
+\(l_jp_k(1-l_j)=(l_j-k)p_k(-l_j)\).
+The degrees in a term sum to \(\binom d2\).
+For the shifted rows in \eqref{eq:hook} the multiplier is \(N\),
+and a nonremovable row contributes zero by a collision or a zero
+factor. Clearing factorials thus gives the same recurrence
+for \eqref{eq:hook}, with initial value one at the empty diagram.
+This is \texttt{Schur.Frobenius.formula}.
+
+\paragraph{Applications.}
 From these facts Lean constructs the rectangular projections and
 inclusions, proves the rank formula, and identifies the flag-product
 spaces with the individual coefficient spaces. It deduces the
@@ -2400,7 +2479,7 @@ integral bound, the valuations and the prime-power case.
 The consequences for a common base, including arbitrary rectangular
 centres with the indicated Smith factors, are
 \texttt{smith\_powers}, \texttt{powers\_ten} and \texttt{gap\_powers}.
-These arithmetic applications use the general representation input
+The arithmetic applications use the same proved decomposition
 also for \(d=2\). The construction of a common Smith
 diagonal in \texttt{Arithmetic.chain\_exists} is independent of
 the representation theory.

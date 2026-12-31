@@ -1,5 +1,5 @@
 module
-public import OsculatingCongruences.SchurAbstract
+public import OsculatingCongruences.SchurExistence
 public import OsculatingCongruences.SchurSquare
 public import OsculatingCongruences.ArithmeticChain
 
@@ -39,60 +39,57 @@ theorem binary_degree (a : Label 2 N) : degree N a.rows = Two.mult N (a.val 1) :
       _ = _ := by rw [← hm]; ring
   rw [heq,Nat.mul_div_cancel _ (by positivity)]
 
-/-- The abstract characteristic-zero input. No jet or coefficient spaces occur here. -/
-def SpechtTheorem (d : ℕ) := ∀ N, ∃ s : Specht d N, s.Laws
-
 namespace SpechtTheorem
 
-def data (h : SpechtTheorem d) (N : ℕ) : System N (Label d N) :=
-  (h N).choose.system (h N).choose_spec
+def data (d N : ℕ) : System N (Label d N) :=
+  (spechtTheorem d N).choose.system (spechtTheorem d N).choose_spec
 
-theorem dimensions (h : SpechtTheorem d) (N : ℕ) : (h.data N).Frobenius :=
-  (h N).choose.frobenius (h N).choose_spec
+theorem dimensions (d N : ℕ) : (data d N).Frobenius :=
+  (spechtTheorem d N).choose.frobenius (spechtTheorem d N).choose_spec
 
-theorem formula (h : SpechtTheorem d) (u : Fin d → ℕ) (hu : FullSize N u) :
-    (h.data N).extendSize (part u) = degree N u := by
+theorem formula (u : Fin d → ℕ) (hu : FullSize N u) :
+    (data d N).extendSize (part u) = degree N u := by
   let a : Label d N := ⟨part u,part_anti hu.1,hu.total⟩
   have he : a.rows = u := funext (part_eq hu.1)
-  exact ((h.data N).extendSize_eq a).trans
-    (((h.data N).degree_eq (h.dimensions N) a).symm.trans (congrArg _ he))
+  exact ((data d N).extendSize_eq a).trans
+    (((data d N).degree_eq (dimensions d N) a).symm.trans (congrArg _ he))
 
-theorem hook (h : SpechtTheorem d) (u : Fin d → ℕ) (hu : FullSize N u) :
+theorem hook (u : Fin d → ℕ) (hu : FullSize N u) :
     0 < degree N u ∧ Real.log (degree N u) = score N u := by
-  rw [← h.formula u hu]
-  exact (h.data N).hook (h.dimensions N) u hu
+  rw [← formula u hu]
+  exact (data d N).hook (dimensions d N) u hu
 
-variable (h : SpechtTheorem (n+2)) (e : A ≃ Row n) (hb : Fintype.card A ≤ Fintype.card B)
+variable (e : A ≃ Row n) (hb : Fintype.card A ≤ Fintype.card B)
 
 include e in
 omit [DecidableEq A] in
-theorem complete (N : ℕ) : (h.data N).Complete A :=
-  (h N).choose.complete (h N).choose_spec e
+theorem complete (N : ℕ) : (data (n+2) N).Complete A :=
+  (spechtTheorem (n+2) N).choose.complete (spechtTheorem (n+2) N).choose_spec e
 
-theorem weights (N : ℕ) : (h.data N).Weights e :=
-  (h N).choose.weights (h N).choose_spec e
+theorem weights (N : ℕ) : (data (n+2) N).Weights e :=
+  (spechtTheorem (n+2) N).choose.weights (spechtTheorem (n+2) N).choose_spec e
 
 def model (N : ℕ) : Model e B N where
-  toPieriSteps := pieri h.data (h.complete e) (h.weights e) hb
-  size := (h.data N).extendSize
-  simple := (h.data N).extendSimple
+  toPieriSteps := pieri (data (n+2)) (complete e) (weights e) hb
+  size := (data (n+2) N).extendSize
+  simple := (data (n+2) N).extendSimple
   cauchy v hv hn := by
     let a : Label (n+2) N := ⟨v,hv,hn⟩
-    rw [(h.data N).extendEntries a]
-    exact (h.data N).columns_le a (h.complete e N) (h.weights e N)
+    rw [(data (n+2) N).extendEntries a]
+    exact (data (n+2) N).columns_le a (complete e N) (weights e N)
 
-theorem model_hook (N : ℕ) : (h.model e hb N).HookSizes :=
-  (h.data N).hook (h.dimensions N)
+theorem model_hook (N : ℕ) : (model e hb N).HookSizes :=
+  (data (n+2) N).hook (dimensions _ N)
 
-def square (N : ℕ) : Arithmetic.SquareModel n N :=
-  h.model (Equiv.refl (Row n)) le_rfl N
+def square (n N : ℕ) : Arithmetic.SquareModel n N :=
+  model (Equiv.refl (Row n)) le_rfl N
 
-theorem square_hook (N : ℕ) : (h.square N).HookSizes :=
-  h.model_hook _ _ _
+theorem square_hook (n N : ℕ) : (square n N).HookSizes :=
+  model_hook _ _ _
 
-def factors (h : SpechtTheorem (n+3)) (N : ℕ) : SimpleFactors n N :=
-  (h.data N).factors (h.complete (n := n+1) (reindex n) N)
-    (h.weights (n := n+1) (reindex n) N) (h.dimensions N)
+def factors (n N : ℕ) : SimpleFactors n N :=
+  (data (n+3) N).factors (complete (n := n+1) (reindex n) N)
+    (weights (n := n+1) (reindex n) N) (dimensions _ N)
 
 end SpechtTheorem
 end OsculatingCongruences.Schur

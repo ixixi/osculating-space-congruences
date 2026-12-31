@@ -3558,6 +3558,177 @@ import OsculatingCongruences
 #check OsculatingCongruences.Mixed.rate_obstruction
 #print OsculatingCongruences.Mixed.rate_obstruction
 #print axioms OsculatingCongruences.Mixed.rate_obstruction
+#check OsculatingCongruences.Schur.Frobenius.row
+#print OsculatingCongruences.Schur.Frobenius.row
+#print axioms OsculatingCongruences.Schur.Frobenius.row
+#check OsculatingCongruences.Schur.Frobenius.delta_rows
+#print OsculatingCongruences.Schur.Frobenius.delta_rows
+#print axioms OsculatingCongruences.Schur.Frobenius.delta_rows
+#check OsculatingCongruences.Schur.Frobenius.row_total
+#print OsculatingCongruences.Schur.Frobenius.row_total
+#print axioms OsculatingCongruences.Schur.Frobenius.row_total
+#check OsculatingCongruences.Schur.Frobenius.delta_zero
+#print OsculatingCongruences.Schur.Frobenius.delta_zero
+#print axioms OsculatingCongruences.Schur.Frobenius.delta_zero
+#check OsculatingCongruences.Schur.Frobenius.removable_of_lt
+#print OsculatingCongruences.Schur.Frobenius.removable_of_lt
+#print axioms OsculatingCongruences.Schur.Frobenius.removable_of_lt
+#check OsculatingCongruences.Schur.Frobenius.conflict
+#print OsculatingCongruences.Schur.Frobenius.conflict
+#print axioms OsculatingCongruences.Schur.Frobenius.conflict
+#check OsculatingCongruences.Schur.Frobenius.vanish
+#print OsculatingCongruences.Schur.Frobenius.vanish
+#print axioms OsculatingCongruences.Schur.Frobenius.vanish
+#check OsculatingCongruences.Schur.Frobenius.pred_rows
+#print OsculatingCongruences.Schur.Frobenius.pred_rows
+#print axioms OsculatingCongruences.Schur.Frobenius.pred_rows
+#check OsculatingCongruences.Schur.Frobenius.row_pred
+#print OsculatingCongruences.Schur.Frobenius.row_pred
+#print axioms OsculatingCongruences.Schur.Frobenius.row_pred
+#check OsculatingCongruences.Schur.Frobenius.factorial_pred
+#print OsculatingCongruences.Schur.Frobenius.factorial_pred
+#print axioms OsculatingCongruences.Schur.Frobenius.factorial_pred
+#check OsculatingCongruences.Schur.Frobenius.contribution
+#print OsculatingCongruences.Schur.Frobenius.contribution
+#print axioms OsculatingCongruences.Schur.Frobenius.contribution
+#check OsculatingCongruences.Schur.Frobenius.formula_int
+#print OsculatingCongruences.Schur.Frobenius.formula_int
+#print axioms OsculatingCongruences.Schur.Frobenius.formula_int
+#check OsculatingCongruences.Schur.Frobenius.formula
+#print OsculatingCongruences.Schur.Frobenius.formula
+#print axioms OsculatingCongruences.Schur.Frobenius.formula
+#check OsculatingCongruences.Schur.Frobenius.lower
+#print OsculatingCongruences.Schur.Frobenius.lower
+#print axioms OsculatingCongruences.Schur.Frobenius.lower
+#check OsculatingCongruences.Schur.Frobenius.Removable
+#print OsculatingCongruences.Schur.Frobenius.Removable
+#print axioms OsculatingCongruences.Schur.Frobenius.Removable
+#check OsculatingCongruences.Schur.Frobenius.sum_lower
+#print OsculatingCongruences.Schur.Frobenius.sum_lower
+#print axioms OsculatingCongruences.Schur.Frobenius.sum_lower
+#check OsculatingCongruences.Schur.Frobenius.pred
+#print OsculatingCongruences.Schur.Frobenius.pred
+#print axioms OsculatingCongruences.Schur.Frobenius.pred
+#check OsculatingCongruences.Schur.Frobenius.delta
+#print OsculatingCongruences.Schur.Frobenius.delta
+#print axioms OsculatingCongruences.Schur.Frobenius.delta
+#check OsculatingCongruences.Schur.Frobenius.reduce
+#print OsculatingCongruences.Schur.Frobenius.reduce
+#print axioms OsculatingCongruences.Schur.Frobenius.reduce
+#check OsculatingCongruences.Schur.Frobenius.shift
+#print OsculatingCongruences.Schur.Frobenius.shift
+#print axioms OsculatingCongruences.Schur.Frobenius.shift
+#check OsculatingCongruences.Schur.Frobenius.shift_product
+#print OsculatingCongruences.Schur.Frobenius.shift_product
+#print axioms OsculatingCongruences.Schur.Frobenius.shift_product
+#check OsculatingCongruences.Schur.Frobenius.delta_eval
+#print OsculatingCongruences.Schur.Frobenius.delta_eval
+#print axioms OsculatingCongruences.Schur.Frobenius.delta_eval
+#check OsculatingCongruences.Schur.Frobenius.delta_recurrence
+#print OsculatingCongruences.Schur.Frobenius.delta_recurrence
+#print axioms OsculatingCongruences.Schur.Frobenius.delta_recurrence
+#check OsculatingCongruences.Schur.Specht.slice
+#print OsculatingCongruences.Schur.Specht.slice
+#print axioms OsculatingCongruences.Schur.Specht.slice
+#check OsculatingCongruences.Schur.Specht.slice_tmul
+#print OsculatingCongruences.Schur.Specht.slice_tmul
+#print axioms OsculatingCongruences.Schur.Specht.slice_tmul
+#check OsculatingCongruences.Schur.Specht.slice_baseChange
+#print OsculatingCongruences.Schur.Specht.slice_baseChange
+#print axioms OsculatingCongruences.Schur.Specht.slice_baseChange
+#check OsculatingCongruences.Schur.Specht.readScalar
+#print OsculatingCongruences.Schur.Specht.readScalar
+#print axioms OsculatingCongruences.Schur.Specht.readScalar
+#check OsculatingCongruences.Schur.Specht.readScalar_tmul
+#print OsculatingCongruences.Schur.Specht.readScalar_tmul
+#print axioms OsculatingCongruences.Schur.Specht.readScalar_tmul
+#check OsculatingCongruences.Schur.Specht.slice_readScalar
+#print OsculatingCongruences.Schur.Specht.slice_readScalar
+#print axioms OsculatingCongruences.Schur.Specht.slice_readScalar
+#check OsculatingCongruences.Schur.Specht.sum_readScalar
+#print OsculatingCongruences.Schur.Specht.sum_readScalar
+#print axioms OsculatingCongruences.Schur.Specht.sum_readScalar
+#check OsculatingCongruences.Schur.Specht.slice_ext
+#print OsculatingCongruences.Schur.Specht.slice_ext
+#print axioms OsculatingCongruences.Schur.Specht.slice_ext
+#check OsculatingCongruences.Schur.Specht.rationalPart
+#print OsculatingCongruences.Schur.Specht.rationalPart
+#print axioms OsculatingCongruences.Schur.Specht.rationalPart
+#check OsculatingCongruences.Schur.Specht.rationalPart_apply
+#print OsculatingCongruences.Schur.Specht.rationalPart_apply
+#print axioms OsculatingCongruences.Schur.Specht.rationalPart_apply
+#check OsculatingCongruences.Schur.Specht.rationalPart_intertwines
+#print OsculatingCongruences.Schur.Specht.rationalPart_intertwines
+#print axioms OsculatingCongruences.Schur.Specht.rationalPart_intertwines
+#check OsculatingCongruences.Schur.Specht.complex_map_ext
+#print OsculatingCongruences.Schur.Specht.complex_map_ext
+#print axioms OsculatingCongruences.Schur.Specht.complex_map_ext
+#check OsculatingCongruences.Schur.Specht.split_complex
+#print OsculatingCongruences.Schur.Specht.split_complex
+#print axioms OsculatingCongruences.Schur.Specht.split_complex
+#check OsculatingCongruences.Schur.Specht.distinct_complex
+#print OsculatingCongruences.Schur.Specht.distinct_complex
+#print axioms OsculatingCongruences.Schur.Specht.distinct_complex
+#check OsculatingCongruences.Schur.Specht.dimensions_complex
+#print OsculatingCongruences.Schur.Specht.dimensions_complex
+#print axioms OsculatingCongruences.Schur.Specht.dimensions_complex
+#check OsculatingCongruences.Schur.Specht.rationalSystem
+#print OsculatingCongruences.Schur.Specht.rationalSystem
+#print axioms OsculatingCongruences.Schur.Specht.rationalSystem
+#check OsculatingCongruences.Schur.Specht.rationalVec
+#print OsculatingCongruences.Schur.Specht.rationalVec
+#print axioms OsculatingCongruences.Schur.Specht.rationalVec
+#check OsculatingCongruences.Schur.Specht.rationalCoordinates
+#print OsculatingCongruences.Schur.Specht.rationalCoordinates
+#print axioms OsculatingCongruences.Schur.Specht.rationalCoordinates
+#check OsculatingCongruences.Schur.Specht.toWordHom
+#print OsculatingCongruences.Schur.Specht.toWordHom
+#print axioms OsculatingCongruences.Schur.Specht.toWordHom
+#check OsculatingCongruences.Schur.Specht.toWordHom_injective
+#print OsculatingCongruences.Schur.Specht.toWordHom_injective
+#print axioms OsculatingCongruences.Schur.Specht.toWordHom_injective
+#check OsculatingCongruences.Schur.Specht.multiplicity_bound
+#print OsculatingCongruences.Schur.Specht.multiplicity_bound
+#print axioms OsculatingCongruences.Schur.Specht.multiplicity_bound
+#check OsculatingCongruences.Schur.Specht.bound_source
+#print OsculatingCongruences.Schur.Specht.bound_source
+#print axioms OsculatingCongruences.Schur.Specht.bound_source
+#check OsculatingCongruences.Schur.Specht.evaluationMap
+#print OsculatingCongruences.Schur.Specht.evaluationMap
+#print axioms OsculatingCongruences.Schur.Specht.evaluationMap
+#check OsculatingCongruences.Schur.Specht.evaluationMap_single
+#print OsculatingCongruences.Schur.Specht.evaluationMap_single
+#print axioms OsculatingCongruences.Schur.Specht.evaluationMap_single
+#check OsculatingCongruences.Schur.Specht.evaluationMap_surjective
+#print OsculatingCongruences.Schur.Specht.evaluationMap_surjective
+#print axioms OsculatingCongruences.Schur.Specht.evaluationMap_surjective
+#check OsculatingCongruences.Schur.Specht.decomposition_of_evaluation
+#print OsculatingCongruences.Schur.Specht.decomposition_of_evaluation
+#print axioms OsculatingCongruences.Schur.Specht.decomposition_of_evaluation
+#check OsculatingCongruences.Schur.Specht.laws_of_rational
+#print OsculatingCongruences.Schur.Specht.laws_of_rational
+#print axioms OsculatingCongruences.Schur.Specht.laws_of_rational
+#check OsculatingCongruences.Schur.Specht.WordEvaluation
+#print OsculatingCongruences.Schur.Specht.WordEvaluation
+#print axioms OsculatingCongruences.Schur.Specht.WordEvaluation
+#check OsculatingCongruences.Schur.Specht.WordWeights
+#print OsculatingCongruences.Schur.Specht.WordWeights
+#print axioms OsculatingCongruences.Schur.Specht.WordWeights
+#check OsculatingCongruences.Schur.Specht.inWords
+#print OsculatingCongruences.Schur.Specht.inWords
+#print axioms OsculatingCongruences.Schur.Specht.inWords
+#check OsculatingCongruences.Schur.Specht.inWords_perm
+#print OsculatingCongruences.Schur.Specht.inWords_perm
+#print axioms OsculatingCongruences.Schur.Specht.inWords_perm
+#check OsculatingCongruences.Schur.Specht.inWords_map
+#print OsculatingCongruences.Schur.Specht.inWords_map
+#print axioms OsculatingCongruences.Schur.Specht.inWords_map
+#check OsculatingCongruences.Schur.Specht.evaluation_of_words
+#print OsculatingCongruences.Schur.Specht.evaluation_of_words
+#print axioms OsculatingCongruences.Schur.Specht.evaluation_of_words
+#check OsculatingCongruences.Schur.Specht.weights_of_words
+#print OsculatingCongruences.Schur.Specht.weights_of_words
+#print axioms OsculatingCongruences.Schur.Specht.weights_of_words
 #check OsculatingCongruences.Jet.Multi.Extra
 #print OsculatingCongruences.Jet.Multi.Extra
 #print axioms OsculatingCongruences.Jet.Multi.Extra
@@ -4827,6 +4998,48 @@ import OsculatingCongruences
 #check OsculatingCongruences.Schur.Specht.weights
 #print OsculatingCongruences.Schur.Specht.weights
 #print axioms OsculatingCongruences.Schur.Specht.weights
+#check OsculatingCongruences.Schur.Word.joined
+#print OsculatingCongruences.Schur.Word.joined
+#print axioms OsculatingCongruences.Schur.Word.joined
+#check OsculatingCongruences.Schur.Word.concat
+#print OsculatingCongruences.Schur.Word.concat
+#print axioms OsculatingCongruences.Schur.Word.concat
+#check OsculatingCongruences.Schur.Word.concat_append
+#print OsculatingCongruences.Schur.Word.concat_append
+#print axioms OsculatingCongruences.Schur.Word.concat_append
+#check OsculatingCongruences.Schur.Word.high_concat
+#print OsculatingCongruences.Schur.Word.high_concat
+#print axioms OsculatingCongruences.Schur.Word.high_concat
+#check OsculatingCongruences.Schur.Word.initial
+#print OsculatingCongruences.Schur.Word.initial
+#print axioms OsculatingCongruences.Schur.Word.initial
+#check OsculatingCongruences.Schur.Word.boxes
+#print OsculatingCongruences.Schur.Word.boxes
+#print axioms OsculatingCongruences.Schur.Word.boxes
+#check OsculatingCongruences.Schur.Word.alt
+#print OsculatingCongruences.Schur.Word.alt
+#print axioms OsculatingCongruences.Schur.Word.alt
+#check OsculatingCongruences.Schur.Word.initial_le
+#print OsculatingCongruences.Schur.Word.initial_le
+#print axioms OsculatingCongruences.Schur.Word.initial_le
+#check OsculatingCongruences.Schur.Word.high_alt
+#print OsculatingCongruences.Schur.Word.high_alt
+#print axioms OsculatingCongruences.Schur.Word.high_alt
+#check OsculatingCongruences.Schur.Word.alt_start
+#print OsculatingCongruences.Schur.Word.alt_start
+#print axioms OsculatingCongruences.Schur.Word.alt_start
+#check OsculatingCongruences.Schur.Word.alt_support
+#print OsculatingCongruences.Schur.Word.alt_support
+#print axioms OsculatingCongruences.Schur.Word.alt_support
+#check OsculatingCongruences.Schur.Word.boxes_sum
+#print OsculatingCongruences.Schur.Word.boxes_sum
+#print axioms OsculatingCongruences.Schur.Word.boxes_sum
+#check OsculatingCongruences.Schur.Word.column_extension
+#print OsculatingCongruences.Schur.Word.column_extension
+#print axioms OsculatingCongruences.Schur.Word.column_extension
+#check OsculatingCongruences.Schur.Word.high_exists
+#print OsculatingCongruences.Schur.Word.high_exists
+#print axioms OsculatingCongruences.Schur.Word.high_exists
 #check OsculatingCongruences.Schur.Statistics
 #print OsculatingCongruences.Schur.Statistics
 #print axioms OsculatingCongruences.Schur.Statistics
@@ -4857,6 +5070,60 @@ import OsculatingCongruences
 #check OsculatingCongruences.Schur.SpechtTheorem.uniform_integral
 #print OsculatingCongruences.Schur.SpechtTheorem.uniform_integral
 #print axioms OsculatingCongruences.Schur.SpechtTheorem.uniform_integral
+#check OsculatingCongruences.Schur.Word.sectionAt
+#print OsculatingCongruences.Schur.Word.sectionAt
+#print axioms OsculatingCongruences.Schur.Word.sectionAt
+#check OsculatingCongruences.Schur.Word.sectionAt_apply
+#print OsculatingCongruences.Schur.Word.sectionAt_apply
+#print axioms OsculatingCongruences.Schur.Word.sectionAt_apply
+#check OsculatingCongruences.Schur.Word.stage
+#print OsculatingCongruences.Schur.Word.stage
+#print axioms OsculatingCongruences.Schur.Word.stage
+#check OsculatingCongruences.Schur.Word.read
+#print OsculatingCongruences.Schur.Word.read
+#print axioms OsculatingCongruences.Schur.Word.read
+#check OsculatingCongruences.Schur.Word.read_apply
+#print OsculatingCongruences.Schur.Word.read_apply
+#print axioms OsculatingCongruences.Schur.Word.read_apply
+#check OsculatingCongruences.Schur.Word.section_stable
+#print OsculatingCongruences.Schur.Word.section_stable
+#print axioms OsculatingCongruences.Schur.Word.section_stable
+#check OsculatingCongruences.Schur.Word.leading_section
+#print OsculatingCongruences.Schur.Word.leading_section
+#print axioms OsculatingCongruences.Schur.Word.leading_section
+#check OsculatingCongruences.Schur.Word.section_positive
+#print OsculatingCongruences.Schur.Word.section_positive
+#print axioms OsculatingCongruences.Schur.Word.section_positive
+#check OsculatingCongruences.Schur.Word.section_high
+#print OsculatingCongruences.Schur.Word.section_high
+#print axioms OsculatingCongruences.Schur.Word.section_high
+#check OsculatingCongruences.Schur.Word.section_nonzero
+#print OsculatingCongruences.Schur.Word.section_nonzero
+#print axioms OsculatingCongruences.Schur.Word.section_nonzero
+#check OsculatingCongruences.Schur.Word.section_full
+#print OsculatingCongruences.Schur.Word.section_full
+#print axioms OsculatingCongruences.Schur.Word.section_full
+#check OsculatingCongruences.Schur.Word.section_empty
+#print OsculatingCongruences.Schur.Word.section_empty
+#print axioms OsculatingCongruences.Schur.Word.section_empty
+#check OsculatingCongruences.Schur.Word.stage_zero
+#print OsculatingCongruences.Schur.Word.stage_zero
+#print axioms OsculatingCongruences.Schur.Word.stage_zero
+#check OsculatingCongruences.Schur.Word.stage_top
+#print OsculatingCongruences.Schur.Word.stage_top
+#print axioms OsculatingCongruences.Schur.Word.stage_top
+#check OsculatingCongruences.Schur.Word.kernelEquiv
+#print OsculatingCongruences.Schur.Word.kernelEquiv
+#print axioms OsculatingCongruences.Schur.Word.kernelEquiv
+#check OsculatingCongruences.Schur.Word.multiplicity
+#print OsculatingCongruences.Schur.Word.multiplicity
+#print axioms OsculatingCongruences.Schur.Word.multiplicity
+#check OsculatingCongruences.Schur.Word.multiplicity_zero
+#print OsculatingCongruences.Schur.Word.multiplicity_zero
+#print axioms OsculatingCongruences.Schur.Word.multiplicity_zero
+#check OsculatingCongruences.Schur.Word.branching
+#print OsculatingCongruences.Schur.Word.branching
+#print axioms OsculatingCongruences.Schur.Word.branching
 #check OsculatingCongruences.Schur.System.Weights
 #print OsculatingCongruences.Schur.System.Weights
 #print axioms OsculatingCongruences.Schur.System.Weights
@@ -4914,6 +5181,24 @@ import OsculatingCongruences
 #check OsculatingCongruences.Schur.SpechtTheorem.fixed
 #print OsculatingCongruences.Schur.SpechtTheorem.fixed
 #print axioms OsculatingCongruences.Schur.SpechtTheorem.fixed
+#check OsculatingCongruences.Schur.SpechtTheorem.LeastCost
+#print OsculatingCongruences.Schur.SpechtTheorem.LeastCost
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.LeastCost
+#check OsculatingCongruences.Schur.SpechtTheorem.GreatestWidth
+#print OsculatingCongruences.Schur.SpechtTheorem.GreatestWidth
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.GreatestWidth
+#check OsculatingCongruences.Schur.SpechtTheorem.diagram_cost
+#print OsculatingCongruences.Schur.SpechtTheorem.diagram_cost
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.diagram_cost
+#check OsculatingCongruences.Schur.SpechtTheorem.diagram_width
+#print OsculatingCongruences.Schur.SpechtTheorem.diagram_width
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.diagram_width
+#check OsculatingCongruences.Schur.SpechtTheorem.any_shape
+#print OsculatingCongruences.Schur.SpechtTheorem.any_shape
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.any_shape
+#check OsculatingCongruences.Schur.SpechtTheorem.sparse_all
+#print OsculatingCongruences.Schur.SpechtTheorem.sparse_all
+#print axioms OsculatingCongruences.Schur.SpechtTheorem.sparse_all
 #check OsculatingCongruences.Schur.homogeneousCoords
 #print OsculatingCongruences.Schur.homogeneousCoords
 #print axioms OsculatingCongruences.Schur.homogeneousCoords
@@ -4944,6 +5229,39 @@ import OsculatingCongruences
 #check OsculatingCongruences.Schur.extend_integral
 #print OsculatingCongruences.Schur.extend_integral
 #print axioms OsculatingCongruences.Schur.extend_integral
+#check OsculatingCongruences.Schur.Word.Mat
+#print OsculatingCongruences.Schur.Word.Mat
+#print axioms OsculatingCongruences.Schur.Word.Mat
+#check OsculatingCongruences.Schur.Word.W
+#print OsculatingCongruences.Schur.Word.W
+#print axioms OsculatingCongruences.Schur.Word.W
+#check OsculatingCongruences.Schur.Word.V
+#print OsculatingCongruences.Schur.Word.V
+#print axioms OsculatingCongruences.Schur.Word.V
+#check OsculatingCongruences.Schur.Word.End
+#print OsculatingCongruences.Schur.Word.End
+#print axioms OsculatingCongruences.Schur.Word.End
+#check OsculatingCongruences.Schur.Word.Up
+#print OsculatingCongruences.Schur.Word.Up
+#print axioms OsculatingCongruences.Schur.Word.Up
+#check OsculatingCongruences.Schur.Word.up_mul
+#print OsculatingCongruences.Schur.Word.up_mul
+#print axioms OsculatingCongruences.Schur.Word.up_mul
+#check OsculatingCongruences.Schur.Word.up_unit
+#print OsculatingCongruences.Schur.Word.up_unit
+#print axioms OsculatingCongruences.Schur.Word.up_unit
+#check OsculatingCongruences.Schur.Word.Cleared
+#print OsculatingCongruences.Schur.Word.Cleared
+#print axioms OsculatingCongruences.Schur.Word.Cleared
+#check OsculatingCongruences.Schur.Word.pivot
+#print OsculatingCongruences.Schur.Word.pivot
+#print axioms OsculatingCongruences.Schur.Word.pivot
+#check OsculatingCongruences.Schur.Word.triangular
+#print OsculatingCongruences.Schur.Word.triangular
+#print axioms OsculatingCongruences.Schur.Word.triangular
+#check OsculatingCongruences.Schur.Word.triangular_span
+#print OsculatingCongruences.Schur.Word.triangular_span
+#print axioms OsculatingCongruences.Schur.Word.triangular_span
 #check OsculatingCongruences.Schur.diagrams
 #print OsculatingCongruences.Schur.diagrams
 #print axioms OsculatingCongruences.Schur.diagrams
@@ -4959,6 +5277,33 @@ import OsculatingCongruences
 #check OsculatingCongruences.Schur.SpechtTheorem.height_ten
 #print OsculatingCongruences.Schur.SpechtTheorem.height_ten
 #print axioms OsculatingCongruences.Schur.SpechtTheorem.height_ten
+#check OsculatingCongruences.Schur.Word.family
+#print OsculatingCongruences.Schur.Word.family
+#print axioms OsculatingCongruences.Schur.Word.family
+#check OsculatingCongruences.Schur.Word.family_split
+#print OsculatingCongruences.Schur.Word.family_split
+#print axioms OsculatingCongruences.Schur.Word.family_split
+#check OsculatingCongruences.Schur.Word.family_distinct
+#print OsculatingCongruences.Schur.Word.family_distinct
+#print axioms OsculatingCongruences.Schur.Word.family_distinct
+#check OsculatingCongruences.Schur.Word.family_dimensions
+#print OsculatingCongruences.Schur.Word.family_dimensions
+#print axioms OsculatingCongruences.Schur.Word.family_dimensions
+#check OsculatingCongruences.Schur.Word.family_weights
+#print OsculatingCongruences.Schur.Word.family_weights
+#print axioms OsculatingCongruences.Schur.Word.family_weights
+#check OsculatingCongruences.Schur.Word.family_evaluation
+#print OsculatingCongruences.Schur.Word.family_evaluation
+#print axioms OsculatingCongruences.Schur.Word.family_evaluation
+#check OsculatingCongruences.Schur.Word.family_laws
+#print OsculatingCongruences.Schur.Word.family_laws
+#print axioms OsculatingCongruences.Schur.Word.family_laws
+#check OsculatingCongruences.Schur.SpechtTheorem
+#print OsculatingCongruences.Schur.SpechtTheorem
+#print axioms OsculatingCongruences.Schur.SpechtTheorem
+#check OsculatingCongruences.Schur.spechtTheorem
+#print OsculatingCongruences.Schur.spechtTheorem
+#print axioms OsculatingCongruences.Schur.spechtTheorem
 #check OsculatingCongruences.SplitBlocks.Forms
 #print OsculatingCongruences.SplitBlocks.Forms
 #print axioms OsculatingCongruences.SplitBlocks.Forms
@@ -5157,9 +5502,6 @@ import OsculatingCongruences
 #check OsculatingCongruences.Schur.binary_degree
 #print OsculatingCongruences.Schur.binary_degree
 #print axioms OsculatingCongruences.Schur.binary_degree
-#check OsculatingCongruences.Schur.SpechtTheorem
-#print OsculatingCongruences.Schur.SpechtTheorem
-#print axioms OsculatingCongruences.Schur.SpechtTheorem
 #check OsculatingCongruences.Schur.SpechtTheorem.data
 #print OsculatingCongruences.Schur.SpechtTheorem.data
 #print axioms OsculatingCongruences.Schur.SpechtTheorem.data
@@ -5289,6 +5631,42 @@ import OsculatingCongruences
 #check OsculatingCongruences.Schur.SpechtTheorem.powers_ten
 #print OsculatingCongruences.Schur.SpechtTheorem.powers_ten
 #print axioms OsculatingCongruences.Schur.SpechtTheorem.powers_ten
+#check OsculatingCongruences.Schur.Word.act_mul
+#print OsculatingCongruences.Schur.Word.act_mul
+#print axioms OsculatingCongruences.Schur.Word.act_mul
+#check OsculatingCongruences.Schur.Word.rep
+#print OsculatingCongruences.Schur.Word.rep
+#print axioms OsculatingCongruences.Schur.Word.rep
+#check OsculatingCongruences.Schur.Word.rep_apply
+#print OsculatingCongruences.Schur.Word.rep_apply
+#print axioms OsculatingCongruences.Schur.Word.rep_apply
+#check OsculatingCongruences.Schur.Word.Stable
+#print OsculatingCongruences.Schur.Word.Stable
+#print axioms OsculatingCongruences.Schur.Word.Stable
+#check OsculatingCongruences.Schur.Word.average
+#print OsculatingCongruences.Schur.Word.average
+#print axioms OsculatingCongruences.Schur.Word.average
+#check OsculatingCongruences.Schur.Word.average_fixed
+#print OsculatingCongruences.Schur.Word.average_fixed
+#print axioms OsculatingCongruences.Schur.Word.average_fixed
+#check OsculatingCongruences.Schur.Word.average_apply
+#print OsculatingCongruences.Schur.Word.average_apply
+#print axioms OsculatingCongruences.Schur.Word.average_apply
+#check OsculatingCongruences.Schur.Word.averaged_extension
+#print OsculatingCongruences.Schur.Word.averaged_extension
+#print axioms OsculatingCongruences.Schur.Word.averaged_extension
+#check OsculatingCongruences.Schur.Word.high_scalar
+#print OsculatingCongruences.Schur.Word.high_scalar
+#print axioms OsculatingCongruences.Schur.Word.high_scalar
+#check OsculatingCongruences.Schur.Word.high_simple
+#print OsculatingCongruences.Schur.Word.high_simple
+#print axioms OsculatingCongruences.Schur.Word.high_simple
+#check OsculatingCongruences.Schur.Word.high_stable
+#print OsculatingCongruences.Schur.Word.high_stable
+#print axioms OsculatingCongruences.Schur.Word.high_stable
+#check OsculatingCongruences.Schur.Word.high_hom
+#print OsculatingCongruences.Schur.Word.high_hom
+#print axioms OsculatingCongruences.Schur.Word.high_hom
 #check OsculatingCongruences.Schur.coords
 #print OsculatingCongruences.Schur.coords
 #print axioms OsculatingCongruences.Schur.coords
@@ -5331,6 +5709,63 @@ import OsculatingCongruences
 #check OsculatingCongruences.Schur.seed_character
 #print OsculatingCongruences.Schur.seed_character
 #print axioms OsculatingCongruences.Schur.seed_character
+#check OsculatingCongruences.Schur.Word.freq
+#print OsculatingCongruences.Schur.Word.freq
+#print axioms OsculatingCongruences.Schur.Word.freq
+#check OsculatingCongruences.Schur.Word.cost
+#print OsculatingCongruences.Schur.Word.cost
+#print axioms OsculatingCongruences.Schur.Word.cost
+#check OsculatingCongruences.Schur.Word.chi
+#print OsculatingCongruences.Schur.Word.chi
+#print axioms OsculatingCongruences.Schur.Word.chi
+#check OsculatingCongruences.Schur.Word.freq_sum
+#print OsculatingCongruences.Schur.Word.freq_sum
+#print axioms OsculatingCongruences.Schur.Word.freq_sum
+#check OsculatingCongruences.Schur.Word.cost_freq
+#print OsculatingCongruences.Schur.Word.cost_freq
+#print axioms OsculatingCongruences.Schur.Word.cost_freq
+#check OsculatingCongruences.Schur.Word.chi_freq
+#print OsculatingCongruences.Schur.Word.chi_freq
+#print axioms OsculatingCongruences.Schur.Word.chi_freq
+#check OsculatingCongruences.Schur.Word.freq_perm
+#print OsculatingCongruences.Schur.Word.freq_perm
+#print axioms OsculatingCongruences.Schur.Word.freq_perm
+#check OsculatingCongruences.Schur.Word.act
+#print OsculatingCongruences.Schur.Word.act
+#print axioms OsculatingCongruences.Schur.Word.act
+#check OsculatingCongruences.Schur.Word.fixed_act
+#print OsculatingCongruences.Schur.Word.fixed_act
+#print axioms OsculatingCongruences.Schur.Word.fixed_act
+#check OsculatingCongruences.Schur.Word.high
+#print OsculatingCongruences.Schur.Word.high
+#print axioms OsculatingCongruences.Schur.Word.high
+#check OsculatingCongruences.Schur.Word.high_apply
+#print OsculatingCongruences.Schur.Word.high_apply
+#print axioms OsculatingCongruences.Schur.Word.high_apply
+#check OsculatingCongruences.Schur.Word.high_act
+#print OsculatingCongruences.Schur.Word.high_act
+#print axioms OsculatingCongruences.Schur.Word.high_act
+#check OsculatingCongruences.Schur.Word.high_freq
+#print OsculatingCongruences.Schur.Word.high_freq
+#print axioms OsculatingCongruences.Schur.Word.high_freq
+#check OsculatingCongruences.Schur.Word.cost_bound
+#print OsculatingCongruences.Schur.Word.cost_bound
+#print axioms OsculatingCongruences.Schur.Word.cost_bound
+#check OsculatingCongruences.Schur.Word.scalar_pair
+#print OsculatingCongruences.Schur.Word.scalar_pair
+#print axioms OsculatingCongruences.Schur.Word.scalar_pair
+#check OsculatingCongruences.Schur.Word.orthogonal
+#print OsculatingCongruences.Schur.Word.orthogonal
+#print axioms OsculatingCongruences.Schur.Word.orthogonal
+#check OsculatingCongruences.Schur.Word.cost_swap
+#print OsculatingCongruences.Schur.Word.cost_swap
+#print axioms OsculatingCongruences.Schur.Word.cost_swap
+#check OsculatingCongruences.Schur.Word.high_anti
+#print OsculatingCongruences.Schur.Word.high_anti
+#print axioms OsculatingCongruences.Schur.Word.high_anti
+#check OsculatingCongruences.Schur.Word.high_minimum
+#print OsculatingCongruences.Schur.Word.high_minimum
+#print axioms OsculatingCongruences.Schur.Word.high_minimum
 #check OsculatingCongruences.Jet.Shape.eventually_long_interval
 #print OsculatingCongruences.Jet.Shape.eventually_long_interval
 #print axioms OsculatingCongruences.Jet.Shape.eventually_long_interval

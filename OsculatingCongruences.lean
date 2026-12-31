@@ -17,6 +17,7 @@ public import OsculatingCongruences.BinarySharp
 public import OsculatingCongruences.CriticalExample
 public import OsculatingCongruences.TwoFiniteTheorem
 public import OsculatingCongruences.TwoFiniteChartDirect
+public import OsculatingCongruences.SchurExistence
 public import OsculatingCongruences.SchurDual
 public import OsculatingCongruences.SchurExpansion
 public import OsculatingCongruences.SchurArithmetic
@@ -24,3 +25,4 @@ public import OsculatingCongruences.BinaryYoung
 public import OsculatingCongruences.SchurExample
 public import OsculatingCongruences.BinaryLine
 public import OsculatingCongruences.SchurPowers
+public import OsculatingCongruences.SchurDiagrams

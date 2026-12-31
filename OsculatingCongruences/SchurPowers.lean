@@ -84,14 +84,12 @@ theorem powers_eq {x : ℕ} (hx : 0 < x) (hc : 0 < c) (hm : 0 < m) (k : ℕ)
   rw [Nat.factorization_eq_zero_of_not_prime _ hp,Nat.factorization_eq_zero_of_not_prime _ hp]
 
 namespace SpechtTheorem
-variable (H : SpechtTheorem (n+2))
-include H
 
 theorem exponents (hβ : Monotone β) (ht : ∃ a : Label (n+2) N, T < degree N a.rows) :
     ∃ r g, r ≤ g ∧ Exponents N T β r g := by
   let d (i : Row n) := (2:ℤ)^β i
   have hd (i) : (d i).natAbs = 1 * 2^β i := by simp [d]
-  have h := H.smith_fixed (powers_diagonal 2 (by decide) β) (powers_chain hβ hd) ht 2
+  have h := SpechtTheorem.smith_fixed (powers_diagonal 2 (by decide) β) (powers_chain hβ hd) ht 2
   have hv : (fun i => (d i).natAbs.factorization 2) = β := by
     ext i
     rw [hd,one_mul,Nat.factorization_pow_self Nat.prime_two]
@@ -111,10 +109,10 @@ theorem smith_powers (hβ : Monotone β) (ht : ∃ a : Label (n+2) N, T < degree
           let Y := power (Fin N) X
           ratMat Y ∉ lowSpan Orbit T ∧ F Orbit T Y = c^N*m^r ∧
           G (lowSpan Orbit T) Y = c^N*m^g ∧ G (lowSpan Orbit T) Y / F Orbit T Y = m^(g-r) := by
-  obtain ⟨r,g,hr,hstat⟩ := H.exponents hβ ht
+  obtain ⟨r,g,hr,hstat⟩ := SpechtTheorem.exponents hβ ht
   refine ⟨r,g,hr,hstat,?_⟩
   intro c m hc hm A B _ _ _ X d h hd Y
-  have hs (p : ℕ) [Fact p.Prime] := H.smith_fixed h (powers_chain hβ hd) ht p
+  have hs (p : ℕ) [Fact p.Prime] := SpechtTheorem.smith_fixed h (powers_chain hβ hd) ht p
   have he (p : ℕ) [Fact p.Prime] :
       (F Orbit T Y).factorization p = N*c.factorization p + m.factorization p*r ∧
       (G (lowSpan Orbit T) Y).factorization p = N*c.factorization p + m.factorization p*g := by
@@ -167,10 +165,10 @@ theorem height_mono (n : ℕ) : Monotone (heightCost n 1) := by
   simp [heightCost,h]
   split <;> decide
 
-theorem SpechtTheorem.common_gap (H : SpechtTheorem (n+2)) {e : ℕ}
+theorem SpechtTheorem.common_gap {e : ℕ}
     (ht : ∃ a : Label (n+2) N, T < degree N a.rows)
     (hg : ExactGap n N T e) : CommonGap n N T e := by
-  obtain ⟨r,g,_,_,h⟩ := H.smith_powers (height_mono n) ht
+  obtain ⟨r,g,_,_,h⟩ := SpechtTheorem.smith_powers (height_mono n) ht
   have hx : CommonGap n N T (g-r) := by
     intro c m hc hm A B _ _ _ X d hX hd
     obtain ⟨ho,_,_,hq⟩ := h c m hc hm hX hd
@@ -181,14 +179,14 @@ theorem SpechtTheorem.common_gap (H : SpechtTheorem (n+2)) {e : ℕ}
   rwa [← he]
 
 open Real in
-theorem SpechtTheorem.gap_powers (H : SpechtTheorem (n+2))
+theorem SpechtTheorem.gap_powers
     (ht : 0 < t) (ht' : t < log ((n+2:ℕ):ℝ)) :
     ∃ ρ θ : ℝ, 0 < ρ ∧ ρ < 1 ∧ θ = log (((n:ℝ)+1)*(1-ρ)/ρ) ∧ 0 < θ ∧
     t = -(1-ρ)*log (1-ρ)-ρ*log ρ+ρ*log ((n:ℝ)+1) ∧
     ∃ C : ℝ, ∀ᶠ N : ℕ in atTop, (∃ a : Label (n+2) N, cutoffT t N < degree N a.rows) ∧
       ∃ e : ℕ, |(e:ℝ) - gapCoeff n θ * log N| ≤ C ∧
         CommonGap n N (cutoffT t N) e ∧ ExactGap n N (cutoffT t N) e := by
-  obtain ⟨ρ,θ,h1,h2,h3,h4,h5,C,h⟩ := H.gap ht ht'
+  obtain ⟨ρ,θ,h1,h2,h3,h4,h5,C,h⟩ := SpechtTheorem.gap ht ht'
   obtain ⟨_,_,_,_,_,D,hD⟩ := Jet.Cost.height_law n ht ht'
   refine ⟨ρ,θ,h1,h2,h3,h4,h5,C,?_⟩
   filter_upwards [h,hD] with N hN hN'
@@ -197,13 +195,13 @@ theorem SpechtTheorem.gap_powers (H : SpechtTheorem (n+2))
   let a : Label (n+2) N := ⟨v,hv,hs⟩
   have hhigh : ∃ b : Label (n+2) N, cutoffT t N < degree N b.rows := by
     refine ⟨a,?_⟩
-    have hf := H.hook _ (shift_valid hv hs)
+    have hf := SpechtTheorem.hook _ (shift_valid hv hs)
     change cutoffT t N < degree N (shifted v)
     rw [cutoffT,Nat.floor_lt (exp_pos _).le,← lt_log_iff_exp_lt (Nat.cast_pos.mpr hf.1),hf.2]
     exact hh
-  exact ⟨hhigh,e,he,H.common_gap hhigh hg,hg⟩
+  exact ⟨hhigh,e,he,SpechtTheorem.common_gap hhigh hg,hg⟩
 
-theorem SpechtTheorem.powers_ten (H : SpechtTheorem 3) (hc : 0 < c) (hm : 0 < m)
+theorem SpechtTheorem.powers_ten (hc : 0 < c) (hm : 0 < m)
     {A B : Type} [Fintype A] [Fintype B] [DecidableEq A]
     {X : Matrix A B ℤ} {d : Row 1 → ℤ} (hX : Decomposition X d)
     (hd : ∀ i, (d i).natAbs = c*m^heightCost 1 1 i) :
@@ -215,10 +213,10 @@ theorem SpechtTheorem.powers_ten (H : SpechtTheorem 3) (hc : 0 < c) (hm : 0 < m)
       intro i j hij
       fin_cases i <;> fin_cases j <;> first | decide | exact absurd hij (by decide)
     exact ⟨⟨![7,2,1],ha,by decide⟩,by change 75 < degree 10 (shifted (![7,2,1] : ShapeIndex 1)); decide⟩
-  obtain ⟨r,g,_,_,h⟩ := H.smith_powers (height_mono 1) hhigh
+  obtain ⟨r,g,_,_,h⟩ := SpechtTheorem.smith_powers (height_mono 1) hhigh
   have hp := h 1 2 (by decide) (by decide) (powers_diagonal 2 (by decide) (heightCost 1 1))
     (fun i => by simp)
-  have h2 := H.height_ten 2 1
+  have h2 := SpechtTheorem.height_ten 2 1
   have hr : r = 2 := (Nat.pow_right_inj (by decide : 1 < 2)).mp
     (by simpa [heightMatrix] using hp.2.1.symm.trans h2.2.1)
   have hg : g = 3 := (Nat.pow_right_inj (by decide : 1 < 2)).mp
