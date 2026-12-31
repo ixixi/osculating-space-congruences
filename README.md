@@ -26,6 +26,8 @@ The length-ten example with $\beta=(0,1,1)$ gives $r=2$ and $g=3$. Thus varying 
 
 ## Scope of the proofs
 
+The Lean 4 proofs of the jet separation, cutoff, classification and Smith valuation theorems assume no unproved external theorems. The [axiom checks](checks/Verify.lean) show that each proof uses at most the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 [Schur.spechtTheorem](OsculatingCongruences/SchurExistence.lean) constructs the rational modules and proves [Schur.Specht.Laws](OsculatingCongruences/SchurAbstract.lean) in every dimension and degree. Its proof uses highest-weight spaces of rational words, the first-letter filtration for the branching rule, and a Vandermonde identity for the dimensions. The decomposition by evaluation and the highest-weight criterion are transferred from words to arbitrary rational vector spaces of the given dimension. Schur’s lemma and the dimension identities also hold after complexification.
 
 The general cutoff, classification and Smith valuation theorems use this construction, including the valuation formulas in two rows. The direct two-row substitution proof covers the rectangular construction in Section 6 and the shear expansion (16) at any threshold and any upper bound $K$ on the high widths. The high indices need not extend to the middle partition for this expansion.
