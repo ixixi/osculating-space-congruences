@@ -10,6 +10,8 @@ $$
 
 Take eight distinct full-rank rational points on either line and form their tenth Kronecker powers. On the first line the eight powers are independent, yet **a unique combination up to scale passes every linear test and has rank $342$**. On the second line no nonzero combination passes. The paper determines which lines cause the first failure.
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. The proofs assume no unproved external theorems. The [axiom checks](checks/Verify.lean) report no transitive axiom dependencies beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 Rows and columns are words of length $N$ on $d$ and $b$ letters, with $2\le d\le b$. Matrices are invariant under simultaneous permutations of the word positions. Let $L_T$ be the rational span of invariant matrices of rank at most $T$. For integral inputs outside $L_T$, the equation modulus $G_T$ is the gcd of the values of all integral linear forms vanishing on $L_T$. The attainable modulus $F_T$ combines the best congruence precisions achieved at each prime $p$ by invariant matrices over $\mathbb Z_p$ of rank at most $T$.
 
 On a rational invariant-matrix subspace $W$ containing a full-row-rank point and a point outside $L_T$, the ratio $G_T/F_T$ is bounded on full-row-rank integral inputs outside $L_T$ exactly when every matrix in $W\cap L_T$ has rank at most $T$.
@@ -25,8 +27,6 @@ $$
 The length-ten example with $\beta=(0,1,1)$ gives $r=2$ and $g=3$. Thus varying $m$ already gives unbounded loss for pure powers. More generally, for $\beta=(0,1,\ldots,1)$, fixed $0<t<\log d$ and $T=\lfloor e^{Nt}\rfloor$, Theorem 12.3 gives the logarithmic correction to the exponent $e_N=g-r$ in the ratio $m^{e_N}$, including for $X=\mathrm{diag}(1,p^a,\ldots,p^a)$ at every prime $p$ and integer $a\ge1$.
 
 ## Scope of the proofs
-
-The Lean 4 proofs of the jet separation, cutoff, classification and Smith valuation theorems assume no unproved external theorems. The [axiom checks](checks/Verify.lean) show that each proof uses at most the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 [Schur.spechtTheorem](OsculatingCongruences/SchurExistence.lean) constructs the rational modules and proves [Schur.Specht.Laws](OsculatingCongruences/SchurAbstract.lean) in every dimension and degree. Its proof uses highest-weight spaces of rational words, the first-letter filtration for the branching rule, and a Vandermonde identity for the dimensions. The decomposition by evaluation and the highest-weight criterion are transferred from words to arbitrary rational vector spaces of the given dimension. Schur’s lemma and the dimension identities also hold after complexification.
 
