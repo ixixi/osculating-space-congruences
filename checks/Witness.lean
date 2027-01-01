@@ -1,12 +1,13 @@
-import OsculatingCongruences.Two
-import OsculatingCongruences.TwoBlock
-import OsculatingCongruences.Many
-import OsculatingCongruences.ManyCount
-import OsculatingCongruences.ManyGrowth
-import OsculatingCongruences.Pure
-import OsculatingCongruences.Witness
-import OsculatingCongruences.WitnessCutoff
-import OsculatingCongruences.WitnessBlocks
+module
+import all OsculatingCongruences.Many
+import all OsculatingCongruences.ManyCount
+import all OsculatingCongruences.ManyGrowth
+import all OsculatingCongruences.Pure
+import all OsculatingCongruences.Two
+import all OsculatingCongruences.TwoBlock
+import all OsculatingCongruences.Witness
+import all OsculatingCongruences.WitnessBlocks
+import all OsculatingCongruences.WitnessCutoff
 
 #check OsculatingCongruences.Two.mult
 #print OsculatingCongruences.Two.mult

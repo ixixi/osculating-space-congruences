@@ -1,0 +1,32 @@
+name: B2 b2-12 Palomar preflight
+run-name: B2 b2-12 full check at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - palomar/b2-12
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    if: >-
+      github.repository == 'ixixi/osculating-space-congruences' &&
+      github.ref == 'refs/heads/palomar/b2-12' &&
+      github.event_name == 'push' &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha &&
+      (github.event.head_commit.message == 'B2 b2-12 [palomar-full]' ||
+       github.event.head_commit.message == fromJSON('"B2 b2-12 [palomar-full]\n"'))
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: pfc5c1fea601
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

@@ -1,3 +1,4 @@
+module
 import OsculatingCongruences
 
 open OsculatingCongruences OsculatingCongruences.Witness OsculatingCongruences.Jet.Rate

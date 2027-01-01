@@ -1,0 +1,18 @@
+{
+  "challenge_module": "PalomarB2.Challenge",
+  "solution_module": "PalomarB2.Solution",
+  "theorem_names": [
+    "PalomarB2.moduli",
+    "PalomarB2.criterion",
+    "PalomarB2.common_multiplier",
+    "PalomarB2.effective_order",
+    "PalomarB2.uniform_binary",
+    "PalomarB2.uniform_separation",
+    "PalomarB2.critical_failure"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,3 +1,4 @@
+module
 import OsculatingCongruences.TwoFiniteChartDirect
 
 /-! Checks on the geometric hypotheses of the pencil reduction. -/

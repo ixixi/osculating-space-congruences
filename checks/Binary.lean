@@ -1,4 +1,17 @@
-import OsculatingCongruences.BinarySharp
+module
+import all OsculatingCongruences.BinaryAction
+import all OsculatingCongruences.BinaryAlgebra
+import all OsculatingCongruences.BinaryBand
+import all OsculatingCongruences.BinaryCasimir
+import all OsculatingCongruences.BinaryCurve
+import all OsculatingCongruences.BinaryData
+import all OsculatingCongruences.BinaryLower
+import all OsculatingCongruences.BinaryObstruction
+import all OsculatingCongruences.BinaryPencil
+import all OsculatingCongruences.BinaryPolar
+import all OsculatingCongruences.BinaryRows
+import all OsculatingCongruences.BinarySharp
+import all OsculatingCongruences.BinarySubstitution
 
 #check OsculatingCongruences.Binary.Blocks
 #print OsculatingCongruences.Binary.Blocks

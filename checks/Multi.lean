@@ -1,5 +1,16 @@
-import OsculatingCongruences.MultiDual
-import OsculatingCongruences.MultiReduction
+module
+import all OsculatingCongruences.MultiChart
+import all OsculatingCongruences.MultiDimension
+import all OsculatingCongruences.MultiDirectional
+import all OsculatingCongruences.MultiDual
+import all OsculatingCongruences.MultiFill
+import all OsculatingCongruences.MultiFlag
+import all OsculatingCongruences.MultiHomogeneous
+import all OsculatingCongruences.MultiJet
+import all OsculatingCongruences.MultiLift
+import all OsculatingCongruences.MultiReduction
+import all OsculatingCongruences.MultiSlots
+import all OsculatingCongruences.MultiSupport
 
 #check OsculatingCongruences.Jet.Multi.Extra
 #print OsculatingCongruences.Jet.Multi.Extra

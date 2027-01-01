@@ -1,4 +1,15 @@
-import OsculatingCongruences.TwoFiniteTheorem
+module
+import all OsculatingCongruences.TwoFiniteBlocks
+import all OsculatingCongruences.TwoFiniteBound
+import all OsculatingCongruences.TwoFiniteExtension
+import all OsculatingCongruences.TwoFiniteHermite
+import all OsculatingCongruences.TwoFiniteLine
+import all OsculatingCongruences.TwoFiniteMoments
+import all OsculatingCongruences.TwoFiniteNodes
+import all OsculatingCongruences.TwoFiniteRecurrence
+import all OsculatingCongruences.TwoFiniteRoots
+import all OsculatingCongruences.TwoFiniteShear
+import all OsculatingCongruences.TwoFiniteTheorem
 
 #check OsculatingCongruences.TwoFinite.homogeneous
 #print OsculatingCongruences.TwoFinite.homogeneous

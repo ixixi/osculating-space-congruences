@@ -1,5 +1,6 @@
-import OsculatingCongruences.WitnessTranslate
-import OsculatingCongruences.WitnessHighest
+module
+import all OsculatingCongruences.WitnessHighest
+import all OsculatingCongruences.WitnessTranslate
 
 #check OsculatingCongruences.Witness.Translate.Square
 #print OsculatingCongruences.Witness.Translate.Square

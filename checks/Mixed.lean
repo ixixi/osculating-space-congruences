@@ -1,4 +1,10 @@
-import OsculatingCongruences.MixedFinite
+module
+import all OsculatingCongruences.MixedBlocks
+import all OsculatingCongruences.MixedCount
+import all OsculatingCongruences.MixedFamily
+import all OsculatingCongruences.MixedFinite
+import all OsculatingCongruences.MixedHook
+import all OsculatingCongruences.MixedTheorem
 
 #check OsculatingCongruences.Mixed.repeated_rank
 #print OsculatingCongruences.Mixed.repeated_rank

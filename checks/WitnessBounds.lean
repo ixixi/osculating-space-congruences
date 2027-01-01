@@ -1,4 +1,5 @@
-import OsculatingCongruences.WitnessBounds
+module
+import all OsculatingCongruences.WitnessBounds
 
 #check OsculatingCongruences.Many.Excess
 #print OsculatingCongruences.Many.Excess

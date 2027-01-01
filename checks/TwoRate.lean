@@ -1,5 +1,6 @@
-import OsculatingCongruences.TwoRate
-import OsculatingCongruences.TwoPieri
+module
+import all OsculatingCongruences.TwoPieri
+import all OsculatingCongruences.TwoRate
 
 #check OsculatingCongruences.Two.mult_formula
 #print OsculatingCongruences.Two.mult_formula

@@ -1,4 +1,7 @@
-import OsculatingCongruences.RepresentationDescent
+module
+import all OsculatingCongruences.RepresentationCorner
+import all OsculatingCongruences.RepresentationDescent
+import all OsculatingCongruences.RepresentationOrbit
 
 #check OsculatingCongruences.Descent.orbital
 #print OsculatingCongruences.Descent.orbital

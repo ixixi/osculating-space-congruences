@@ -1,6 +1,24 @@
-import OsculatingCongruences.ArithmeticExample
-import OsculatingCongruences.ArithmeticRadius
-import OsculatingCongruences.ArithmeticApplied
+module
+import all OsculatingCongruences.ArithmeticApplied
+import all OsculatingCongruences.ArithmeticBasis
+import all OsculatingCongruences.ArithmeticBound
+import all OsculatingCongruences.ArithmeticCost
+import all OsculatingCongruences.ArithmeticCount
+import all OsculatingCongruences.ArithmeticEvaluation
+import all OsculatingCongruences.ArithmeticExample
+import all OsculatingCongruences.ArithmeticHeight
+import all OsculatingCongruences.ArithmeticLattice
+import all OsculatingCongruences.ArithmeticNonuniform
+import all OsculatingCongruences.ArithmeticPrecision
+import all OsculatingCongruences.ArithmeticPrincipal
+import all OsculatingCongruences.ArithmeticRadius
+import all OsculatingCongruences.ArithmeticRadiusSample
+import all OsculatingCongruences.ArithmeticRadiusTerms
+import all OsculatingCongruences.ArithmeticSmith
+import all OsculatingCongruences.ArithmeticTests
+import all OsculatingCongruences.ArithmeticTransport
+import all OsculatingCongruences.ArithmeticTriangle
+import all OsculatingCongruences.ArithmeticValuations
 
 #check OsculatingCongruences.Arithmetic.fixed_gap
 #print OsculatingCongruences.Arithmetic.fixed_gap

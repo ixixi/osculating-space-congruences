@@ -1,10 +1,11 @@
-import OsculatingCongruences.GeneralRank
-import OsculatingCongruences.GeneralLocal
-import OsculatingCongruences.GeneralProjection
-import OsculatingCongruences.GeneralDual
-import OsculatingCongruences.GeneralFinite
-import OsculatingCongruences.GeneralBlocks
-import OsculatingCongruences.General
+module
+import all OsculatingCongruences.General
+import all OsculatingCongruences.GeneralBlocks
+import all OsculatingCongruences.GeneralDual
+import all OsculatingCongruences.GeneralFinite
+import all OsculatingCongruences.GeneralLocal
+import all OsculatingCongruences.GeneralProjection
+import all OsculatingCongruences.GeneralRank
 
 #check OsculatingCongruences.ratMat
 #print OsculatingCongruences.ratMat

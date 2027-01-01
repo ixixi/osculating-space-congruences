@@ -1,8 +1,9 @@
-import OsculatingCongruences.PieriColumns
-import OsculatingCongruences.PieriMoves
-import OsculatingCongruences.PieriFlag
-import OsculatingCongruences.PieriRules
-import OsculatingCongruences.Pieri
+module
+import all OsculatingCongruences.Pieri
+import all OsculatingCongruences.PieriColumns
+import all OsculatingCongruences.PieriFlag
+import all OsculatingCongruences.PieriMoves
+import all OsculatingCongruences.PieriRules
 
 #check OsculatingCongruences.Jet.Pieri.Weight
 #print OsculatingCongruences.Jet.Pieri.Weight

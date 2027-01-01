@@ -27,4 +27,7 @@
 *.out
 *.toc
 
-/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/palomar-preflight.yml

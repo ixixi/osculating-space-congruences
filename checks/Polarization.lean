@@ -1,4 +1,5 @@
-import OsculatingCongruences.Polarization
+module
+import all OsculatingCongruences.Polarization
 
 #check OsculatingCongruences.Polarization.unused
 #print OsculatingCongruences.Polarization.unused

@@ -1,4 +1,11 @@
-import OsculatingCongruences.BinarySharp
+module
+import all OsculatingCongruences.BinaryLower
+import all OsculatingCongruences.BinarySharp
+import all OsculatingCongruences.BinarySquare
+import all OsculatingCongruences.BinarySquareOrder
+import all OsculatingCongruences.BinarySquareSupport
+import all OsculatingCongruences.BinarySquareTail
+import all OsculatingCongruences.BinarySquareUnits
 
 #check OsculatingCongruences.Binary.RowSupport
 #print OsculatingCongruences.Binary.RowSupport

@@ -1,5 +1,6 @@
-import OsculatingCongruences.ShapeMove
-import OsculatingCongruences.Shape
+module
+import all OsculatingCongruences.Shape
+import all OsculatingCongruences.ShapeMove
 
 #check OsculatingCongruences.Jet.Shape.pairs
 #print OsculatingCongruences.Jet.Shape.pairs

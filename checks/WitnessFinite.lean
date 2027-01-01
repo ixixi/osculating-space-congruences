@@ -1,4 +1,5 @@
-import OsculatingCongruences.WitnessFinite
+module
+import all OsculatingCongruences.WitnessFinite
 
 #check OsculatingCongruences.Witness.SimpleFactors.width_of_shape_bound
 #print OsculatingCongruences.Witness.SimpleFactors.width_of_shape_bound

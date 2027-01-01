@@ -1,0 +1,232 @@
+version: v0.4
+project:
+  name: Jet Separation and Low-Rank Congruences for Kronecker Powers
+  description: >-
+    For an integral matrix invariant under simultaneous permutations of
+    word positions, how much congruence precision is lost when a rank bound
+    is replaced by its linear consequences? Let L be the rational span of
+    invariant matrices of rank at most T. Outside L, the largest modulus F
+    attainable by invariant p-adic approximants of rank at most T divides
+    the gcd G of the values of the integral equations of L. On a rational
+    subspace W of invariant matrices containing a full-row-rank point and
+    a point outside L, the ratio G/F on full-row-rank integral points
+    outside L is bounded exactly when every matrix in W ∩ L has rank at
+    most T. This condition gives one positive integer D with G dividing
+    D F on all integral points of W outside L.
+    For Kronecker powers of d-by-b matrices with b ≥ d ≥ 2, let K be the
+    maximum first-to-last row difference among partitions of N with at
+    most d rows and Specht dimension above T. Fix d and c < log d.
+    For all large N and 1 ≤ T ≤ exp(Nc), jets of total length at most K+1
+    at distinct projective rational full-row-rank centres have the expected
+    joint dimension, meet L trivially and have bounded loss on their sum.
+    At a single centre the last bounded order is K. For d ≥ 3 and log(T)/N
+    tending to a limit in (0, log d), eventual failure at length K+2 with
+    two or more centres occurs exactly on rank-one square-zero shear lines.
+    The intersection then has dimension one. We compute the rank of
+    every nonzero matrix in it and show that it exceeds T.
+    For two rows we also determine the sharp order at every length for
+    which a partition above the threshold exists. The project also gives
+    formulas for both moduli in terms of Smith factors.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
+classification:
+  arxiv: [math.RA, math.NT, math.RT]
+  msc2020: [15B36, 11C20, 20C30]
+sources:
+  - title: Jet Separation and Low-Rank Congruences for Kronecker Powers
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.11471v2
+    location: Theorems 1.1, 2.5 and 10.1, the arithmetic part of Lemma 2.4 and the rank formula in Section 9
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      This repository includes the PDF and TeX of version b2-12, archived
+      at https://doi.org/10.5281/zenodo.25847477. The paper and the Lean
+      development were prepared together. The authorship and maintainer
+      fields above refer to the formalization project.
+  - title: Harmonic cutoffs and the rank cost of symmetry in lifting sign matrices
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.08202v1
+    location: Definition 1.1 and Theorems 1.2 and 3.2
+    relationship: background
+    note: >-
+      The earlier paper considers invariant sign matrices and harmonic blocks.
+      Here the modulus varies and we compare a rank locus with its linear span.
+  - title: Rank with unrestricted divisible errors
+    authors: [W. Nilsson]
+    type: paper
+    id: https://certxiv.org/pdf/certxiv:2612.00081v2.pdf
+    location: Second edition, Lemma 8
+    relationship: background
+    note: >-
+      The paper cites this result for context on unrestricted lifts with a
+      fixed modulus. The present local approximants must be invariant.
+related_formalizations:
+  - id: https://github.com/ixixi/osculating-space-congruences/tree/ef8b8d693cc23b916c34a017de3877d3de4f8ba4
+    relationship: builds-on
+    note: >-
+      This is the paper and its underlying Lean development. The present
+      revision provides seven comparison declarations and adapts the audit
+      files to the module system. The proof library is unchanged.
+  - id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+    relationship: builds-on
+    note: Uses p-adic integers, matrix rank, polynomial coefficients and real analysis.
+status:
+  scope: >-
+    The seven selected results include all parts of Theorem 1.1.
+    No Specht or Schur–Weyl theorem is assumed. The library constructs
+    the rational models in every degree. Counts cover the proof library
+    and Solution and exclude the seven intentional holes in the isolated
+    Challenge. We know of no gaps in these proofs. Priority is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: PalomarB2.moduli
+      file: PalomarB2/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarB2.criterion
+      file: PalomarB2/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarB2.common_multiplier
+      file: PalomarB2/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarB2.effective_order
+      file: PalomarB2/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarB2.uniform_binary
+      file: PalomarB2/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarB2.uniform_separation
+      file: PalomarB2/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarB2.critical_failure
+      file: PalomarB2/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: >-
+        GPT-6 prepared the comparison files with Lean 4.35.0 and the mathlib
+        revision listed above. OpenAI Codex developed proofs from research
+        notes, wrote the original Lean code, ran checks, prepared the paper
+        and inspected the typeset pages. The original model version is unspecified.
+    - method: other
+      framework: ChatGPT
+      tool_setup: >-
+        During revision, ChatGPT suggested extensions, mathematical
+        arguments and computational checks. The paper gives no model version.
+  notes: >-
+    YURI ODAGIRI directed the work. AI systems generated most of it.
+    Language-model reviews of earlier drafts informed the revisions.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    The human contributor has checked and understood some parts of the work.
+    Only AI agents reviewed the Lean code. Independent agent reviews of the
+    paper and original development preceded the comparison files.
+fidelity:
+  divergences: >-
+    The first three results allow arbitrary finite alphabets and position
+    sets. The formulations by ambient coefficient matrices, greatest
+    attainable modulus and cross-multiplied bounds are equivalent to the
+    paper's conventions as explained in Sections 1 and 2. The effective
+    binary order assumes T ≥ 1 and a nonempty high set as in the paper.
+    In Theorem 1.1 the two-row and higher-dimensional cases use separate
+    alphabets. Rows n has n+3 letters. The partition coordinates are
+    shifted by the staircase. Jet separation is expressed by the expected
+    dimension of the sum and zero intersection, with the equivalence to
+    prescribing Taylor data proved separately in Jet.Multi.iff_onto.
+    The classification concerns total length K+2 at two or more centres
+    in the interior limiting-rate regime. The rank sum uses truncated
+    subtraction to include zero terms. The block test in Lemma 2.4,
+    Smith valuations and asymptotic cost formulas are outside this
+    comparison.
+acknowledgements: >-
+  The project uses Lean and mathlib. The paper and LaTeX source retain
+  CC BY 4.0. Third-party software retains its own licenses.
+alignment:
+  namespace: PalomarB2
+  statements:
+    - source: Lemma 2.4, arithmetic part
+      lean: PalomarB2.moduli
+      module: PalomarB2.Solution
+      status: proved
+      note: >-
+        For every invariant integer matrix outside L, F and G are positive,
+        the two suprema are attained and F divides G.
+    - source: Theorem 2.5, equivalence
+      lean: PalomarB2.criterion
+      module: PalomarB2.Solution
+      status: proved
+      note: >-
+        In an invariant-matrix subspace W with a full-row-rank point and an
+        outside point, bounded G/F on full-row-rank integral points outside L
+        is equivalent to the rank bound on every point of W ∩ L.
+    - source: Theorem 2.5, uniform divisibility
+      lean: PalomarB2.common_multiplier
+      module: PalomarB2.Solution
+      status: proved
+      note: >-
+        For an invariant-matrix subspace W satisfying the rank bound on
+        W ∩ L, choose D > 0 once, before the integral point outside L.
+        Neither a full-rank point nor an outside witness is required.
+    - source: Theorem 10.1
+      lean: PalomarB2.effective_order
+      module: PalomarB2.Solution
+      status: proved
+      note: >-
+        For T ≥ 1 and a nonempty high set, the high interval determines the
+        exact last order for bounded loss and for zero intersection. Its
+        endpoints are uniform in the column alphabet and the centre.
+    - source: Theorem 1.1, first two assertions for two rows
+      lean: PalomarB2.uniform_binary
+      module: PalomarB2.Solution
+      status: proved
+      note: >-
+        Write c = log 2 − ε. The eventual threshold in N depends only on c.
+        For 1 ≤ T ≤ exp(Nc), choose m before the column alphabet. At distinct
+        projective centres and positive lengths of total at most N − 2m + 1,
+        the sum has full jet dimension, zero intersection and bounded loss.
+        The one-centre bound is sharp through order N − 2m.
+    - source: Theorem 1.1, first two assertions for three or more rows
+      lean: PalomarB2.uniform_separation
+      module: PalomarB2.Solution
+      status: proved
+      note: >-
+        Write d = n+3 and c = log d − ε. For every sufficiently large
+        N and every 1 ≤ T ≤ exp(Nc), the maximum K exists independently
+        of the column count. At every choice of full-row-rank rational
+        centres, projectively distinct, separation holds through total
+        length K+1. At a single centre the sharp order is K.
+    - source: Theorem 1.1, critical assertion and the rank formula in Section 9
+      lean: PalomarB2.critical_failure
+      module: PalomarB2.Solution
+      status: proved
+      note: >-
+        For d = n+3, let the threshold sequence be eventually positive
+        with log(T)/N tending to t strictly between 0 and log d. Eventually
+        at total length K+2 and at least two distinct projective centres,
+        unbounded loss, nontrivial intersection and lying on a shear line
+        are equivalent. The intersection on a shear has dimension one.
+        Its nonzero elements have the stated rank, which exceeds T.

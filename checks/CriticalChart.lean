@@ -1,4 +1,6 @@
-import OsculatingCongruences.TwoFiniteChartDirect
+module
+import all OsculatingCongruences.TwoFiniteChart
+import all OsculatingCongruences.TwoFiniteChartDirect
 
 #check OsculatingCongruences.TwoFinite.Collinear
 #print OsculatingCongruences.TwoFinite.Collinear

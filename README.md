@@ -61,3 +61,73 @@ SOURCE_DATE_EPOCH=1798675200 FORCE_SOURCE_DATE=1 latexmk -pdf -interaction=nonst
 ```
 
 ChatGPT suggested extensions and checks. OpenAI Codex assisted with proofs, formalization, verification, writing and typesetting.
+
+## Palomar comparison
+
+The [statement file](PalomarB2/Challenge.lean) uses only mathlib imports.
+The [proof file](PalomarB2/Solution.lean) uses the existing development.
+The [configuration](comparator.json) selects seven results from
+[the paper](https://hexagonmath.org/abs/2612.11471v2) and its
+[Lean proofs](https://github.com/ixixi/osculating-space-congruences/tree/ef8b8d693cc23b916c34a017de3877d3de4f8ba4).
+All names in the table belong to `PalomarB2`.
+
+| Declaration | Paper | Claim |
+|---|---|---|
+| `moduli` | Lemma 2.4, arithmetic part | On invariant integral inputs outside $L_T$, both moduli are attained and positive, and $F_T$ divides $G_T$. |
+| `criterion` | Theorem 2.5 | Suppose a rational invariant-matrix space $W$ contains a full-row-rank point and a point outside $L_T$. On full-row-rank integral points of $W$ outside $L_T$, the ratio is bounded exactly when every matrix in the intersection has rank at most $T$. |
+| `common_multiplier` | Theorem 2.5 | The rank condition on $W\cap L_T$ alone gives a single $D>0$ with $G_T(Y)\mid D F_T(Y)$ for all integral $Y$ in $W$ outside $L_T$, including those of deficient rank. |
+| `effective_order` | Theorem 10.1 | For two rows and $T\ge1$, if there is a high index, the high indices form an interval $[m,r]$. The sharp order for every rational rank-two centre is $\min(N-2m,2(r-m+1)-1)$. |
+| `uniform_binary` | Theorem 1.1, first two assertions for two rows | For every fixed $c<\log 2$, eventually for all $1\le T\le e^{Nc}$ the high indices reach the middle. With $K=N-2m$, separation holds up to total length $K+1$. At one centre the sharp order is $K$. |
+| `uniform_separation` | Theorem 1.1, first two assertions for $d\ge3$ | For each fixed $d$ and $c<\log d$, eventually for every $1\le T\le e^{Nc}$ the maximum $K$ exists. Separation holds through total length $K+1$ and the sharp one-centre order is $K$. |
+| `critical_failure` | Theorem 1.1, final assertion | For $d\ge3$ and $\log(T)/N$ tending to an interior rate, eventually at length $K+2$ with at least two centres, unbounded loss and nonzero intersection are each equivalent to the shear condition. On a shear the intersection is one-dimensional and each nonzero element has rank $\mathcal R_{d,N}(K+1)>T$ as in Section 9. |
+
+In two rows, $i$ is high if $0\le 2i\le N$ and
+$\binom Ni-\binom N{i-1}>T$, with the second term zero for $i=0$.
+The one-centre results give a matrix of rank greater than $T$ in the
+intersection at the first excluded order. The finite theorem also gives
+the exact range of zero intersection. The bound on the ratio may depend
+on the fixed space. For instance, neither result bounds that ratio across
+all choices of the centre.
+
+In both uniform results the starting length depends only on $d$ and $c$.
+At projectively distinct rational full-row-rank centres $X_i$ the lengths
+$s_i$ are positive. For $\sum_i s_i\le K+1$, the comparison gives zero
+intersection with $L_T$, bounded ratio and dimension
+$\sum_i\binom{db+s_i-2}{db-1}$ for the sum of the spaces $J_{s_i-1}(X_i)$.
+These are the linear-algebraic conclusions. The passage to arbitrary
+Taylor data uses the separate duality result
+[`Jet.Multi.iff_onto`](OsculatingCongruences/MultiDual.lean) in the
+original project, since $K+1\le N+1$.
+
+The definitions use the largest attainable modulus and all ambient
+integral coefficient matrices. The prime-by-prime interpretation follows
+from [`localMaximum` and `F_product`](OsculatingCongruences/GeneralLocal.lean).
+The ambient coefficients give every integral linear form on the invariant
+lattice by [`integral_coefficients`](OsculatingCongruences/GeneralDual.lean).
+
+For $d=n+3$, `Rows n` is an alphabet of size $d$. Each of the three
+applications of `Option` adds one letter. The partition coordinates in
+`shape` are $u_i=\lambda_i+d-1-i$ with indices starting at zero. The
+definition of `width` removes that shift. In `critical_failure`, the rate
+satisfies $0<t<\log d$. The rank formula sums over all binary indices
+because natural subtraction sets the terms outside the active range to zero.
+The block characterization in Lemma 2.4 and the results on Smith
+valuations and asymptotic costs lie outside the comparison.
+See [formalization.yaml](formalization.yaml) for provenance and review scope.
+
+To build the two modules separately from the default library, run
+
+```sh
+lake build PalomarB2.Challenge PalomarB2.Solution
+```
+
+The seven proof placeholders occur only in the Challenge. The Solution
+and the main library never import it. The allowed axioms are
+`propext`, `Quot.sound` and `Classical.choice`.
+
+## License
+
+The project's own code is available under the [Apache License 2.0](LICENSE).
+The [paper](paper/main.pdf) and [LaTeX source](paper/main.tex) retain
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Third-party software retains its own licenses.

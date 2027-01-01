@@ -1,4 +1,29 @@
-import OsculatingCongruences.CriticalExample
+module
+import all OsculatingCongruences.CriticalAdjugate
+import all OsculatingCongruences.CriticalBinaryRank
+import all OsculatingCongruences.CriticalClassification
+import all OsculatingCongruences.CriticalColumns
+import all OsculatingCongruences.CriticalDefect
+import all OsculatingCongruences.CriticalExample
+import all OsculatingCongruences.CriticalFrame
+import all OsculatingCongruences.CriticalGain
+import all OsculatingCongruences.CriticalHermite
+import all OsculatingCongruences.CriticalLine
+import all OsculatingCongruences.CriticalMinors
+import all OsculatingCongruences.CriticalNormal
+import all OsculatingCongruences.CriticalPencil
+import all OsculatingCongruences.CriticalProducts
+import all OsculatingCongruences.CriticalProjection
+import all OsculatingCongruences.CriticalQuadratic
+import all OsculatingCongruences.CriticalRank
+import all OsculatingCongruences.CriticalRate
+import all OsculatingCongruences.CriticalRows
+import all OsculatingCongruences.CriticalSemisimple
+import all OsculatingCongruences.CriticalSeparation
+import all OsculatingCongruences.CriticalShear
+import all OsculatingCongruences.CriticalShift
+import all OsculatingCongruences.CriticalTagRank
+import all OsculatingCongruences.CriticalTransport
 
 #check OsculatingCongruences.Critical.inverseLayer
 #print OsculatingCongruences.Critical.inverseLayer

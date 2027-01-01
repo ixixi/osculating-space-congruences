@@ -1,7 +1,8 @@
-import OsculatingCongruences.RateEntropy
-import OsculatingCongruences.RateHook
-import OsculatingCongruences.RateRound
-import OsculatingCongruences.Rate
+module
+import all OsculatingCongruences.Rate
+import all OsculatingCongruences.RateEntropy
+import all OsculatingCongruences.RateHook
+import all OsculatingCongruences.RateRound
 
 #check OsculatingCongruences.Jet.Rate.entropy
 #print OsculatingCongruences.Jet.Rate.entropy
